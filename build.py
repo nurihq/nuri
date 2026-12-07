@@ -32,7 +32,7 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
        ('/enterprise/packages/', 'Packages', 'packages')]
 
 
-def hub_page(path, title, desc, body, active=None, with_modal=False):
+def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=''):
     links = ''.join(
         f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
     modal = '''
@@ -74,7 +74,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False):
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/hub.css" />
 </head>
-<body>
+<body class="{body_class}">
     <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="/" class="nav-logo" aria-label="Nuri home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a>
@@ -161,7 +161,7 @@ def build():
     # Home + consulting
     write('index.html', hub_page('/', 'Nuri ぬり — Studio & Enterprise',
           'Nuri builds custom websites for $1/month (domain included) and delivers fixed-price technical consulting.',
-          read('src/home.body.html')))
+          read('src/home.body.html'), body_class='home-page'))
     write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
           'Software, AI, automation, and infrastructure. Fixed-price technical deliverables, like a custom MCP server in 2 weeks for $5,000.',
           read('src/enterprise/index.body.html'), active='enterprise'))
