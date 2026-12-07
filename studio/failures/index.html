@@ -108,12 +108,9 @@
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#value">Why Nuri</a></li>
-                <li><a href="#signup">How it works</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#contact" class="nav-cta"
-                        onclick="gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Get
-                        in Touch</a></li>
+                        onclick="gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact</a></li>
                 <li style="position: relative;" id="langDropdownContainer">
                     <button id="langToggle" class="lang-btn" aria-label="Select Language"
                         style="background:none; border:none; cursor:pointer; font-size:1.2rem; padding: 0.5rem; display: flex; align-items: center; gap: 4px;"
@@ -150,96 +147,50 @@
 
     <main>
         <!-- Hero -->
-        <section class="hero" id="hero">
+        <section class="studio-offer section" id="hero">
             <div class="hero-bg">
                 <div class="hero-orb orb-1"></div>
                 <div class="hero-orb orb-2"></div>
-                <div class="hero-orb orb-3"></div>
             </div>
-            <div class="hero-content">
-                <div class="hero-badge reveal">Studio · Nuri</div>
-                <h1 class="hero-title reveal">
-                    <span class="title-en">$1</span>
-                    <span class="title-jp">/month</span>
-                </h1>
-                <p class="hero-tagline reveal">A custom website, hosted and measured, for a dollar a month.</p>
-                <p class="hero-sub reveal">We design and build a site made for your business, host it, and show you
-                    who's visiting. Domain is not included in the price.</p>
-                <div class="hero-actions reveal">
-                    <button type="button" class="btn btn-primary" onclick="openCheckout()"
-                        onmousedown="gtag('event', 'click', { 'event_category': 'Hero', 'event_label': 'Claim $1 Site' });">Claim
-                        your $1 site</button>
-                    <a href="#value" class="btn btn-ghost">What you get</a>
-                </div>
-                <p class="fine-print reveal">* Domain is not included in the $1/month price. Custom domains are purchased separately, and we can set one up for you at cost price.</p>
-            </div>
-            </section>
-
-        <!-- Value add -->
-        <section class="value section" id="value">
             <div class="container">
-                <div class="section-label reveal">Why Nuri</div>
-                <h2 class="section-title reveal">Everything a business needs online. One dollar.</h2>
-                <p class="section-sub reveal">Not a template and not a DIY builder. A real site, built for you, that
-                    keeps working for you.</p>
-                <div class="services-grid">
-                    <div class="service-card reveal">
-                        <div class="service-icon">◈</div>
-                        <h3>We build a cool site</h3>
-                        <p>Custom design and development around your brand, your menu, your story. Fast, mobile-first,
-                            and nothing like a stock template.</p>
+                <div class="offer-card reveal">
+                    <div class="offer-header">
+                        <span class="hub-kicker">Nuri Studio</span>
+                        <h1 class="offer-price"><span class="title-en">$1</span><span class="title-jp">/month*</span></h1>
+                        <p class="offer-lead">A custom website built, hosted, and measured for your business for one dollar a month.</p>
                     </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">🚀</div>
-                        <h3>We host it</h3>
-                        <p>Secure, fast hosting with continuous deployment, so your site is always live and always
-                            current. Connect your own custom domain or use a free subdomain.</p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">📊</div>
-                        <h3>We show you your customers</h3>
-                        <p>Analytics are built in. See who visits, where they come from, and what they do, so you
-                            can make smarter decisions.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Sign-up flow -->
-        <section class="signup section" id="signup">
-            <div class="container">
-                <div class="section-label reveal">How it works</div>
-                <h2 class="section-title reveal">From sign-up to live site in three steps.</h2>
-                <div class="steps-grid">
-                    <div class="step-card reveal">
-                        <span class="step-num">1</span>
-                        <h3>Sign in</h3>
-                        <p>Continue with Google to reserve one of the 1,000 spots.</p>
+                    <div class="offer-columns">
+                        <div class="offer-col">
+                            <h3>What to expect</h3>
+                            <ul class="offer-list offer-yes">
+                                <li><strong>Custom design &amp; build:</strong> A bespoke, fast, mobile-ready website built around your business (pages, menus, hours, location, delivery or booking links, and a contact form).</li>
+                                <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
+                                <li><strong>Customer analytics:</strong> Google Analytics configured from day one so you can see who visits, where they come from, and what converts.</li>
+                                <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes whenever your business updates.</li>
+                                <li><strong>Domain setup:</strong> We connect your existing domain, set up a new custom domain for you at cost price, or provide a free subdomain.</li>
+                                <li><strong>Fast turnaround:</strong> We start building within 24 hours of sign-up.</li>
+                            </ul>
+                        </div>
+                        <div class="offer-col">
+                            <h3>What not to expect</h3>
+                            <ul class="offer-list offer-no">
+                                <li><strong>Domain registration fees:</strong> Domain purchase and renewal costs are not included in the $1/month price (we pass them through at cost if we register it for you).</li>
+                                <li><strong>Custom web apps or software:</strong> User accounts, complex databases, custom dashboards, or full e-commerce checkout systems are outside this plan.</li>
+                                <li><strong>Paid third-party tools:</strong> Any paid booking, POS, email marketing, or SaaS subscriptions you choose to integrate are billed separately by those providers.</li>
+                                <li><strong>Content creation:</strong> Original photography, videography, or full brand-identity shoots aren't included. You share your info and photos, and we build the site.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="step-card reveal">
-                        <span class="step-num">2</span>
-                        <h3>Tell us about your business</h3>
-                        <p>Your business name and what you want the site to do. A couple of sentences is enough.</p>
+
+                    <div class="offer-actions">
+                        <button type="button" class="btn btn-primary" onclick="openCheckout()"
+                            onmousedown="gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Claim $1 Site' });">Claim
+                            your $1/month site <span id="spotsInline" class="spots-inline"></span></button>
+                        <a href="#contact" class="btn btn-ghost"
+                            onclick="gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Contact Us' });">Contact us</a>
                     </div>
-                    <div class="step-card reveal">
-                        <span class="step-num">3</span>
-                        <h3>Subscribe for $1/month</h3>
-                        <p>Pay with PayPal. We start building within 24 hours and send you the finished site.</p>
-                    </div>
-                </div>
-                <div class="price-callout reveal">
-                    <div class="price-callout-price">$1<span class="period">/month</span></div>
-                    <ul class="pricing-features">
-                        <li><span>◈</span> Custom website design &amp; build: free</li>
-                        <li><span>◈</span> Hosting &amp; deployment</li>
-                        <li><span>◈</span> Customer analytics &amp; insights</li>
-                        <li><span>◈</span> Domain configuration (domain not included)</li>
-                        <li><span>◈</span> Ongoing support</li>
-                    </ul>
-                    <button type="button" class="btn btn-primary btn-full" onclick="openCheckout()"
-                        onmousedown="gtag('event', 'click', { 'event_category': 'Signup', 'event_label': 'Claim $1 Site Section' });">Claim
-                        your $1 site <span id="spotsInline" class="spots-inline"></span></button>
-                    <p class="fine-print">Disclaimer: your domain is not included in the $1/month price. Custom domains are purchased separately (we can set one up for you at cost price, or you can use a free subdomain).</p>
+                    <p class="fine-print">* Domain is not included in the $1/month price. Custom domains are purchased separately, and we can set one up for you at cost price.</p>
                 </div>
             </div>
         </section>
@@ -249,9 +200,6 @@
             <div class="container">
                 <div class="section-label reveal">Portfolio</div>
                 <h2 class="section-title reveal">Failed Ghost Route</h2>
-                <p class="section-sub reveal">Each project is built from scratch — no templates, no shortcuts. Just
-                    clean
-                    code and thoughtful design.</p>
                 <div class="portfolio-carousel-wrapper">
                     <button class="carousel-btn carousel-prev" aria-label="Previous portfolio items" id="portfolioPrev">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -449,111 +397,13 @@
                 </div>
         </section>
 
-        <!-- Services -->
-        <section class="services section" id="services">
-            <div class="container">
-                <div class="section-label reveal">Services</div>
-                <h2 class="section-title reveal">Everything you need to succeed online.</h2>
-                <div class="services-grid">
-                    <div class="service-card reveal">
-                        <div class="service-icon">◈</div>
-                        <h3>Custom Design</h3>
-                        <p>Bespoke visual identities and interfaces tailored to your brand — no templates, no
-                            compromises.
-                        </p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">⚡</div>
-                        <h3>Web Development</h3>
-                        <p>Clean, modern code built for speed, accessibility, and long-term maintainability.</p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">📱</div>
-                        <h3>Responsive &amp; Mobile</h3>
-                        <p>Pixel-perfect experiences across every device — from desktop to the smallest screen.</p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">🚀</div>
-                        <h3>Hosting &amp; Deployment</h3>
-                        <p>Fast, reliable hosting setup with continuous deployment — your site is always live and up to
-                            date.</p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">🔍</div>
-                        <h3>SEO Optimisation</h3>
-                        <p>Built-in best practices to help your business get found by the right people at the right
-                            time.
-                        </p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">🛠</div>
-                        <h3>Ongoing Support</h3>
-                        <p>Updates, improvements, and peace of mind — we're here long after launch day.</p>
-                    </div>
-                    <div class="service-card reveal">
-                        <div class="service-icon">📊</div>
-                        <h3>Analytics &amp; Insights</h3>
-                        <p>Google Analytics built-in — see who visits, where they come from, and what drives conversions. Real data to grow smarter.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section class="about section" id="about">
-            <div class="container">
-                <div class="section-label reveal">About</div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <h2 class="section-title reveal">Crafting digital experiences that leave a mark.</h2>
-                        <p class="reveal">Nuri — Japanese for <em>paint</em> — embodies our philosophy: every website is
-                            a
-                            canvas. We blend artistry with engineering to build sites that are as beautiful as they are
-                            powerful.</p>
-                        <p class="reveal">From local restaurants to growing businesses, we deliver bespoke web solutions
-                            with meticulous attention to detail, fast load times, and designs that convert visitors into
-                            customers.</p>
-                        <div class="about-stats reveal">
-                            <div class="stat">
-                                <span class="stat-num">100%</span>
-                                <span class="stat-label">Custom Design</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-num">Fast</span>
-                                <span class="stat-label">Performance First</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-num">∞</span>
-                                <span class="stat-label">Passion for Craft</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-visual reveal">
-                        <div class="kanji-card">
-                            <div class="kanji-char">ぬり</div>
-                            <div class="kanji-meaning">paint · coat · lacquer</div>
-                            <div class="kanji-romaji">nuri</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Contact -->
         <section class="contact section">
-            <div class="container">
+            <div class="container contact-narrow">
                 <div class="section-label reveal">Contact</div>
-                <h2 class="section-title reveal">Let's build something together.</h2>
-                <p class="section-sub reveal">Have a project in mind? We'd love to hear about it. Fill in the form below
-                    and
-                    we'll get back to you within 24 hours.</p>
-                <div class="contact-grid" id="contact">
-                    <div class="contact-info reveal">
-                        <div class="contact-tagline" style="border-top: none; padding-top: 0;">
-                            <p>We respond to every enquiry personally. No bots, no templates — just a real conversation
-                                about your vision.</p>
-                        </div>
-                    </div>
+                <h2 class="section-title reveal">Questions? Get in touch.</h2>
+                <p class="section-sub reveal" style="margin-bottom: 24px;">We reply within 24 hours.</p>
+                <div id="contact">
                     <form class="contact-form reveal" id="contactForm"
                         action="https://5osdsd7re7htcmddembdmucjv40ikqlo.lambda-url.us-east-1.on.aws/" method="POST">
                         <div class="form-group">
@@ -634,7 +484,6 @@
                 </div>
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
-                    <a href="/studio/#value">Why Nuri</a>
                     <a href="/studio/#portfolio">Portfolio</a>
                     <a href="#contact">Contact</a>
                 </div>
