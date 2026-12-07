@@ -170,11 +170,5 @@ body.studio-page .kanji-card { padding: 36px; }
   body.studio-page .portfolio-grid { grid-template-columns: 1fr; }
 }
 
-/* --- Light mode: dull hero backlight & keep logo legible --- */
+/* --- Light mode: dull hero backlight --- */
 body.light-mode .hero-orb { opacity: 0.15; }
-body.light-mode .title-en {
-  background: linear-gradient(135deg, #0f172a 0%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
