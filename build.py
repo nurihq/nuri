@@ -169,7 +169,7 @@ def build():
           'Nuri builds custom websites for $1/month (domain not included) and delivers fixed-price technical consulting.',
           read('src/home.body.html'), body_class='home-page'))
     write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
-          'Engineer as a Service. Fixed-price technical deliverables: MCP servers, prototypes, security audits, and custom work.',
+          'Software Engineering as a Service. Fixed-price technical deliverables: MCP servers, prototypes, security audits, and custom work.',
           read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page'))
     write('enterprise/packages/index.html', redirect('/enterprise/'))
     write('enterprise/contact/index.html', redirect('/enterprise/#contact'))
