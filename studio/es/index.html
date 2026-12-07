@@ -110,7 +110,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#portfolio">Portfolio</a></li>
                 <li><a href="#contact" class="nav-cta"
-                        onclick="gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact</a></li>
+                        onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact</a></li>
                 <li style="position: relative;" id="langDropdownContainer">
                     <button id="langToggle" class="lang-btn" aria-label="Select Language"
                         style="background:none; border:none; cursor:pointer; font-size:1.2rem; padding: 0.5rem; display: flex; align-items: center; gap: 4px;"
@@ -187,8 +187,8 @@
                         <button type="button" class="btn btn-primary" onclick="openCheckout()"
                             onmousedown="gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Claim $1 Site' });">Claim
                             your $1/month site <span id="spotsInline" class="spots-inline"></span></button>
-                        <a href="#contact" class="btn btn-ghost"
-                            onclick="gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Contact Us' });">Contact us</a>
+                        <button type="button" class="btn btn-ghost"
+                            onclick="openContactModal(); gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Contact Us' });">Contact us</button>
                     </div>
                     <p class="fine-print">* Domain is not included in the $1/month price. Custom domains are purchased separately, and we can set one up for you at cost price.</p>
                 </div>
@@ -210,7 +210,7 @@
                     <div class="portfolio-grid" id="portfolioGrid">
                         <!-- Placeholder card -->
                         <a href="#contact" class="portfolio-card portfolio-card-cta reveal"
-                            onclick="gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
+                            onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
                             <div class="card-cta-inner">
                                 <div class="card-cta-icon">+</div>
                                 <h3>Your Project Here</h3>
@@ -619,66 +619,56 @@
                 </div>
         </section>
 
-        <!-- Contact -->
-        <section class="contact section">
-            <div class="container contact-narrow">
-                <div class="section-label reveal">Contact</div>
-                <h2 class="section-title reveal">Questions? Get in touch.</h2>
-                <p class="section-sub reveal" style="margin-bottom: 24px;">We reply within 24 hours.</p>
-                <div id="contact">
-                    <form class="contact-form reveal" id="contactForm"
-                        action="https://5osdsd7re7htcmddembdmucjv40ikqlo.lambda-url.us-east-1.on.aws/" method="POST">
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" placeholder="Jane Smith" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Project Type</label>
-                            <select id="subject" name="subject">
-                                <option value="">Select a service...</option>
-                                <option value="new-website" selected>New Website</option>
-                                <option value="redesign">Website Redesign</option>
-                                <option value="ecommerce">E-Commerce</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Tell Us About Your Project</label>
-                            <textarea id="message" name="message" rows="5"
-                                placeholder="Describe your project, goals, timeline..." required></textarea>
-                        </div>
-
-                        <!-- HONEYPOT (Anti-Spam) -->
-                        <div style="display:none;" aria-hidden="true">
-                            <label for="website_url">Leave this field blank</label>
-                            <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off" />
-                        </div>
-
-                        <!-- Website Identifier -->
-                        <input type="hidden" name="domain" value="nuri.software" />
-
-                        <!-- Redirection after success -->
-                        <input type="hidden" name="_redirect" value="https://nuri.software/studio/#success" />
-
-                        <input type="hidden" name="_subject" value="New project enquiry from Nuri website" />
-
-                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn"
-                            onclick="gtag('event', 'click', { 'event_category': 'Contact', 'event_label': 'Submit Form' });">
-                            <span class="btn-text">Send Message</span>
-                            <span class="btn-icon">→</span>
-                        </button>
-                        <div class="form-success" id="formSuccess">
-                            <span>✓</span> Thanks! We'll be in touch within 24 hours.
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
     </main>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+        <div class="modal-content checkout-modal">
+            <button type="button" class="close-btn" id="closeContact" aria-label="Close contact form" onclick="closeContactModal()">&times;</button>
+            <h3 id="contactModalTitle" class="pane-title">Contact us</h3>
+            <p class="pane-desc">Questions about the $1/month plan? We reply within 24 hours.</p>
+            <form id="contactForm"
+                action="https://5osdsd7re7htcmddembdmucjv40ikqlo.lambda-url.us-east-1.on.aws/" method="POST">
+                <div class="form-field">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+                </div>
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+                </div>
+                <div class="form-field">
+                    <label for="subject">Project Type</label>
+                    <select id="subject" name="subject">
+                        <option value="new-website" selected>New Website</option>
+                        <option value="redesign">Website Redesign</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4"
+                        placeholder="Ask a question or describe your business..." required></textarea>
+                </div>
+
+                <!-- HONEYPOT (Anti-Spam) -->
+                <div style="display:none;" aria-hidden="true">
+                    <label for="website_url">Leave this field blank</label>
+                    <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <input type="hidden" name="domain" value="nuri.software" />
+                <input type="hidden" name="_redirect" value="https://nuri.software/studio/#success" />
+                <input type="hidden" name="_subject" value="New project enquiry from Nuri Studio" />
+
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn"
+                    onclick="gtag('event', 'click', { 'event_category': 'Contact', 'event_label': 'Submit Form' });">
+                    <span class="btn-text">Send Message</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Success Modal -->
     <div id="successModal" class="modal-overlay hidden">
@@ -707,7 +697,7 @@
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
                     <a href="/studio/#portfolio">Portfolio</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#contact" onclick="event.preventDefault(); openContactModal();">Contact</a>
                 </div>
                 <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>
             </div>
@@ -931,6 +921,35 @@
     document.getElementById('closeCheckout').addEventListener('click', closeCheckoutModal);
     document.getElementById('checkoutModal').addEventListener('click', function(e) {
         if (e.target === this) closeCheckoutModal();
+    });
+
+    function openContactModal() {
+        var m = document.getElementById('contactModal');
+        if (m) {
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeContactModal() {
+        var m = document.getElementById('contactModal');
+        if (m) {
+            m.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    var contactModalEl = document.getElementById('contactModal');
+    if (contactModalEl) {
+        contactModalEl.addEventListener('click', function(e) {
+            if (e.target === this) closeContactModal();
+        });
+    }
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeCheckoutModal();
+            closeContactModal();
+        }
     });
 
     // ── Google Sign-In ────────────────────────────────────────────

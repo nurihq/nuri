@@ -235,9 +235,13 @@ body.light-mode .auth-signout-btn { border-color: #cbd5e1; color: #475569; }
 body.light-mode .auth-signout-btn:hover { background: rgba(239, 68, 68, 0.08); border-color: #ef4444; color: #dc2626; }
 body.light-mode .form-field label { color: #1e293b; }
 body.light-mode .form-field input,
+body.light-mode .form-field select,
 body.light-mode .form-field textarea { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
 body.light-mode .form-field input:focus,
+body.light-mode .form-field select:focus,
 body.light-mode .form-field textarea:focus { border-color: #8b5cf6; background: #ffffff; }
+.form-field select { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #181826; border: 1px solid #2d2d42; border-radius: 8px; color: #ffffff; font-size: 0.9rem; font-family: inherit; }
+.form-field select:focus { border-color: #8b5cf6; outline: none; box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25); }
 body.light-mode .checkout-modal .btn-ghost { border-color: #cbd5e1; color: #475569; }
 body.light-mode .checkout-modal .btn-ghost:hover { color: #0f172a; border-color: #94a3b8; background: #f1f5f9; }
 body.light-mode .pricing-summary { background: #f8fafc; border-color: #e2e8f0; }
