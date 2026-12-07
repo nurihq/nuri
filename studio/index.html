@@ -158,49 +158,38 @@
                 <p class="ent-sub">Built, hosted, and measured for your business for $1/month.</p>
             </div>
             <div class="container">
-                <div class="ent-grid">
+                <div class="ent-grid studio-grid-3">
                     <a href="#checkout" class="ent-card studio-card-golden"
                         onclick="event.preventDefault(); openCheckout(); gtag('event','click',{'event_category':'Studio','event_label':'Golden Path Card'});">
                         <div class="ent-card-top">
                             <span class="ent-price">$1/mo</span>
                             <span class="ent-time" id="spotsInline">28 spots left</span>
                         </div>
-                        <h2>Sign Me Up</h2>
+                        <h2>Sign me up</h2>
                         <p>Claim your custom website in 3 quick steps. We start building within 24 hours.</p>
                         <span class="hub-go"><span>Claim your spot</span><span class="hub-arrow">→</span></span>
                     </a>
 
                     <a href="#expect" class="ent-card"
-                        onclick="event.preventDefault(); openExpectModal(); gtag('event','click',{'event_category':'Studio','event_label':'What to Expect Card'});">
+                        onclick="event.preventDefault(); openExpectModal(); gtag('event','click',{'event_category':'Studio','event_label':'What Do I Get Card'});">
                         <div class="ent-card-top">
                             <span class="ent-price">Scope</span>
                             <span class="ent-time">Clear terms</span>
                         </div>
-                        <h2>What to Expect</h2>
-                        <p>A clear breakdown of everything included in $1/month and what is not.</p>
+                        <h2>What do I get?</h2>
+                        <p>Custom build, hosting, built-in customer analytics, and what is outside the plan.</p>
                         <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
                     </a>
 
                     <a href="#portfolio" class="ent-card"
                         onclick="event.preventDefault(); openPortfolioModal(); gtag('event','click',{'event_category':'Studio','event_label':'Portfolio Card'});">
                         <div class="ent-card-top">
-                            <span class="ent-price">Work</span>
-                            <span class="ent-time">6 tiles</span>
+                            <span class="ent-price">Portfolio</span>
+                            <span class="ent-time">6 sites</span>
                         </div>
-                        <h2>Portfolio</h2>
-                        <p>See custom websites and web apps we have brought to life from scratch.</p>
-                        <span class="hub-go"><span>View portfolio</span><span class="hub-arrow">→</span></span>
-                    </a>
-
-                    <a href="#insights" class="ent-card"
-                        onclick="event.preventDefault(); openInsightsModal(); gtag('event','click',{'event_category':'Studio','event_label':'Customer Insights Card'});">
-                        <div class="ent-card-top">
-                            <span class="ent-price">Data</span>
-                            <span class="ent-time">Built in</span>
-                        </div>
-                        <h2>Customer Insights</h2>
-                        <p>Built-in analytics so you see who visits, where they come from, and what converts.</p>
-                        <span class="hub-go"><span>Learn more</span><span class="hub-arrow">→</span></span>
+                        <h2>Show me what it could look like</h2>
+                        <p>Browse custom websites and web apps we have brought to life from scratch.</p>
+                        <span class="hub-go"><span>See for yourself</span><span class="hub-arrow">→</span></span>
                     </a>
                 </div>
                 <p class="fine-print">* Domain registration is not included in the $1/month price. We can set up a custom domain for you at cost price.</p>
@@ -213,7 +202,7 @@
             <button type="button" class="close-btn" aria-label="Close details" onclick="closeExpectModal()">&times;</button>
             <div class="portfolio-modal-head">
                 <span class="hub-kicker">Nuri Studio · $1/month</span>
-                <h3 id="expectModalTitle" class="pane-title">What to expect</h3>
+                <h3 id="expectModalTitle" class="pane-title">What do I get?</h3>
             </div>
             <div class="offer-columns">
                 <div class="offer-col">
@@ -221,7 +210,7 @@
                     <ul class="offer-list offer-yes">
                         <li><strong>Custom design &amp; build:</strong> A fast, mobile-ready site built for your business (pages, menus, hours, location, links, and contact form).</li>
                         <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
-                        <li><strong>Customer analytics:</strong> Google Analytics built in so you see who visits, where they come from, and what converts.</li>
+                        <li><strong>Customer insights &amp; analytics:</strong> Google Analytics configured from day one with zero setup. Track daily traffic, acquisition channels (Google, Instagram, Maps), mobile vs. desktop, and key clicks/conversions.</li>
                         <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes as your business updates.</li>
                         <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost price, or use a free subdomain.</li>
                         <li><strong>Fast turnaround:</strong> We start building within 24 hours of sign-up.</li>
@@ -240,28 +229,6 @@
             <div class="offer-actions">
                 <button type="button" class="btn btn-primary btn-sm" onclick="closeExpectModal(); openCheckout();">Claim your $1/month site →</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpectModal(); openContactModal();">Contact us</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Customer Insights Modal -->
-    <div id="insightsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="insightsModalTitle">
-        <div class="modal-content checkout-modal ent-detail-modal">
-            <button type="button" class="close-btn" aria-label="Close customer insights" onclick="closeInsightsModal()">&times;</button>
-            <div class="ent-detail-meta">
-                <span class="ent-price">Built in</span>
-                <span class="ent-time">Included in $1/mo</span>
-            </div>
-            <h3 id="insightsModalTitle" class="pane-title">Customer Insights</h3>
-            <p class="pane-desc">Every Nuri Studio website ships with Google Analytics configured from day one, with zero technical setup on your side.</p>
-            <ul class="offer-list offer-yes ent-detail-list">
-                <li><strong>Traffic &amp; audience:</strong> See how many people visit your site daily, weekly, and monthly, and where they are located.</li>
-                <li><strong>Acquisition channels:</strong> Know whether customers find you from Google Search, Instagram, Maps, or direct links.</li>
-                <li><strong>Key actions &amp; clicks:</strong> Track menu views, delivery links, phone/map taps, and contact form submissions.</li>
-                <li><strong>Mobile vs. desktop:</strong> Understand how customers browse so your site stays focused on what converts.</li>
-            </ul>
-            <div class="ent-detail-actions">
-                <button type="button" class="btn btn-primary btn-full" onclick="closeInsightsModal(); openCheckout();">Claim your $1/month site →</button>
             </div>
         </div>
     </div>

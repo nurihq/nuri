@@ -408,7 +408,9 @@ body.enterprise-page .footer-copy { margin: 0; font-size: 0.78rem; }
   .ent-grid { grid-template-columns: 1fr; }
 }
 
-/* --- Studio 4-card golden-path & expect modal --- */
+/* --- Studio 3-card golden-path & expect modal --- */
+.studio-grid-3 { grid-template-columns: repeat(3, 1fr); max-width: 960px; }
+@media (max-width: 820px) { .studio-grid-3 { grid-template-columns: 1fr; } }
 .studio-card-golden {
   border-color: var(--border-hover);
   box-shadow: 0 10px 36px rgba(var(--accent-rgb), 0.14);
