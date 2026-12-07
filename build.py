@@ -106,7 +106,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
             </div>
         </div>
     </footer>
-    <script src="/nuri-core.js?v=2.2"></script>
+    <script src="/nuri-core.js?v=2.3"></script>
 </body>
 </html>
 '''

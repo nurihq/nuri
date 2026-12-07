@@ -472,4 +472,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    document.querySelectorAll('.title-en').forEach(el => {
+        el.dataset.text = el.textContent.trim();
+    });
 });

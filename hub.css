@@ -170,13 +170,29 @@ body.studio-page .kanji-card { padding: 36px; }
   body.studio-page .portfolio-grid { grid-template-columns: 1fr; }
 }
 
-/* --- Light mode: dull hero backlight & clean outline on gradient titles --- */
+/* --- Light mode: dull hero backlight & gradient outline on gradient titles --- */
 body.light-mode .hero-orb { opacity: 0.15; }
 body.light-mode .title-en {
-  filter:
-    drop-shadow(1px 0 0 rgba(124, 58, 237, 0.5))
-    drop-shadow(-1px 0 0 rgba(124, 58, 237, 0.5))
-    drop-shadow(0 1px 0 rgba(124, 58, 237, 0.5))
-    drop-shadow(0 -1px 0 rgba(124, 58, 237, 0.5));
+  position: relative;
+  z-index: 0;
   padding-bottom: 0.12em;
+}
+body.light-mode .title-en::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(1px 0 0 rgba(91, 33, 182, 0.75))
+    drop-shadow(-1px 0 0 rgba(91, 33, 182, 0.75))
+    drop-shadow(0 1px 0 rgba(91, 33, 182, 0.75))
+    drop-shadow(0 -1px 0 rgba(91, 33, 182, 0.75));
+  -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
 }
