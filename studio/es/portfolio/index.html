@@ -148,55 +148,125 @@
 
     <main>
         <!-- Hero -->
-        <section class="studio-offer section" id="hero">
+        <section class="studio-offer" id="hero">
             <div class="hero-bg">
                 <div class="hero-orb orb-1"></div>
                 <div class="hero-orb orb-2"></div>
             </div>
+            <div class="ent-hero">
+                <span class="hub-kicker">Nuri Studio</span>
+                <h1 class="ent-title"><span class="title-en">$1/month</span></h1>
+                <p class="ent-sub">Custom websites built, hosted, and measured for your business.</p>
+            </div>
             <div class="container">
-                <div class="offer-card reveal">
-                    <div class="offer-header">
-                        <span class="hub-kicker">Nuri Studio</span>
-                        <h1 class="offer-price"><span class="title-en">$1</span><span class="title-jp">/month*</span></h1>
-                        <p class="offer-lead">A custom website built, hosted, and measured for your business.</p>
-                    </div>
-
-                    <div class="offer-columns">
-                        <div class="offer-col">
-                            <h3>What to expect</h3>
-                            <ul class="offer-list offer-yes">
-                                <li><strong>Custom design &amp; build:</strong> A fast, mobile-ready site built for your business (pages, menus, hours, location, links, and contact form).</li>
-                                <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
-                                <li><strong>Customer analytics:</strong> Google Analytics built in so you see who visits, where they come from, and what converts.</li>
-                                <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes as your business updates.</li>
-                                <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost price, or use a free subdomain.</li>
-                                <li><strong>Fast turnaround:</strong> We start building within 24 hours of sign-up.</li>
-                            </ul>
+                <div class="ent-grid">
+                    <a href="#checkout" class="ent-card studio-card-golden"
+                        onclick="event.preventDefault(); openCheckout(); gtag('event','click',{'event_category':'Studio','event_label':'Golden Path Card'});">
+                        <div class="ent-card-top">
+                            <span class="ent-price">$1/mo</span>
+                            <span class="ent-time" id="spotsInline">28 spots left</span>
                         </div>
-                        <div class="offer-col">
-                            <h3>What not to expect</h3>
-                            <ul class="offer-list offer-no">
-                                <li><strong>Domain registration fees:</strong> Domain purchase and renewal are not included in the $1/month price (billed at cost if we set it up).</li>
-                                <li><strong>Custom web apps or software:</strong> User accounts, complex databases, dashboards, or full e-commerce checkouts are outside this plan.</li>
-                                <li><strong>Paid third-party tools:</strong> Paid booking, POS, email, or SaaS subscriptions you integrate are billed by those providers.</li>
-                                <li><strong>Content creation:</strong> Original photography, video, or brand shoots aren't included. You share your info and photos, we build the site.</li>
-                            </ul>
-                        </div>
-                    </div>
+                        <h2>Sign Me Up</h2>
+                        <p>Claim your custom website in 3 quick steps. We start building within 24 hours.</p>
+                        <span class="hub-go"><span>Claim your spot</span><span class="hub-arrow">→</span></span>
+                    </a>
 
-                    <div class="offer-actions">
-                        <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout()"
-                            onmousedown="gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Claim $1 Site' });">Claim
-                            your $1/month site <span id="spotsInline" class="spots-inline"></span></button>
-                        <button type="button" class="btn btn-ghost btn-sm"
-                            onclick="openContactModal(); gtag('event', 'click', { 'event_category': 'Offer', 'event_label': 'Contact Us' });">Contact us</button>
-                    </div>
-                    <p class="fine-print">* Domain is not included in the $1/month price. Custom domains are purchased separately, and we can set one up for you at cost price.</p>
+                    <a href="#expect" class="ent-card"
+                        onclick="event.preventDefault(); openExpectModal(); gtag('event','click',{'event_category':'Studio','event_label':'What to Expect Card'});">
+                        <div class="ent-card-top">
+                            <span class="ent-price">Scope</span>
+                            <span class="ent-time">Clear terms</span>
+                        </div>
+                        <h2>What to Expect</h2>
+                        <p>A clear breakdown of everything included in $1/month and what is not.</p>
+                        <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
+                    </a>
+
+                    <a href="#portfolio" class="ent-card"
+                        onclick="event.preventDefault(); openPortfolioModal(); gtag('event','click',{'event_category':'Studio','event_label':'Portfolio Card'});">
+                        <div class="ent-card-top">
+                            <span class="ent-price">Work</span>
+                            <span class="ent-time">9 sites</span>
+                        </div>
+                        <h2>Portfolio</h2>
+                        <p>See custom websites and web apps we have brought to life from scratch.</p>
+                        <span class="hub-go"><span>View portfolio</span><span class="hub-arrow">→</span></span>
+                    </a>
+
+                    <a href="#insights" class="ent-card"
+                        onclick="event.preventDefault(); openInsightsModal(); gtag('event','click',{'event_category':'Studio','event_label':'Customer Insights Card'});">
+                        <div class="ent-card-top">
+                            <span class="ent-price">Data</span>
+                            <span class="ent-time">Built in</span>
+                        </div>
+                        <h2>Customer Insights</h2>
+                        <p>Built-in analytics so you see who visits, where they come from, and what converts.</p>
+                        <span class="hub-go"><span>Learn more</span><span class="hub-arrow">→</span></span>
+                    </a>
                 </div>
+                <p class="fine-print">* Domain registration is not included in the $1/month price. We can set up a custom domain for you at cost price.</p>
             </div>
         </section>
+    </main>
+    <!-- What to Expect Modal -->
+    <div id="expectModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="expectModalTitle">
+        <div class="modal-content expect-modal">
+            <button type="button" class="close-btn" aria-label="Close details" onclick="closeExpectModal()">&times;</button>
+            <div class="portfolio-modal-head">
+                <span class="hub-kicker">Nuri Studio · $1/month</span>
+                <h3 id="expectModalTitle" class="pane-title">What to expect</h3>
+            </div>
+            <div class="offer-columns">
+                <div class="offer-col">
+                    <h3>Included</h3>
+                    <ul class="offer-list offer-yes">
+                        <li><strong>Custom design &amp; build:</strong> A fast, mobile-ready site built for your business (pages, menus, hours, location, links, and contact form).</li>
+                        <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
+                        <li><strong>Customer analytics:</strong> Google Analytics built in so you see who visits, where they come from, and what converts.</li>
+                        <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes as your business updates.</li>
+                        <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost price, or use a free subdomain.</li>
+                        <li><strong>Fast turnaround:</strong> We start building within 24 hours of sign-up.</li>
+                    </ul>
+                </div>
+                <div class="offer-col">
+                    <h3>Not included</h3>
+                    <ul class="offer-list offer-no">
+                        <li><strong>Domain registration fees:</strong> Domain purchase and renewal are not included in the $1/month price (billed at cost if we set it up).</li>
+                        <li><strong>Custom web apps or software:</strong> User accounts, complex databases, dashboards, or full e-commerce checkouts are outside this plan.</li>
+                        <li><strong>Paid third-party tools:</strong> Paid booking, POS, email, or SaaS subscriptions you integrate are billed by those providers.</li>
+                        <li><strong>Content creation:</strong> Original photography, video, or brand shoots aren't included. You share your info and photos, we build the site.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeExpectModal(); openCheckout();">Claim your $1/month site →</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpectModal(); openContactModal();">Contact us</button>
+            </div>
+        </div>
+    </div>
 
-        </main>
+    <!-- Customer Insights Modal -->
+    <div id="insightsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="insightsModalTitle">
+        <div class="modal-content checkout-modal ent-detail-modal">
+            <button type="button" class="close-btn" aria-label="Close customer insights" onclick="closeInsightsModal()">&times;</button>
+            <div class="ent-detail-meta">
+                <span class="ent-price">Built in</span>
+                <span class="ent-time">Included in $1/mo</span>
+            </div>
+            <h3 id="insightsModalTitle" class="pane-title">Customer Insights</h3>
+            <p class="pane-desc">Every Nuri Studio website ships with Google Analytics configured from day one, with zero technical setup on your side.</p>
+            <ul class="offer-list offer-yes ent-detail-list">
+                <li><strong>Traffic &amp; audience:</strong> See how many people visit your site daily, weekly, and monthly, and where they are located.</li>
+                <li><strong>Acquisition channels:</strong> Know whether customers find you from Google Search, Instagram, Maps, or direct links.</li>
+                <li><strong>Key actions &amp; clicks:</strong> Track menu views, delivery links, phone/map taps, and contact form submissions.</li>
+                <li><strong>Mobile vs. desktop:</strong> Understand how customers browse so your site stays focused on what converts.</li>
+            </ul>
+            <div class="ent-detail-actions">
+                <button type="button" class="btn btn-primary btn-full" onclick="closeInsightsModal(); openCheckout();">Claim your $1/month site →</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Portfolio Modal -->
     <div id="portfolioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
         <div class="modal-content portfolio-modal">
@@ -873,7 +943,7 @@
             }
         } catch (e) {}
         var sc = document.getElementById('spotsCount'); if (sc) sc.textContent = spotsLeft;
-        var si = document.getElementById('spotsInline'); if (si) si.textContent = '· ' + spotsLeft + ' spots left';
+        var si = document.getElementById('spotsInline'); if (si) si.textContent = spotsLeft + ' spots left';
     })();
 
     // ── Stepper Navigation ────────────────────────────────────────
@@ -955,7 +1025,31 @@
             closeCheckoutModal();
             closeContactModal();
             closePortfolioModal();
+            closeExpectModal();
+            closeInsightsModal();
         }
+    });
+    function openExpectModal() {
+        var m = document.getElementById('expectModal');
+        if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeExpectModal() {
+        var m = document.getElementById('expectModal');
+        if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
+    }
+    function openInsightsModal() {
+        var m = document.getElementById('insightsModal');
+        if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeInsightsModal() {
+        var m = document.getElementById('insightsModal');
+        if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
+    }
+    ['expectModal', 'insightsModal'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', function(e) {
+            if (e.target === this) { el.classList.add('hidden'); document.body.style.overflow = ''; }
+        });
     });
     function openPortfolioModal() {
         var m = document.getElementById('portfolioModal');
@@ -1153,7 +1247,7 @@
                 var spotsEl = document.getElementById('spotsCount');
                 if (spotsEl) spotsEl.textContent = spotsLeft;
                 var si = document.getElementById('spotsInline');
-                if (si) si.textContent = '· ' + spotsLeft + ' spots left';
+                if (si) si.textContent = spotsLeft + ' spots left';
 
                 gtag('event', 'purchase', {
                     event_category: 'Campaign',

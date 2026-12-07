@@ -406,3 +406,16 @@ body.enterprise-page .footer-copy { margin: 0; font-size: 0.78rem; }
 @media (max-width: 580px) {
   .ent-grid { grid-template-columns: 1fr; }
 }
+
+/* --- Studio 4-card golden-path & expect modal --- */
+.studio-card-golden {
+  border-color: var(--border-hover);
+  box-shadow: 0 10px 36px rgba(139, 92, 246, 0.14);
+}
+.modal-content.expect-modal {
+  max-width: 880px;
+  width: 100%;
+  text-align: left;
+  padding: 26px 30px 24px;
+}
+.expect-modal .offer-columns { padding: 16px 0; margin-bottom: 18px; }
