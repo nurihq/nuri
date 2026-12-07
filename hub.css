@@ -200,9 +200,7 @@ body.light-mode .title-en::before {
 
 /* --- Light mode: theme-matched checkout & success modals --- */
 body.light-mode .modal-overlay {
-  background: rgba(241, 245, 249, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.25);
 }
 body.light-mode .modal-content {
   background: #ffffff;
