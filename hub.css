@@ -253,7 +253,8 @@ body.light-mode .sub-pill { background: #f8fafc; border-color: #e2e8f0; color: #
 body.light-mode .sub-pill code { color: #7c3aed; }
 
 /* --- Studio: single focused $1 offer card --- */
-.studio-offer { position: relative; padding: 66px 0 8px !important; overflow: hidden; }
+.studio-offer { position: relative; padding: 66px 0 8px !important; overflow: visible; }
+.studio-offer .hero-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .offer-card {
   position: relative;
   z-index: 1;
