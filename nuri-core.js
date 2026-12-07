@@ -426,8 +426,8 @@ Object.assign(nuriTranslations.es, esAdditions);
 
 document.addEventListener("DOMContentLoaded", () => {
     let activeLang = 'en';
-    if (window.siteLang === 'ge' || window.location.pathname.startsWith('/ge')) activeLang = 'ge';
-    else if (window.siteLang === 'es' || window.location.pathname.startsWith('/es')) activeLang = 'es';
+    if (window.siteLang === 'ge' || window.location.pathname.startsWith('/studio/ge')) activeLang = 'ge';
+    else if (window.siteLang === 'es' || window.location.pathname.startsWith('/studio/es')) activeLang = 'es';
 
     // Dropdown UI logic
     const currentLangFlag = document.getElementById("currentLangFlag");

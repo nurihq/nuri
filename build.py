@@ -1,108 +1,195 @@
+"""Static site builder for nuri.software.
+
+Source (edit these):
+  src/websites.html          -> /studio/ (+ /studio/{en,ge,es}/, portfolio, failures)
+  src/home.body.html         -> /
+  src/enterprise/*.body.html -> /enterprise/, /enterprise/packages/, /enterprise/contact/
+
+Legacy routes (/en, /ge, /es, their /portfolio, /failures) become redirects to /studio/...
+Run:  python3 build.py
+"""
 import os
 import re
 
+SITE = 'https://nuri.software'
+
+
+def read(p):
+    with open(p, 'r', encoding='utf-8') as f:
+        return f.read()
+
+
+def write(p, s):
+    d = os.path.dirname(p)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(s)
+
+
+# ───────────────────────── Hub pages (home + consulting) ─────────────────────────
+NAV = [('/studio/', 'Websites', 'studio'), ('/enterprise/', 'Consulting', 'enterprise'),
+       ('/enterprise/packages/', 'Packages', 'packages')]
+
+
+def hub_page(path, title, desc, body, active=None, with_modal=False):
+    links = ''.join(
+        f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
+    modal = '''
+    <div id="successModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn" aria-label="Close">&times;</button>
+            <div style="font-size: 3rem; margin-bottom: 16px;">✨</div>
+            <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 8px;">Message Sent!</h3>
+            <p style="color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;">Thanks for reaching out! We'll be in touch with you shortly.</p>
+            <button class="btn btn-primary" style="width: 100%;" onclick="document.getElementById('successModal').classList.add('hidden')">Continue</button>
+        </div>
+    </div>''' if with_modal else ''
+    url = SITE + path
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W6KYEJ23QR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {{ dataLayer.push(arguments); }}
+        gtag('js', new Date());
+        gtag('config', 'G-W6KYEJ23QR');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content="{desc}" />
+    <link rel="canonical" href="{url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{url}" />
+    <meta property="og:title" content="{title}" />
+    <meta property="og:description" content="{desc}" />
+    <meta property="og:image" content="{SITE}/img/og-image.png" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/hub.css" />
+</head>
+<body>
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" aria-label="Nuri home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                {links}
+                <li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>
+                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span></button></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+{body}
+    </main>{modal}
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand"><a href="/" class="footer-home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a></div>
+                <p class="footer-tagline">We paint the web with purpose.</p>
+                <div class="footer-links">
+                    <a href="/studio/">Websites</a>
+                    <a href="/enterprise/">Consulting</a>
+                    <a href="/enterprise/packages/">Packages</a>
+                    <a href="/enterprise/contact/">Contact</a>
+                </div>
+                <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/nuri-core.js?v=2.2"></script>
+</body>
+</html>
+'''
+
+
+# ───────────────────────── Websites page variants ─────────────────────────
+TITLE = '<title>Nuri ぬり — Websites for $1/month</title>'
+
+
+def set_lang(doc, lang):
+    return doc.replace('</head>', f'    <script>window.siteLang = "{lang}";</script>\n</head>')
+
+
+def set_portfolio_og(doc):
+    doc = doc.replace(f'content="{SITE}/img/og-image.png"', f'content="{SITE}/img/portfolio/mao.png"')
+    doc = doc.replace(TITLE, '<title>Portfolio | Nuri ぬり</title>')
+    doc = doc.replace('Nuri ぬり — Websites for $1/month"', 'Portfolio | Nuri ぬり"')
+    return doc
+
+
+def set_portfolio_scroll(doc):
+    return doc.replace('</body>', '    <script>\n'
+                       '      document.addEventListener("DOMContentLoaded", function() {\n'
+                       '        setTimeout(function() {\n'
+                       '          var section = document.getElementById("portfolio");\n'
+                       '          if (section) section.scrollIntoView();\n'
+                       '        }, 100);\n'
+                       '      });\n'
+                       '    </script>\n</body>')
+
+
+def create_failures_page(doc):
+    comments = re.compile(r'<!--\s*(<a [^>]*class="[^"]*portfolio-card[^"]*"[^>]*>.*?</a>)\s*-->', re.DOTALL)
+    failed = comments.findall(doc)
+    parts = doc.split('<div class="portfolio-grid" id="portfolioGrid">')
+    if len(parts) > 1:
+        prefix = parts[0] + '<div class="portfolio-grid" id="portfolioGrid">'
+        sub = parts[1].split('<button class="carousel-btn carousel-next"')
+        suffix = '<button class="carousel-btn carousel-next"' + sub[1]
+        doc = prefix + '\n' + '\n'.join(failed) + '\n                    </div>\n                    ' + suffix
+    doc = doc.replace(TITLE, '<title>Ghost Route</title>')
+    doc = doc.replace("Sites we've brought to life.", 'Failed Ghost Route')
+    return doc
+
+
+def redirect(to):
+    return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Redirecting…</title>'
+            f'<link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<script>location.replace("{to}" + location.hash);</script></head>'
+            f'<body><a href="{to}">Moved to {to}</a></body></html>\n')
+
+
 def build():
-    with open('index.html', 'r', encoding='utf-8') as f:
-        html = f.read()
+    # Home + consulting
+    write('index.html', hub_page('/', 'Nuri ぬり — Websites & Technical Consulting',
+          'Nuri builds custom websites for $1/month (domain included) and delivers fixed-price technical consulting.',
+          read('src/home.body.html')))
+    write('enterprise/index.html', hub_page('/enterprise/', 'Consulting | Nuri ぬり',
+          'Software, AI, automation, and infrastructure. Fixed-price technical deliverables, like a custom MCP server in 2 weeks for $5,000.',
+          read('src/enterprise/index.body.html'), active='enterprise'))
+    write('enterprise/packages/index.html', hub_page('/enterprise/packages/', 'Fixed-Price Packages | Nuri ぬり',
+          'Specific technical deliverables at a fixed price and timeline. No hourly billing.',
+          read('src/enterprise/packages.body.html'), active='packages'))
+    write('enterprise/contact/index.html', hub_page('/enterprise/contact/', 'Contact | Nuri Consulting',
+          'Tell us what you need built. We reply within 24 hours with questions or a fixed-price quote.',
+          read('src/enterprise/contact.body.html'), active='enterprise', with_modal=True))
 
-    # Add <base href="/"> immediately after <head>
-    html = html.replace('<head>', '<head>\n    <base href="/">')
+    # Websites (all former routes live under /studio/)
+    html = read('src/websites.html')
+    write('studio/index.html', html)
+    for lang in ('en', 'ge', 'es'):
+        doc = set_lang(html, lang)
+        write(f'studio/{lang}/index.html', doc)
+        write(f'studio/{lang}/portfolio/index.html', set_portfolio_scroll(set_portfolio_og(doc)))
+    write('studio/portfolio/index.html', set_portfolio_scroll(set_portfolio_og(html)))
+    write('studio/failures/index.html', set_lang(create_failures_page(html), 'en'))
 
-    # Add language script
-    def set_lang(doc, lang):
-        return doc.replace('</head>', f'    <script>window.siteLang = "{lang}";</script>\n</head>')
+    # Legacy routes -> redirects
+    for lang in ('en', 'ge', 'es'):
+        write(f'{lang}/index.html', redirect(f'/studio/{lang}/'))
+        write(f'{lang}/portfolio/index.html', redirect(f'/studio/{lang}/portfolio/'))
+    write('failures/index.html', redirect('/studio/failures/'))
 
-    # Add OG image replacement for portfolio
-    def set_portfolio_og(doc):
-        # We replace the default og:image with one of the colorful portfolio images, e.g., honeyboba.png
-        doc = doc.replace(
-            '<meta property="og:image" content="https://nuri.software/img/og-image.png" />',
-            '<meta property="og:image" content="https://nuri.software/img/portfolio/mao.png" />'
-        )
-        # Update titles to show it's the portfolio
-        doc = doc.replace(
-            '<title>Nuri ぬり — Web Development</title>',
-            '<title>Portfolio | Nuri ぬり</title>'
-        )
-        doc = doc.replace(
-            '<meta property="og:title" content="Nuri ぬり — Web Development" />',
-            '<meta property="og:title" content="Portfolio | Nuri ぬり" />'
-        )
-        doc = doc.replace(
-            '<meta property="twitter:title" content="Nuri ぬり — Web Development" />',
-            '<meta property="twitter:title" content="Portfolio | Nuri ぬり" />'
-        )
-        return doc
+    print('Built: /, /studio/*, /enterprise/*, legacy redirects')
 
-    # Add auto-scroll to portfolio
-    def set_portfolio_scroll(doc):
-        return doc.replace('</body>', '    <script>\n'
-                                      '      document.addEventListener("DOMContentLoaded", function() {\n'
-                                      '        setTimeout(function() {\n'
-                                      '          var section = document.getElementById("portfolio");\n'
-                                      '          if (section) section.scrollIntoView();\n'
-                                      '        }, 100); \n'
-                                      '      });\n'
-                                      '    </script>\n</body>')
 
-    def create_failures_page(doc):
-        import re
-        comments_pattern = re.compile(r'<!--\s*(<a [^>]*class="[^"]*portfolio-card[^"]*"[^>]*>.*?</a>)\s*-->', re.DOTALL)
-        failed_cards = comments_pattern.findall(doc)
-        
-        parts = doc.split('<div class="portfolio-grid" id="portfolioGrid">')
-        if len(parts) > 1:
-            prefix = parts[0] + '<div class="portfolio-grid" id="portfolioGrid">'
-            subparts = parts[1].split('<button class="carousel-btn carousel-next"')
-            suffix = '<button class="carousel-btn carousel-next"' + subparts[1]
-            doc = prefix + '\n' + '\n'.join(failed_cards) + '\n                    </div>\n                    ' + suffix
-            
-        doc = doc.replace('<title>Nuri ぬり — Web Development</title>', '<title>Ghost Route</title>')
-        doc = doc.replace('Sites we\'ve brought to life.', 'Failed Ghost Route')
-        return doc
-
-    # Ensure directories exist
-    os.makedirs('en/portfolio', exist_ok=True)
-    os.makedirs('ge/portfolio', exist_ok=True)
-    os.makedirs('es/portfolio', exist_ok=True)
-
-    # Build /en/
-    en_html = set_lang(html, 'en')
-    with open('en/index.html', 'w', encoding='utf-8') as f:
-        f.write(en_html)
-
-    # Build /en/portfolio/
-    en_port = set_portfolio_scroll(set_portfolio_og(en_html))
-    with open('en/portfolio/index.html', 'w', encoding='utf-8') as f:
-        f.write(en_port)
-
-    # Build /ge/
-    ge_html = set_lang(html, 'ge')
-    with open('ge/index.html', 'w', encoding='utf-8') as f:
-        f.write(ge_html)
-
-    # Build /ge/portfolio/
-    ge_port = set_portfolio_scroll(set_portfolio_og(ge_html))
-    with open('ge/portfolio/index.html', 'w', encoding='utf-8') as f:
-        f.write(ge_port)
-
-    # Build /es/
-    es_html = set_lang(html, 'es')
-    with open('es/index.html', 'w', encoding='utf-8') as f:
-        f.write(es_html)
-
-    # Build /es/portfolio/
-    es_port = set_portfolio_scroll(set_portfolio_og(es_html))
-    with open('es/portfolio/index.html', 'w', encoding='utf-8') as f:
-        f.write(es_port)
-
-    # Build /failures/
-    os.makedirs('failures', exist_ok=True)
-    failures_html = set_lang(create_failures_page(html), 'en')
-    with open('failures/index.html', 'w', encoding='utf-8') as f:
-        f.write(failures_html)
-
-    print("Successfully built static routing directories!")
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     build()

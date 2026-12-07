@@ -1,0 +1,39 @@
+<section class="section" style="padding-top:150px" id="contact-page">
+    <div class="container contact-narrow">
+        <div class="section-label reveal">Contact</div>
+        <h2 class="section-title reveal">Tell us what you need.</h2>
+        <p class="section-sub reveal" style="margin-bottom:36px">We reply personally, usually within 24 hours, with questions or a scoped fixed-price quote.</p>
+        <form class="contact-form reveal" id="contactForm" action="https://5osdsd7re7htcmddembdmucjv40ikqlo.lambda-url.us-east-1.on.aws/" method="POST">
+            <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="Jane Smith" required></div>
+            <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="jane@example.com" required></div>
+            <div class="form-group"><label for="company">Company (optional)</label><input type="text" id="company" name="company" placeholder="Acme Inc."></div>
+            <div class="form-group">
+                <label for="subject">What are you interested in?</label>
+                <select id="subject" name="subject">
+                    <option value="custom">Something custom / not sure yet</option>
+                    <option value="mcp-server">Custom Internal MCP Server Setup ($5,000, 2 weeks)</option>
+                    <option value="automation-sprint">Workflow Automation Sprint ($2,500, 1 week)</option>
+                    <option value="cloud-audit">Cloud Architecture &amp; Cost Audit ($3,000, 1 week)</option>
+                    <option value="ai">AI &amp; agents</option>
+                    <option value="software">Software / web app</option>
+                    <option value="advisory">Advisory / audit</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group"><label for="message">Tell us about the problem</label><textarea id="message" name="message" rows="6" placeholder="What are you trying to achieve? Any timeline or constraints?" required></textarea></div>
+            <div style="display:none;" aria-hidden="true"><label for="website_url">Leave this field blank</label><input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="domain" value="nuri.software">
+            <input type="hidden" name="_redirect" value="https://nuri.software/enterprise/contact/#success">
+            <input type="hidden" name="_subject" value="New consulting enquiry from Nuri website">
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn" onclick="gtag('event','click',{'event_category':'Contact','event_label':'Consulting Submit'});"><span class="btn-text">Send Message</span><span class="btn-icon">→</span></button>
+            <div class="form-success" id="formSuccess"><span>✓</span> Thanks! We'll be in touch within 24 hours.</div>
+        </form>
+    </div>
+</section>
+<script>
+(function () {
+    var p = new URLSearchParams(location.search).get('package');
+    var s = document.getElementById('subject');
+    if (p && s && s.querySelector('option[value="' + p + '"]')) s.value = p;
+})();
+</script>
