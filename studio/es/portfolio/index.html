@@ -789,6 +789,11 @@
             <!-- Close button -->
             <button class="close-btn" id="closeCheckout" aria-label="Close checkout">&times;</button>
 
+            <div class="checkout-modal-head">
+                <span class="hub-kicker">Nuri Studio · $1/month</span>
+                <span id="spotsModalCount" class="spots-pill"></span>
+            </div>
+
             <!-- ── STEPPER HEADER ── -->
             <div class="modal-stepper">
                 <div class="step-item active" id="step-dot-0">
@@ -798,27 +803,29 @@
                 <div class="step-line" id="step-line-0"></div>
                 <div class="step-item" id="step-dot-1">
                     <span class="step-circle">2</span>
-                    <span class="step-text">Specs</span>
+                    <span class="step-text">Project</span>
                 </div>
                 <div class="step-line" id="step-line-1"></div>
                 <div class="step-item" id="step-dot-2">
                     <span class="step-circle">3</span>
-                    <span class="step-text">Checkout</span>
+                    <span class="step-text">Subscribe</span>
                 </div>
             </div>
 
             <!-- ════ STEP 1: SIGN IN ════ -->
             <div id="checkoutStep0" class="modal-step-pane">
-                <h3 id="checkoutTitle" class="pane-title">Claim Your $1/mo Website</h3>
-                <p class="pane-desc">
-                    Limited $1/month custom websites.<br>
-                    <span id="spotsModalCount" class="spots-highlight"></span>
-                </p>
+                <h3 id="checkoutTitle" class="pane-title">Claim your $1/month website</h3>
+                <p class="pane-desc">Sign in with Google to reserve your spot and share your brief.</p>
+
+                <ul class="offer-list offer-yes checkout-perks">
+                    <li>Custom website built within 24 hours</li>
+                    <li>Hosting and Google Analytics included</li>
+                    <li>Cancel anytime · Domain registration not included</li>
+                </ul>
 
                 <!-- When NOT signed in -->
                 <div id="auth-unauthenticated" class="auth-section">
                     <div id="googleSignInBtn" class="google-auth-btn-wrap"></div>
-                    <p class="auth-hint">Sign in with Google to reserve your spot.</p>
                 </div>
 
                 <!-- When SIGNED IN -->
@@ -973,7 +980,8 @@
         document.getElementById('checkoutModal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         document.getElementById('spotsModalCount').textContent =
-            'Only ' + spotsLeft + ' of ' + TOTAL_SPOTS + ' spots remaining.';
+            spotsLeft + ' of ' + TOTAL_SPOTS + ' spots left';
+        renderGoogleButton();
         gtag('event', 'checkout_open', { event_category: 'Campaign' });
 
         if (checkoutData.idToken) {
@@ -1097,10 +1105,11 @@
                 google.accounts.id.renderButton(
                     container,
                     {
-                        theme: 'outline',
+                        theme: document.body.classList.contains('light-mode') ? 'outline' : 'filled_black',
                         size: 'large',
-                        shape: 'rectangular',
-                        width: 280,
+                        shape: 'pill',
+                        width: 320,
+                        logo_alignment: 'center',
                         text: 'continue_with',
                     }
                 );
