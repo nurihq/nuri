@@ -83,6 +83,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     <link rel="stylesheet" href="/hub.css" />
 </head>
 <body class="{body_class}">
+    <script>(function(){{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');}})();</script>
     <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="/" class="nav-logo" aria-label="Nuri home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a>
