@@ -523,3 +523,12 @@ body.palette-mustard {
   --accent-dark-rgb: 133, 77, 14;
   --accent-tint: #fefce8;
 }
+
+/* --- Dedicated $1/month price callout on Home & Studio cards --- */
+.home-price-tag { display: flex; align-items: baseline; gap: 3px; margin: 2px 0 4px; }
+.home-price-num { font-size: 2.15rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--accent); }
+.home-price-unit { font-size: 0.92rem; font-weight: 400; color: var(--text-muted); }
+
+.card-price-inline { display: flex; align-items: baseline; gap: 2px; margin: -2px 0 2px; }
+.card-price-inline strong { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--text); }
+.card-price-inline span { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); }
