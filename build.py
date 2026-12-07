@@ -130,10 +130,7 @@ def set_portfolio_og(doc):
 def set_portfolio_scroll(doc):
     return doc.replace('</body>', '    <script>\n'
                        '      document.addEventListener("DOMContentLoaded", function() {\n'
-                       '        setTimeout(function() {\n'
-                       '          var section = document.getElementById("portfolio");\n'
-                       '          if (section) section.scrollIntoView();\n'
-                       '        }, 100);\n'
+                       '        if (typeof openPortfolioModal === "function") openPortfolioModal();\n'
                        '      });\n'
                        '    </script>\n</body>')
 
@@ -149,7 +146,7 @@ def create_failures_page(doc):
         doc = prefix + '\n' + '\n'.join(failed) + '\n                    </div>\n                    ' + suffix
     doc = doc.replace(TITLE, '<title>Ghost Route</title>')
     doc = doc.replace("Sites we've brought to life.", 'Failed Ghost Route')
-    return doc
+    return set_portfolio_scroll(doc)
 
 
 def redirect(to):

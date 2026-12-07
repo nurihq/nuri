@@ -252,7 +252,7 @@ body.light-mode .sub-pill { background: #f8fafc; border-color: #e2e8f0; color: #
 body.light-mode .sub-pill code { color: #7c3aed; }
 
 /* --- Studio: single focused $1 offer card --- */
-.studio-offer { position: relative; padding: 112px 0 40px !important; overflow: hidden; }
+.studio-offer { position: relative; padding: 80px 0 12px !important; overflow: hidden; }
 .offer-card {
   position: relative;
   z-index: 1;
@@ -261,38 +261,38 @@ body.light-mode .sub-pill code { color: #7c3aed; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 40px 40px 32px;
+  padding: 26px 34px 22px;
 }
-.offer-header { text-align: center; margin-bottom: 32px; }
-.offer-header .hub-kicker { display: block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
-.offer-price { display: flex; justify-content: center; align-items: baseline; gap: 6px; margin-bottom: 10px; }
-.offer-price .title-en { font-size: clamp(3rem, 7vw, 4.4rem); }
-.offer-price .title-jp { font-size: clamp(1.3rem, 2.8vw, 1.9rem); }
-.offer-lead { color: var(--text-muted); font-size: 0.98rem; max-width: 540px; margin: 0 auto; line-height: 1.55; }
+.offer-header { text-align: center; margin-bottom: 18px; }
+.offer-header .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.offer-price { display: flex; justify-content: center; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.offer-price .title-en { font-size: clamp(2.6rem, 6vw, 3.6rem); }
+.offer-price .title-jp { font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+.offer-lead { color: var(--text-muted); font-size: 0.92rem; max-width: 540px; margin: 0 auto; line-height: 1.5; }
 
 .offer-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding: 26px 0;
+  gap: 28px;
+  padding: 18px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 .offer-col h3 {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--text);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   font-weight: 600;
 }
-.offer-list { list-style: none; display: grid; gap: 11px; }
+.offer-list { list-style: none; display: grid; gap: 8px; }
 .offer-list li {
   position: relative;
-  padding-left: 20px;
-  font-size: 0.86rem;
-  line-height: 1.55;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.48;
   color: var(--text-muted);
 }
 .offer-list li strong { color: var(--text); font-weight: 600; }
@@ -305,3 +305,24 @@ body.light-mode .sub-pill code { color: #7c3aed; }
   .offer-card { padding: 28px 20px 24px; }
   .offer-columns { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* --- Studio: single-screen layout & portfolio modal --- */
+body.studio-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.studio-page main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+body.studio-page .footer { background: transparent; border-top: none; padding: 14px 0 18px; }
+body.studio-page .footer-brand,
+body.studio-page .footer-tagline,
+body.studio-page .footer-links { display: none; }
+body.studio-page .footer-copy { margin: 0; font-size: 0.78rem; }
+
+.modal-content.portfolio-modal {
+  max-width: 1040px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  text-align: left;
+  padding: 28px 28px 24px;
+}
+.portfolio-modal-head { margin-bottom: 18px; }
+.portfolio-modal-head .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.portfolio-modal .reveal { opacity: 1 !important; transform: none !important; }

@@ -107,7 +107,7 @@
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#portfolio" onclick="event.preventDefault(); openPortfolioModal();">Portfolio</a></li>
                 <li><a href="#contact" class="nav-cta"
                         onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact</a></li>
                 <li style="position: relative;" id="langDropdownContainer">
@@ -194,12 +194,16 @@
             </div>
         </section>
 
-        <!-- Portfolio -->
-        <section class="portfolio section" id="portfolio">
-            <div class="container">
-                <div class="section-label reveal">Portfolio</div>
-                <h2 class="section-title reveal">Sites we've brought to life.</h2>
-                <div class="portfolio-carousel-wrapper">
+        </main>
+    <!-- Portfolio Modal -->
+    <div id="portfolioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
+        <div class="modal-content portfolio-modal">
+            <button type="button" class="close-btn" id="closePortfolio" aria-label="Close portfolio" onclick="closePortfolioModal()">&times;</button>
+            <div class="portfolio-modal-head">
+                <span class="hub-kicker">Portfolio</span>
+                <h3 id="portfolioModalTitle" class="pane-title">Sites we've brought to life.</h3>
+            </div>
+            <div class="portfolio-carousel-wrapper">
                     <button class="carousel-btn carousel-prev" aria-label="Previous portfolio items" id="portfolioPrev">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -209,7 +213,7 @@
                     <div class="portfolio-grid" id="portfolioGrid">
                         <!-- Placeholder card -->
                         <a href="#contact" class="portfolio-card portfolio-card-cta reveal"
-                            onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
+                            onclick="event.preventDefault(); closePortfolioModal(); openContactModal(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
                             <div class="card-cta-inner">
                                 <div class="card-cta-icon">+</div>
                                 <h3>Your Project Here</h3>
@@ -616,9 +620,9 @@
                         </svg>
                     </button>
                 </div>
-        </section>
+        </div>
+    </div>
 
-    </main>
 
     <!-- Contact Modal -->
     <div id="contactModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
@@ -695,7 +699,7 @@
                 </div>
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
-                    <a href="/studio/#portfolio">Portfolio</a>
+                    <a href="#portfolio" onclick="event.preventDefault(); openPortfolioModal();">Portfolio</a>
                     <a href="#contact" onclick="event.preventDefault(); openContactModal();">Contact</a>
                 </div>
                 <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>
@@ -948,8 +952,34 @@
         if (e.key === 'Escape') {
             closeCheckoutModal();
             closeContactModal();
+            closePortfolioModal();
         }
     });
+    function openPortfolioModal() {
+        var m = document.getElementById('portfolioModal');
+        if (m) {
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closePortfolioModal() {
+        var m = document.getElementById('portfolioModal');
+        if (m) {
+            m.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    var portfolioModalEl = document.getElementById('portfolioModal');
+    if (portfolioModalEl) {
+        portfolioModalEl.addEventListener('click', function(e) {
+            if (e.target === this) closePortfolioModal();
+        });
+    }
+    if (window.location.hash === '#portfolio') {
+        openPortfolioModal();
+    }
 
     // ── Google Sign-In ────────────────────────────────────────────
     function initGoogleGIS() {
@@ -1148,10 +1178,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", function() {
-        setTimeout(function() {
-          var section = document.getElementById("portfolio");
-          if (section) section.scrollIntoView();
-        }, 100);
+        if (typeof openPortfolioModal === "function") openPortfolioModal();
       });
     </script>
 </body>
