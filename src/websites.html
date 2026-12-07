@@ -745,7 +745,7 @@
             <div id="checkoutStep0" class="modal-step-pane">
                 <h3 id="checkoutTitle" class="pane-title">Claim Your $1/mo Website</h3>
                 <p class="pane-desc">
-                    1,000 custom websites for $1/month.<br>
+                    Limited $1/month custom websites.<br>
                     <span id="spotsModalCount" class="spots-highlight"></span>
                 </p>
 
@@ -857,7 +857,8 @@
     const GOOGLE_CLIENT_ID  = '719377736713-0onfq9i7m3i0nkbbmmb4719mjp0evpj6.apps.googleusercontent.com';
     const RECORD_ORDER_URL  = 'https://xmyaookeg5ymyqzzcnbwitpjxe0obuck.lambda-url.us-east-1.on.aws/';
     const GET_SPOTS_URL     = 'https://dtymktzy3jwwbkzfoppdgjgqnm0akrfi.lambda-url.us-east-1.on.aws/';
-    const FALLBACK_SPOTS    = 947;
+    const TOTAL_SPOTS       = 30;
+    const FALLBACK_SPOTS    = 28;
 
     let checkoutData  = {};
     let paypalLoaded  = false;
@@ -870,7 +871,9 @@
             const res = await fetch(GET_SPOTS_URL);
             if (res.ok) {
                 const data = await res.json();
-                spotsLeft = data.spotsLeft ?? FALLBACK_SPOTS;
+                if (typeof data.orderCount === 'number') {
+                    spotsLeft = Math.max(0, TOTAL_SPOTS - data.orderCount);
+                }
             }
         } catch (e) {}
         var sc = document.getElementById('spotsCount'); if (sc) sc.textContent = spotsLeft;
@@ -904,7 +907,7 @@
         document.getElementById('checkoutModal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         document.getElementById('spotsModalCount').textContent =
-            'Only ' + spotsLeft + ' of 1,000 spots remaining.';
+            'Only ' + spotsLeft + ' of ' + TOTAL_SPOTS + ' spots remaining.';
         gtag('event', 'checkout_open', { event_category: 'Campaign' });
 
         if (checkoutData.idToken) {
