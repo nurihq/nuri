@@ -33,8 +33,10 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
 
 
 def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=''):
+    nav_items = NAV[:2] if body_class == 'home-page' else NAV
     links = ''.join(
-        f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
+        f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in nav_items)
+    contact_cta = '' if body_class == 'home-page' else '<li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>'
     modal = '''
     <div id="successModal" class="modal-overlay hidden">
         <div class="modal-content">
@@ -81,7 +83,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
             <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
             <ul class="nav-links" id="navLinks">
                 {links}
-                <li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>
+                {contact_cta}
                 <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span></button></li>
             </ul>
         </div>
