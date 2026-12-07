@@ -318,16 +318,32 @@ body.studio-page .footer-links { display: none; }
 body.studio-page .footer-copy { margin: 0; font-size: 0.78rem; }
 
 .modal-content.portfolio-modal {
-  max-width: 1040px;
+  max-width: 1060px;
   width: 100%;
-  max-height: 88vh;
-  overflow-y: auto;
   text-align: left;
-  padding: 28px 28px 24px;
+  padding: 20px 24px 22px;
+  overflow: visible;
 }
-.portfolio-modal-head { margin-bottom: 18px; }
-.portfolio-modal-head .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.portfolio-modal-head { margin-bottom: 12px; display: flex; align-items: baseline; gap: 12px; }
+.portfolio-modal-head .hub-kicker { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0; }
+.portfolio-modal-head .pane-title { font-size: 1.2rem; margin: 0; }
 .portfolio-modal .reveal { opacity: 1 !important; transform: none !important; }
+body.studio-page .portfolio-modal .portfolio-grid { gap: 10px; }
+body.studio-page .portfolio-modal .card-image { height: 84px; }
+body.studio-page .portfolio-modal .card-body { padding: 8px 11px 10px; }
+body.studio-page .portfolio-modal .card-tags { gap: 4px; margin-bottom: 4px; }
+body.studio-page .portfolio-modal .tag { font-size: 0.56rem; padding: 1px 6px; }
+body.studio-page .portfolio-modal .card-title { font-size: 0.88rem; margin-bottom: 2px; }
+body.studio-page .portfolio-modal .card-desc { font-size: 0.72rem; line-height: 1.32; margin-bottom: 0; -webkit-line-clamp: 1; }
+body.studio-page .portfolio-modal .card-link { display: none; }
+body.studio-page .portfolio-modal .card-cta-inner { padding: 12px 10px; }
+body.studio-page .portfolio-modal .card-cta-icon { font-size: 1.25rem; margin-bottom: 4px; }
+body.studio-page .portfolio-modal .card-cta-inner h3 { font-size: 0.9rem; margin-bottom: 2px; }
+body.studio-page .portfolio-modal .card-cta-inner p { font-size: 0.72rem; margin-bottom: 8px; }
+body.studio-page .portfolio-modal .card-cta-inner .btn-sm { padding: 6px 14px; font-size: 0.76rem; }
+@media (max-width: 860px) {
+  .modal-content.portfolio-modal { max-height: 88vh; overflow-y: auto; }
+}
 
 /* --- Enterprise: single-screen, zero-scroll 4-tier row --- */
 body.enterprise-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
