@@ -90,3 +90,81 @@ body.home-page .footer .logo-en { font-size: 1rem; }
   .home-cards { padding: 12px 0 16px; }
   .hub-split { gap: 14px; }
 }
+
+/* --- Studio: tighter scale & 9-card (3x3) portfolio grid --- */
+body.studio-page .section { padding: 56px 0; }
+body.studio-page .hero { min-height: auto; padding: 108px 24px 52px; }
+body.studio-page .hero-badge { margin-bottom: 14px; font-size: 0.72rem; padding: 5px 12px; }
+body.studio-page .hero-title { gap: 12px; margin-bottom: 10px; }
+body.studio-page .hero-title .title-en { font-size: clamp(3rem, 7.5vw, 5rem); }
+body.studio-page .hero-title .title-jp { font-size: clamp(1.4rem, 3.2vw, 2.4rem); }
+body.studio-page .hero-tagline { font-size: clamp(1rem, 2vw, 1.25rem); margin-bottom: 10px; }
+body.studio-page .hero-sub { font-size: 0.92rem; margin-bottom: 22px; line-height: 1.55; }
+body.studio-page .fine-print { margin-top: 12px; font-size: 0.75rem; }
+
+body.studio-page .section-label { font-size: 0.7rem; margin-bottom: 8px; }
+body.studio-page .section-title { font-size: clamp(1.5rem, 2.8vw, 2.05rem); margin-bottom: 10px; }
+body.studio-page .section-sub { font-size: 0.92rem; margin-bottom: 28px; }
+
+body.studio-page .services-grid { gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+body.studio-page .service-card { padding: 20px 18px; }
+body.studio-page .service-icon { font-size: 1.35rem; margin-bottom: 10px; }
+body.studio-page .service-card h3 { font-size: 1rem; margin-bottom: 6px; }
+body.studio-page .service-card p { font-size: 0.84rem; line-height: 1.5; }
+
+body.studio-page .steps-grid { gap: 16px; margin-bottom: 28px; }
+body.studio-page .step-card { padding: 20px 18px; }
+body.studio-page .step-card h3 { font-size: 1rem; margin: 10px 0 6px; }
+body.studio-page .step-card p { font-size: 0.84rem; }
+body.studio-page .price-callout { padding: 24px 22px; max-width: 390px; }
+body.studio-page .price-callout-price { font-size: 2.5rem; margin-bottom: 12px; }
+body.studio-page .price-callout .pricing-features { margin-bottom: 16px; font-size: 0.88rem; }
+
+/* 9-card 3x3 portfolio grid in the same space */
+body.studio-page .portfolio-carousel-wrapper { display: block; margin: 0; padding: 0; }
+body.studio-page .carousel-btn { display: none; }
+body.studio-page .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+body.studio-page .portfolio-card {
+  flex: none;
+  min-width: 0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+body.studio-page .card-image { height: 112px; }
+body.studio-page .card-body { padding: 12px 14px; display: flex; flex-direction: column; flex: 1; }
+body.studio-page .card-tags { gap: 5px; margin-bottom: 6px; }
+body.studio-page .tag { font-size: 0.62rem; padding: 2px 7px; }
+body.studio-page .card-title { font-size: 0.96rem; margin-bottom: 4px; }
+body.studio-page .card-desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.studio-page .card-link { margin-top: auto; font-size: 0.75rem; }
+body.studio-page .portfolio-card-cta { min-height: 0; justify-content: center; }
+body.studio-page .card-cta-inner { padding: 18px 14px; }
+body.studio-page .card-cta-icon { font-size: 1.5rem; margin-bottom: 6px; }
+body.studio-page .card-cta-inner h3 { font-size: 0.98rem; margin-bottom: 4px; }
+body.studio-page .card-cta-inner p { font-size: 0.78rem; margin-bottom: 12px; }
+
+body.studio-page .about-grid { gap: 36px; }
+body.studio-page .kanji-card { padding: 36px; }
+
+@media (max-width: 860px) {
+  body.studio-page .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  body.studio-page .portfolio-grid { grid-template-columns: 1fr; }
+}
