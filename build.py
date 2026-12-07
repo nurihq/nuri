@@ -160,7 +160,7 @@ def redirect(to):
 def build():
     # Home + consulting
     write('index.html', hub_page('/', 'Nuri ぬり — Studio & Enterprise',
-          'Nuri builds custom websites for $1/month (domain included) and delivers fixed-price technical consulting.',
+          'Nuri builds custom websites for $1/month (domain not included) and delivers fixed-price technical consulting.',
           read('src/home.body.html'), body_class='home-page'))
     write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
           'Software, AI, automation, and infrastructure. Fixed-price technical deliverables, like a custom MCP server in 2 weeks for $5,000.',
