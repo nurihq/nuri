@@ -28,7 +28,7 @@ def write(p, s):
 
 
 # ───────────────────────── Hub pages (home + consulting) ─────────────────────────
-NAV = [('/studio/', 'Websites', 'studio'), ('/enterprise/', 'Consulting', 'enterprise'),
+NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterprise'),
        ('/enterprise/packages/', 'Packages', 'packages')]
 
 
@@ -95,8 +95,8 @@ def hub_page(path, title, desc, body, active=None, with_modal=False):
                 <div class="footer-brand"><a href="/" class="footer-home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a></div>
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
-                    <a href="/studio/">Websites</a>
-                    <a href="/enterprise/">Consulting</a>
+                    <a href="/studio/">Studio</a>
+                    <a href="/enterprise/">Enterprise</a>
                     <a href="/enterprise/packages/">Packages</a>
                     <a href="/enterprise/contact/">Contact</a>
                 </div>
@@ -111,7 +111,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False):
 
 
 # ───────────────────────── Websites page variants ─────────────────────────
-TITLE = '<title>Nuri ぬり — Websites for $1/month</title>'
+TITLE = '<title>Nuri Studio — Websites for $1/month</title>'
 
 
 def set_lang(doc, lang):
@@ -121,7 +121,7 @@ def set_lang(doc, lang):
 def set_portfolio_og(doc):
     doc = doc.replace(f'content="{SITE}/img/og-image.png"', f'content="{SITE}/img/portfolio/mao.png"')
     doc = doc.replace(TITLE, '<title>Portfolio | Nuri ぬり</title>')
-    doc = doc.replace('Nuri ぬり — Websites for $1/month"', 'Portfolio | Nuri ぬり"')
+    doc = doc.replace('Nuri Studio — Websites for $1/month"', 'Portfolio | Nuri ぬり"')
     return doc
 
 
@@ -159,16 +159,16 @@ def redirect(to):
 
 def build():
     # Home + consulting
-    write('index.html', hub_page('/', 'Nuri ぬり — Websites & Technical Consulting',
+    write('index.html', hub_page('/', 'Nuri ぬり — Studio & Enterprise',
           'Nuri builds custom websites for $1/month (domain included) and delivers fixed-price technical consulting.',
           read('src/home.body.html')))
-    write('enterprise/index.html', hub_page('/enterprise/', 'Consulting | Nuri ぬり',
+    write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
           'Software, AI, automation, and infrastructure. Fixed-price technical deliverables, like a custom MCP server in 2 weeks for $5,000.',
           read('src/enterprise/index.body.html'), active='enterprise'))
     write('enterprise/packages/index.html', hub_page('/enterprise/packages/', 'Fixed-Price Packages | Nuri ぬり',
           'Specific technical deliverables at a fixed price and timeline. No hourly billing.',
           read('src/enterprise/packages.body.html'), active='packages'))
-    write('enterprise/contact/index.html', hub_page('/enterprise/contact/', 'Contact | Nuri Consulting',
+    write('enterprise/contact/index.html', hub_page('/enterprise/contact/', 'Contact | Nuri Enterprise',
           'Tell us what you need built. We reply within 24 hours with questions or a fixed-price quote.',
           read('src/enterprise/contact.body.html'), active='enterprise', with_modal=True))
 
