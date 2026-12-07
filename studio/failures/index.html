@@ -114,13 +114,6 @@
                 <li><a href="#contact" class="nav-cta"
                         onclick="gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Get
                         in Touch</a></li>
-                <li>
-                    <button class="spots-badge" id="spotsBadge" onclick="openCheckout()"
-                        aria-label="Limited spots available — claim yours">
-                        <span class="spots-fire">🔥</span>
-                        <span id="spotsCount">…</span> spots left
-                    </button>
-                </li>
                 <li style="position: relative;" id="langDropdownContainer">
                     <button id="langToggle" class="lang-btn" aria-label="Select Language"
                         style="background:none; border:none; cursor:pointer; font-size:1.2rem; padding: 0.5rem; display: flex; align-items: center; gap: 4px;"
@@ -810,7 +803,7 @@
                 spotsLeft = data.spotsLeft ?? FALLBACK_SPOTS;
             }
         } catch (e) {}
-        document.getElementById('spotsCount').textContent = spotsLeft;
+        var sc = document.getElementById('spotsCount'); if (sc) sc.textContent = spotsLeft;
         var si = document.getElementById('spotsInline'); if (si) si.textContent = '· ' + spotsLeft + ' spots left';
     })();
 
@@ -1035,6 +1028,8 @@
                 spotsLeft = Math.max(0, spotsLeft - 1);
                 var spotsEl = document.getElementById('spotsCount');
                 if (spotsEl) spotsEl.textContent = spotsLeft;
+                var si = document.getElementById('spotsInline');
+                if (si) si.textContent = '· ' + spotsLeft + ' spots left';
 
                 gtag('event', 'purchase', {
                     event_category: 'Campaign',

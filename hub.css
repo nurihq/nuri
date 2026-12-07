@@ -196,3 +196,54 @@ body.light-mode .title-en::before {
   mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100%);
   pointer-events: none;
 }
+
+/* --- Light mode: theme-matched checkout & success modals --- */
+body.light-mode .modal-overlay {
+  background: rgba(241, 245, 249, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body.light-mode .modal-content {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+body.light-mode .modal-content.checkout-modal {
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(139, 92, 246, 0.08);
+}
+body.light-mode .modal-content .close-btn { color: #64748b; }
+body.light-mode .modal-content .close-btn:hover { color: #0f172a; }
+body.light-mode .modal-stepper { border-bottom-color: #e2e8f0; }
+body.light-mode .step-item { color: #64748b; }
+body.light-mode .step-circle { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+body.light-mode .step-item.active { color: #0f172a; }
+body.light-mode .step-item.active .step-circle { background: #8b5cf6; border-color: #7c3aed; color: #ffffff; box-shadow: 0 0 10px rgba(139, 92, 246, 0.35); }
+body.light-mode .step-item.completed { color: #7c3aed; }
+body.light-mode .step-item.completed .step-circle { background: #ede9fe; border-color: #8b5cf6; color: #6d28d9; }
+body.light-mode .step-line { background: #e2e8f0; }
+body.light-mode .step-line.active { background: #8b5cf6; }
+body.light-mode .pane-title { color: #0f172a !important; }
+body.light-mode .pane-desc { color: #475569 !important; }
+body.light-mode .biz-name-highlight { color: #7c3aed !important; }
+body.light-mode .modal-content.checkout-modal strong { color: #0f172a !important; }
+body.light-mode .spots-highlight { color: #d97706 !important; }
+body.light-mode .auth-card { background: #f8fafc; border-color: #e2e8f0; }
+body.light-mode .auth-name { color: #0f172a; }
+body.light-mode .auth-email { color: #64748b; }
+body.light-mode .auth-signout-btn { border-color: #cbd5e1; color: #475569; }
+body.light-mode .auth-signout-btn:hover { background: rgba(239, 68, 68, 0.08); border-color: #ef4444; color: #dc2626; }
+body.light-mode .form-field label { color: #1e293b; }
+body.light-mode .form-field input,
+body.light-mode .form-field textarea { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+body.light-mode .form-field input:focus,
+body.light-mode .form-field textarea:focus { border-color: #8b5cf6; background: #ffffff; }
+body.light-mode .checkout-modal .btn-ghost { border-color: #cbd5e1; color: #475569; }
+body.light-mode .checkout-modal .btn-ghost:hover { color: #0f172a; border-color: #94a3b8; background: #f1f5f9; }
+body.light-mode .pricing-summary { background: #f8fafc; border-color: #e2e8f0; }
+body.light-mode .summary-row { color: #475569; }
+body.light-mode .summary-total-row { border-top-color: #e2e8f0; color: #0f172a; }
+body.light-mode .total-text { color: #d97706; }
+body.light-mode .sub-pill { background: #f8fafc; border-color: #e2e8f0; color: #475569; }
+body.light-mode .sub-pill code { color: #7c3aed; }
