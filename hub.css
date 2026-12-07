@@ -328,8 +328,9 @@ body.studio-page .footer-copy { margin: 0; font-size: 0.78rem; }
 .portfolio-modal-head .hub-kicker { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0; }
 .portfolio-modal-head .pane-title { font-size: 1.2rem; margin: 0; }
 .portfolio-modal .reveal { opacity: 1 !important; transform: none !important; }
-body.studio-page .portfolio-modal .portfolio-grid { gap: 10px; }
-body.studio-page .portfolio-modal .card-image { height: 84px; }
+body.studio-page .portfolio-modal .portfolio-grid { gap: 14px; }
+body.studio-page .portfolio-modal .portfolio-card:nth-child(n+7) { display: none; }
+body.studio-page .portfolio-modal .card-image { height: 112px; }
 body.studio-page .portfolio-modal .card-body { padding: 8px 11px 10px; }
 body.studio-page .portfolio-modal .card-tags { gap: 4px; margin-bottom: 4px; }
 body.studio-page .portfolio-modal .tag { font-size: 0.56rem; padding: 1px 6px; }
