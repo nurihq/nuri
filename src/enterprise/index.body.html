@@ -1,71 +1,115 @@
-<section class="hero hero-compact" id="hero">
+<section class="ent-hero">
     <div class="hero-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
-    <div class="hero-content">
-        <div class="hero-badge reveal">Enterprise</div>
-        <h1 class="hero-title reveal" style="flex-direction:column;gap:0"><span class="title-en" style="font-size:clamp(2.4rem,6.5vw,4.6rem);letter-spacing:-0.03em">Tell us the problem.</span></h1>
-        <p class="hero-tagline reveal">We'll build the solution.</p>
-        <p class="hero-sub reveal">Software, AI, automation, infrastructure, data. We take on technical work of nearly any shape, and we're happy to quote it at a fixed price.</p>
-        <div class="hero-actions reveal">
-            <a href="/enterprise/contact/" class="btn btn-primary" onclick="gtag('event','click',{'event_category':'Consulting','event_label':'Hero Contact'});">Contact us</a>
-            <a href="/enterprise/packages/" class="btn btn-ghost">See fixed-price packages</a>
+    <span class="hub-kicker">Nuri Enterprise</span>
+    <h1 class="ent-title"><span class="title-en">Engineer as a Service.</span></h1>
+    <p class="ent-sub">Fixed-price technical deliverables. No hourly billing.</p>
+</section>
+
+<section class="ent-cards">
+    <div class="container">
+        <div class="ent-grid">
+            <a href="#contact" class="ent-card" onclick="event.preventDefault(); openEntContact('mcp-server'); gtag('event','click',{'event_category':'Enterprise','event_label':'MCP Server Card'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">$5,000</span>
+                    <span class="ent-time">2 weeks</span>
+                </div>
+                <h2>Internal MCP Server</h2>
+                <p>Custom Model Context Protocol server deployed on your infrastructure with auth, internal integrations, docs, and handover.</p>
+                <span class="hub-go"><span>Get started</span><span class="hub-arrow">→</span></span>
+            </a>
+
+            <a href="#contact" class="ent-card" onclick="event.preventDefault(); openEntContact('prototype'); gtag('event','click',{'event_category':'Enterprise','event_label':'Prototype Card'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">$2,500</span>
+                    <span class="ent-time">1 week</span>
+                </div>
+                <h2>Working Prototype</h2>
+                <p>A functional web app, internal tool, or AI workflow built end to end so your team can test and validate fast.</p>
+                <span class="hub-go"><span>Get started</span><span class="hub-arrow">→</span></span>
+            </a>
+
+            <a href="#contact" class="ent-card" onclick="event.preventDefault(); openEntContact('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'Security Audit Card'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">$10,000</span>
+                    <span class="ent-time">1 month</span>
+                </div>
+                <h2>Security Audit</h2>
+                <p>Full review of your codebase, cloud infrastructure, auth, and access controls with prioritized findings and remediation plan.</p>
+                <span class="hub-go"><span>Get started</span><span class="hub-arrow">→</span></span>
+            </a>
+
+            <a href="#contact" class="ent-card ent-card-custom" onclick="event.preventDefault(); openEntContact('custom'); gtag('event','click',{'event_category':'Enterprise','event_label':'Custom Card'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">Custom</span>
+                    <span class="ent-time">Fixed quote</span>
+                </div>
+                <h2>Need something custom?</h2>
+                <p>Software, automation, AI, or infrastructure. Tell us what you need and we will scope a fixed price and timeline.</p>
+                <span class="hub-go"><span>Contact us</span><span class="hub-arrow">→</span></span>
+            </a>
         </div>
     </div>
 </section>
 
-<section class="section" id="capabilities">
-    <div class="container">
-        <div class="section-label reveal">What we do</div>
-        <h2 class="section-title reveal">Pretty much anything technical.</h2>
-        <p class="section-sub reveal">Here's where we're most often useful. If your problem isn't listed, ask anyway.</p>
-        <div class="services-grid">
-            <div class="service-card reveal"><div class="service-icon">🤖</div><h3>AI &amp; agents</h3><p>MCP servers, internal assistants, LLM-powered workflows, and evals, wired into the tools your team already uses.</p></div>
-            <div class="service-card reveal"><div class="service-icon">⚡</div><h3>Software &amp; web apps</h3><p>Web apps, PWAs, APIs, and internal tools, from prototype to production.</p></div>
-            <div class="service-card reveal"><div class="service-icon">🔁</div><h3>Automation &amp; integrations</h3><p>Connect your systems, kill the copy-paste, and automate the repetitive work.</p></div>
-            <div class="service-card reveal"><div class="service-icon">☁️</div><h3>Cloud &amp; infrastructure</h3><p>AWS and GCP architecture, serverless backends, deployment pipelines, and cost reviews.</p></div>
-            <div class="service-card reveal"><div class="service-icon">📊</div><h3>Data &amp; analytics</h3><p>Pipelines, dashboards, and tracking that turn raw events into decisions.</p></div>
-            <div class="service-card reveal"><div class="service-icon">🧭</div><h3>Advisory &amp; audits</h3><p>Architecture reviews, technical due diligence, and a second opinion before you commit.</p></div>
-            <div class="service-card reveal" style="grid-column: 1 / -1"><div class="service-icon">✨</div><h3>Something else</h3><p>If it involves code, systems, or computers, there's a good chance we can help. Get in touch.</p></div>
-        </div>
-    </div>
-</section>
-
-<section class="section" id="packages" style="background:var(--bg-2)">
-    <div class="container">
-        <div class="section-label reveal">Fixed-price deliverables</div>
-        <h2 class="section-title reveal">One deliverable. One price. One deadline.</h2>
-        <p class="section-sub reveal">No hourly billing and no open-ended retainers. You know the cost and the date before we start.</p>
-        <div class="pkg-grid">
-            <div class="pkg-card featured reveal">
-                <span class="pkg-badge">Most requested</span>
-                <h3>Custom Internal MCP Server Setup</h3>
-                <div class="pkg-meta"><span class="pkg-price">$5,000</span><span class="pkg-time">in 2 weeks</span></div>
-                <p>Give your AI tools secure access to your internal systems with a purpose-built Model Context Protocol server.</p>
-                <a href="/enterprise/packages/#mcp-server" class="btn btn-ghost btn-sm">See what's included</a>
+<!-- Enterprise Contact Modal -->
+<div id="entContactModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="entContactTitle">
+    <div class="modal-content checkout-modal">
+        <button type="button" class="close-btn" aria-label="Close contact form" onclick="closeEntContact()">&times;</button>
+        <h3 id="entContactTitle" class="pane-title">Contact Nuri Enterprise</h3>
+        <p class="pane-desc">Tell us what you need. We reply within 24 hours.</p>
+        <form id="contactForm" action="https://5osdsd7re7htcmddembdmucjv40ikqlo.lambda-url.us-east-1.on.aws/" method="POST">
+            <div class="form-field">
+                <label for="ent-name">Your Name</label>
+                <input type="text" id="ent-name" name="name" placeholder="Jane Smith" required />
             </div>
-        </div>
-        <p class="pkg-note reveal"><a href="/enterprise/packages/" style="color:var(--accent-2)">View all packages →</a></p>
+            <div class="form-field">
+                <label for="ent-email">Email Address</label>
+                <input type="email" id="ent-email" name="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-field">
+                <label for="ent-subject">Deliverable</label>
+                <select id="ent-subject" name="subject">
+                    <option value="mcp-server">Internal MCP Server ($5,000 · 2 weeks)</option>
+                    <option value="prototype">Working Prototype ($2,500 · 1 week)</option>
+                    <option value="security-audit">Security Audit ($10,000 · 1 month)</option>
+                    <option value="custom" selected>Something custom</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="ent-message">Details</label>
+                <textarea id="ent-message" name="message" rows="4" placeholder="Briefly describe what you need built or audited..." required></textarea>
+            </div>
+            <div style="display:none;" aria-hidden="true">
+                <label for="website_url">Leave this field blank</label>
+                <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="domain" value="nuri.software" />
+            <input type="hidden" name="_redirect" value="https://nuri.software/enterprise/#success" />
+            <input type="hidden" name="_subject" value="New enterprise enquiry from Nuri website" />
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn"
+                onclick="gtag('event','click',{'event_category':'Contact','event_label':'Enterprise Submit'});">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </form>
     </div>
-</section>
+</div>
 
-<section class="section" id="process">
-    <div class="container">
-        <div class="section-label reveal">How it works</div>
-        <h2 class="section-title reveal">Simple, from first message to handover.</h2>
-        <div class="timeline">
-            <div class="step-card reveal"><span class="step-num">1</span><h3>Contact us</h3><p>Describe the problem. A few lines is plenty.</p></div>
-            <div class="step-card reveal"><span class="step-num">2</span><h3>We scope it</h3><p>Within a couple of days you get a clear scope, a price, and a date.</p></div>
-            <div class="step-card reveal"><span class="step-num">3</span><h3>We build</h3><p>You see progress along the way, with no surprises.</p></div>
-            <div class="step-card reveal"><span class="step-num">4</span><h3>Handover</h3><p>Working software, documentation, and a walkthrough for your team.</p></div>
-        </div>
-    </div>
-</section>
-
-<section class="section" style="padding-top:0">
-    <div class="container">
-        <div class="cta-band reveal">
-            <h2>Got something in mind?</h2>
-            <p>Send a message about what you need. We reply personally, usually within 24 hours.</p>
-            <a href="/enterprise/contact/" class="btn btn-primary" onclick="gtag('event','click',{'event_category':'Consulting','event_label':'Bottom CTA'});">Contact us</a>
-        </div>
-    </div>
-</section>
+<script>
+function openEntContact(preset) {
+    var m = document.getElementById('entContactModal');
+    var s = document.getElementById('ent-subject');
+    if (preset && s && s.querySelector('option[value="' + preset + '"]')) s.value = preset;
+    if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+}
+function closeEntContact() {
+    var m = document.getElementById('entContactModal');
+    if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
+}
+(function () {
+    var m = document.getElementById('entContactModal');
+    if (m) m.addEventListener('click', function (e) { if (e.target === this) closeEntContact(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeEntContact(); });
+    if (location.hash === '#contact') openEntContact('custom');
+})();
+</script>

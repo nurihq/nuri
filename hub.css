@@ -193,8 +193,8 @@ body.light-mode .title-en::before {
     drop-shadow(-1px 0 0 rgba(91, 33, 182, 0.75))
     drop-shadow(0 1px 0 rgba(91, 33, 182, 0.75))
     drop-shadow(0 -1px 0 rgba(91, 33, 182, 0.75));
-  -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100%);
-  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 48%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 48%, rgba(0, 0, 0, 0.08) 100%);
   pointer-events: none;
 }
 
@@ -326,3 +326,56 @@ body.studio-page .footer-copy { margin: 0; font-size: 0.78rem; }
 .portfolio-modal-head { margin-bottom: 18px; }
 .portfolio-modal-head .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
 .portfolio-modal .reveal { opacity: 1 !important; transform: none !important; }
+
+/* --- Enterprise: single-screen, zero-scroll 2x2 deliverable cards --- */
+body.enterprise-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body.enterprise-page main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; position: relative; }
+.ent-hero { position: relative; text-align: center; padding: 0 24px 16px; }
+.ent-hero .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.ent-title { margin-bottom: 6px; }
+.ent-title .title-en { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.03em; }
+.ent-sub { color: var(--text-muted); font-size: 0.94rem; font-weight: 300; }
+
+.ent-cards { padding: 8px 0 12px; }
+.ent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.ent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+.ent-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(139, 92, 246, 0.12);
+}
+.ent-card-custom { border-style: dashed; }
+.ent-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ent-price { font-size: 1.25rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+.ent-time { font-size: 0.75rem; font-weight: 500; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+.ent-card h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.ent-card p { font-size: 0.84rem; line-height: 1.5; color: var(--text-muted); }
+.ent-card .hub-go { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.ent-card:hover .hub-arrow { transform: translateX(4px); }
+
+body.enterprise-page .footer { background: transparent; border-top: none; padding: 10px 0 14px; }
+body.enterprise-page .footer-brand,
+body.enterprise-page .footer-tagline,
+body.enterprise-page .footer-links { display: none; }
+body.enterprise-page .footer-copy { margin: 0; font-size: 0.78rem; }
+
+@media (max-width: 720px) {
+  .ent-grid { grid-template-columns: 1fr; }
+}

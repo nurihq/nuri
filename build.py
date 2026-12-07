@@ -33,10 +33,16 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
 
 
 def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=''):
-    nav_items = NAV[:2] if body_class == 'home-page' else NAV
-    links = ''.join(
-        f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in nav_items)
-    contact_cta = '' if body_class == 'home-page' else '<li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>'
+    if body_class == 'home-page':
+        links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, _ in NAV[:2])
+        contact_cta = ''
+    elif body_class == 'enterprise-page':
+        links = ''
+        contact_cta = '<li><a href="#contact" class="nav-cta" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact</a></li>'
+    else:
+        links = ''.join(
+            f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
+        contact_cta = '<li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>'
     modal = '''
     <div id="successModal" class="modal-overlay hidden">
         <div class="modal-content">
@@ -157,19 +163,15 @@ def redirect(to):
 
 
 def build():
-    # Home + consulting
+    # Home + enterprise
     write('index.html', hub_page('/', 'Nuri ぬり — Studio & Enterprise',
           'Nuri builds custom websites for $1/month (domain not included) and delivers fixed-price technical consulting.',
           read('src/home.body.html'), body_class='home-page'))
     write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
-          'Software, AI, automation, and infrastructure. Fixed-price technical deliverables, like a custom MCP server in 2 weeks for $5,000.',
-          read('src/enterprise/index.body.html'), active='enterprise'))
-    write('enterprise/packages/index.html', hub_page('/enterprise/packages/', 'Fixed-Price Packages | Nuri ぬり',
-          'Specific technical deliverables at a fixed price and timeline. No hourly billing.',
-          read('src/enterprise/packages.body.html'), active='packages'))
-    write('enterprise/contact/index.html', hub_page('/enterprise/contact/', 'Contact | Nuri Enterprise',
-          'Tell us what you need built. We reply within 24 hours with questions or a fixed-price quote.',
-          read('src/enterprise/contact.body.html'), active='enterprise', with_modal=True))
+          'Engineer as a Service. Fixed-price technical deliverables: MCP servers, prototypes, security audits, and custom work.',
+          read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page'))
+    write('enterprise/packages/index.html', redirect('/enterprise/'))
+    write('enterprise/contact/index.html', redirect('/enterprise/#contact'))
 
     # Websites (all former routes live under /studio/)
     html = read('src/websites.html')
