@@ -72,14 +72,15 @@ body.home-page main { flex: 1; display: flex; flex-direction: column; justify-co
 .home-title .title-jp { font-size: clamp(1.3rem, 3vw, 1.9rem); }
 .home-tagline { color: var(--text-muted); font-weight: 300; font-size: 1rem; }
 .home-cards { padding: 28px 0 16px; }
-.home-cards .hub-split { max-width: 828px; margin: 0 auto; }
-.home-cards .hub-card { padding: 40px 26px 36px; gap: 10px; min-height: 298px; }
-.home-cards .hub-card h2 { font-size: 1.35rem; }
-.home-cards .hub-card p { font-size: .92rem; line-height: 1.5; }
-.home-cards .hub-price { font-size: 2.2rem; }
-.hub-per { font-size: .9rem; font-weight: 400; -webkit-text-fill-color: var(--text-muted); }
-.hub-price-text { font-size: 2.2rem; }
-.hub-card .hub-go { padding-top: 6px; font-size: .92rem; }
+.home-cards .hub-split { max-width: 828px; margin: 0 auto; gap: 24px; }
+.home-cards .hub-card { padding: 34px 32px 26px; gap: 12px; min-height: 298px; border-radius: 14px; }
+.home-cards .hub-kicker { font-size: 0.7rem; letter-spacing: 0.18em; font-weight: 600; color: var(--accent); }
+.home-cards .hub-card h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.22; color: var(--text); }
+.home-cards .hub-card p { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); font-weight: 400; }
+.home-cards .hub-note { font-size: 0.78rem; color: var(--text-dim); margin-top: -4px; }
+.home-cards .hub-go { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.86rem; font-weight: 500; color: var(--text); }
+.home-cards .hub-arrow { color: var(--accent-2); transition: transform var(--transition); }
+.home-cards .hub-card:hover .hub-arrow { transform: translateX(4px); }
 body.home-page .footer { background: transparent; border-top: none; padding: 14px 0 18px; }
 body.home-page .footer-inner { padding: 0; }
 body.home-page .footer-brand,
