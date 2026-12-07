@@ -413,12 +413,14 @@ body.enterprise-page .footer-copy { margin: 0; font-size: 0.78rem; }
   box-shadow: 0 10px 36px rgba(var(--accent-rgb), 0.14);
 }
 .modal-content.expect-modal {
-  max-width: 880px;
+  max-width: 1080px;
   width: 100%;
   text-align: left;
-  padding: 26px 30px 24px;
+  padding: 34px 42px 30px;
 }
-.expect-modal .offer-columns { padding: 16px 0; margin-bottom: 18px; }
+.expect-modal .offer-columns { padding: 20px 0; margin-bottom: 22px; gap: 40px; }
+.expect-modal .offer-list { gap: 11px; }
+.expect-modal .offer-list li { font-size: 0.86rem; line-height: 1.55; }
 
 /* --- Sleek $1 checkout modal --- */
 .modal-content.checkout-modal {
