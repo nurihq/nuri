@@ -8,32 +8,31 @@
   <defs>
     <mask id="bristle-gaps">
       <rect width="64" height="64" fill="#fff"/>
-      <!-- Curved bristle gaps bending sharply left mid-stroke -->
-      <path d="M5 47 C13 44 19 37 22 25" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M12 53 C21 50 28 42 32 30" fill="none" stroke="#000" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M22 57 C31 53 38 46 42 36" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- 3 bold curved cartoonish bristle splits cutting cleanly through the flat square tip -->
+      <path d="M1 36.2 C11.5 36.5 19.5 34.8 25.0 30.8" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M3 43.2 C16.0 43.8 26.5 40.8 33.0 35.0" fill="none" stroke="#000" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M5 50.0 C20.5 50.2 33.0 46.8 40.0 39.5" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
     </mask>
   </defs>
 
-  <!-- Short ~20% cropped handle stub at top-right -->
-  <path class="brush" d="M52 2 L62 12 L58 16 C55.8 18.2 55.8 20.8 58.2 24.8 L39.2 5.8 C43.2 8.2 45.8 8.2 48 6 Z"/>
+  <!-- Short ~20% handle stub at top-right flaring sharply into wide square varnish brush -->
+  <path class="brush" d="M47 1 L61 9 L57.5 15 C55.8 18 56.5 21 60 25 L34 10 C39.5 12 42.5 11.5 44.2 8.5 Z"/>
 
   <!-- Wide square ferrule band 1 -->
-  <path class="brush" d="M36.5 8.0 L56.0 27.5 L52.6 30.9 L33.1 11.4 Z"/>
+  <path class="brush" d="M31.8 12.2 L58.8 27.8 L56.0 32.6 L29.0 17.0 Z"/>
 
   <!-- Wide square ferrule band 2 -->
-  <path class="brush" d="M30.6 13.9 L50.1 33.4 L46.8 36.7 L27.3 17.2 Z"/>
+  <path class="brush" d="M27.3 19.6 L54.3 35.2 L51.5 40.0 L24.5 24.4 Z"/>
 
-  <!-- Wide square bristles squashed & bent sharply sideways as if dragging a paint stroke -->
+  <!-- Wide square door-varnishing bristles: full width, squashed & bent sharply mid-stroke -->
   <path class="brush" mask="url(#bristle-gaps)" d="
-    M25.0 19.5
-    L44.5 39.0
-    C42.0 47.5 35.5 54.0 25.0 56.5
-    L4.0 54.5
-    C2.5 51.0 3.0 46.5 6.0 43.0
-    C13.5 37.5 19.5 30.0 25.0 19.5 Z
+    M22.8 26.8
+    L49.5 42.2
+    C44.0 52.0 31.0 56.5 11.5 56.0
+    L4.0 29.2
+    C12.0 30.2 18.2 29.5 22.8 26.8 Z
   "/>
 
-  <!-- Bold fresh paint stroke trail underneath the squashed bristles -->
-  <path class="brush" d="M3 58.5 C12 59.5 24 59.8 39 58.2 C43 57.8 46 59.4 45 61.2 C44 62.6 39 63 32 63 C19 63 9 62.2 3 60.8 Z"/>
+  <!-- Bold cartoon paint stroke laid down underneath -->
+  <path class="brush" d="M4 59.2 C18 60.5 36 60.2 54 58.0 C57 57.6 58.2 60.2 56.0 61.8 C46 63.5 22 63.6 4 61.6 Z"/>
 </svg>
