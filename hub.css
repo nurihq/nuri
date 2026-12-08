@@ -743,12 +743,32 @@ body.terms-page .footer-links { display: none; }
 #checkoutModal .pane-actions {
   margin-top: auto;
 }
-#checkoutModal .google-auth-btn-wrap {
-  min-height: 44px;
-  height: 44px;
+#checkoutModal #auth-unauthenticated {
+  flex: 1;
+  margin-top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+#checkoutModal .google-auth-btn-wrap {
+  min-height: 48px;
+  height: auto;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#checkoutModal .google-auth-btn-wrap:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+body.light-mode #checkoutModal .google-auth-btn-wrap {
+  padding: 4px 10px;
+  background: #202124;
+  border: 1px solid #202124;
 }
 #contactModal form {
   flex: 1;
