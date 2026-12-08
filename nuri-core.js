@@ -264,7 +264,7 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
 
     async function setLanguage(code, persist = true) {
         if (code === 'ge') code = 'ka';
-        const langs = window.NURI_LANGUAGES || [{ c: 'en', n: 'English', nt: 'English', f: '🇬🇧' }];
+        const langs = window.NURI_LANGUAGES || [{ c: 'en', n: 'English', nt: 'English', f: '🇺🇸' }];
         const meta = langs.find(l => l.c === code) || langs[0];
         currentLang = meta.c;
 
@@ -299,7 +299,7 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
     document.addEventListener('DOMContentLoaded', () => {
         syncTitleDataText();
 
-        const langs = window.NURI_LANGUAGES || [{ c: 'en', n: 'English', nt: 'English', f: '🇬🇧' }];
+        const langs = window.NURI_LANGUAGES || [{ c: 'en', n: 'English', nt: 'English', f: '🇺🇸' }];
         const toggle = document.getElementById('langToggle');
         const menu = document.getElementById('langMenu');
         const list = document.getElementById('langList');

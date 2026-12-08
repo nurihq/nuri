@@ -94,7 +94,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
                 <li class="nav-controls">
                     <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span></button>
                     <div class="lang-dropdown" id="langDropdownContainer">
-                        <button id="langToggle" class="lang-btn" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"><span id="currentLangFlag">🇬🇧</span></button>
+                        <button id="langToggle" class="lang-btn" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"><span id="currentLangFlag">🇺🇸</span></button>
                         <div id="langMenu" class="lang-menu" role="listbox">
                             <div class="lang-search-wrap"><input type="text" id="langSearch" class="lang-search" placeholder="Search language..." autocomplete="off" /></div>
                             <div id="langList" class="lang-list"></div>
