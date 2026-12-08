@@ -33,13 +33,14 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
 
 
 def hub_page(path, title, desc, body, active=None, with_modal=False, body_class='', keywords='', json_ld=''):
-    if body_class == 'home-page':
+    classes = body_class.split()
+    if 'home-page' in classes:
         links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, _ in NAV[:2])
         contact_cta = ''
-    elif body_class == 'enterprise-page':
+    elif 'enterprise-page' in classes:
         links = ''
         contact_cta = '<li><a href="#contact" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact us</a></li>'
-    elif body_class == 'terms-page':
+    elif 'terms-page' in classes:
         links = '<li><a href="/studio/">Studio</a></li>'
         contact_cta = ''
     else:
