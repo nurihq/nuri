@@ -522,19 +522,19 @@ body.palette-orange {
   --accent-tint: #fff7ed;
 }
 body.palette-emerald {
-  --accent: #059669;
-  --accent-2: #10b981;
-  --accent-dark: #065f46;
-  --accent-rgb: 5, 150, 105;
-  --accent-dark-rgb: 6, 78, 59;
+  --accent: #047857;
+  --accent-2: #059669;
+  --accent-dark: #064e3b;
+  --accent-rgb: 4, 120, 87;
+  --accent-dark-rgb: 2, 44, 34;
   --accent-tint: #ecfdf5;
 }
 body.palette-sapphire {
-  --accent: #1d4ed8;
-  --accent-2: #3b82f6;
-  --accent-dark: #1e3a8a;
-  --accent-rgb: 29, 78, 216;
-  --accent-dark-rgb: 23, 37, 84;
+  --accent: #1e40af;
+  --accent-2: #1d4ed8;
+  --accent-dark: #172554;
+  --accent-rgb: 30, 64, 175;
+  --accent-dark-rgb: 15, 23, 66;
   --accent-tint: #eff6ff;
 }
 body.palette-mustard {
