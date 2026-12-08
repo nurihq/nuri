@@ -358,7 +358,7 @@ body.enterprise-page main { flex: 1; display: flex; flex-direction: column; just
   display: inline-block;
   font-family: 'Big Shoulders Display', var(--font);
   font-weight: 800;
-  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-size: clamp(1.7rem, 3.7vw, 2.55rem);
   letter-spacing: 0.01em;
   transform: scaleX(0.72);
   transform-origin: center;
