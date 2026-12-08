@@ -713,3 +713,40 @@ body.terms-page .footer-brand,
 body.terms-page .footer-tagline,
 body.terms-page .footer-links { display: none; }
 @media (max-width: 640px) { .terms-card { padding: 26px 20px; } }
+
+/* --- Consistent height between $1 modal & Contact modal + zero GIS jank --- */
+#checkoutModal .modal-content.checkout-modal,
+#contactModal .modal-content.checkout-modal {
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+#checkoutModal .modal-step-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#checkoutModal .modal-step-pane form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#checkoutModal .auth-section,
+#checkoutModal .pane-actions {
+  margin-top: auto;
+}
+#checkoutModal .google-auth-btn-wrap {
+  min-height: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#contactModal form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#contactModal #submitBtn {
+  margin-top: auto;
+}
