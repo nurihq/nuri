@@ -477,8 +477,14 @@ body.light-mode .spots-pill {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px 16px;
-  margin-bottom: 22px;
-  gap: 8px;
+  margin-bottom: 18px;
+  gap: 7px;
+}
+.checkout-perks li.perk-no::before {
+  content: "×";
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.3;
 }
 body.light-mode .checkout-perks { background: #f8fafc; border-color: #e2e8f0; }
 .checkout-modal .auth-section { min-height: 52px; margin: 0; align-items: center; }
