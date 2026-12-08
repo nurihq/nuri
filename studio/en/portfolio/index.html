@@ -781,8 +781,7 @@
 
             <!-- ════ STEP 3: CHECKOUT ════ -->
             <div id="checkoutStep2" class="modal-step-pane hidden">
-                <h3 class="pane-title">Lock in Subscription</h3>
-                <p class="pane-desc">
+                <p class="pane-desc" style="margin-bottom:12px;">
                     Building for: <strong id="co-business-display" class="biz-name-highlight"></strong>
                 </p>
 
@@ -801,11 +800,10 @@
                     </div>
                 </div>
 
-                <div id="paypal-button-container-P-09F04539218525449NKLHRSA" style="margin-top:12px;"></div>
-                <p class="fine-print" style="margin-top:10px;">* Domain registration is not included in the $1/month price. We can set up a custom domain for you at cost price.</p>
+                <div id="paypal-button-container-P-09F04539218525449NKLHRSA" style="margin-top:8px;"></div>
 
-                <div class="pane-actions" style="margin-top:12px;">
-                    <button type="button" class="btn btn-ghost btn-sm" onclick="goToStep(1)">← Back to Specs</button>
+                <div class="pane-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="goToStep(1)">← Back</button>
                 </div>
             </div>
 
@@ -1190,7 +1188,7 @@
         container.innerHTML = '';
 
         paypal.Buttons({
-            style: { shape:'rect', color:'gold', layout:'vertical', label:'subscribe' },
+            style: { shape:'pill', color:'gold', layout:'vertical', label:'subscribe', height: 40 },
             createSubscription: function(data, actions) {
                 return actions.subscription.create({ plan_id: 'P-09F04539218525449NKLHRSA' });
             },
