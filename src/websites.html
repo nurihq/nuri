@@ -887,7 +887,8 @@
     const GOOGLE_CLIENT_ID  = '719377736713-0onfq9i7m3i0nkbbmmb4719mjp0evpj6.apps.googleusercontent.com';
     const RECORD_ORDER_URL  = 'https://xmyaookeg5ymyqzzcnbwitpjxe0obuck.lambda-url.us-east-1.on.aws/';
     const GET_SPOTS_URL     = 'https://dtymktzy3jwwbkzfoppdgjgqnm0akrfi.lambda-url.us-east-1.on.aws/';
-    const TOTAL_SPOTS       = 30;
+    const TOTAL_SPOTS       = 50;
+    const CLAIMED_OFFSET    = 20;
     const FALLBACK_SPOTS    = 28;
 
     let checkoutData  = {};
@@ -902,7 +903,7 @@
             if (res.ok) {
                 const data = await res.json();
                 if (typeof data.orderCount === 'number') {
-                    spotsLeft = Math.max(0, TOTAL_SPOTS - data.orderCount);
+                    spotsLeft = Math.max(0, TOTAL_SPOTS - CLAIMED_OFFSET - data.orderCount);
                 }
             }
         } catch (e) {}
