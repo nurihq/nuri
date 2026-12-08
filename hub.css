@@ -821,3 +821,15 @@ body.light-mode .checkout-modal .step-line.half {
 body.light-mode .checkout-modal .step-line.active {
   background: var(--accent);
 }
+
+/* --- Step 2 expanded textarea --- */
+#checkoutStep1 .form-field-grow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#checkoutStep1 .form-field-grow textarea {
+  flex: 1;
+  min-height: 150px;
+}
+.checkout-modal .step-text { white-space: nowrap; }

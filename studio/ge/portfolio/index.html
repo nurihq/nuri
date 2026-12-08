@@ -700,7 +700,7 @@
                 <div class="step-line half" id="step-line-0"></div>
                 <div class="step-item" id="step-dot-1">
                     <span class="step-circle">2</span>
-                    <span class="step-text">Project</span>
+                    <span class="step-text">Project Details</span>
                 </div>
                 <div class="step-line" id="step-line-1"></div>
                 <div class="step-item" id="step-dot-2">
@@ -748,19 +748,16 @@
 
             <!-- ════ STEP 2: PROJECT SPECS ════ -->
             <div id="checkoutStep1" class="modal-step-pane hidden">
-                <h3 class="pane-title">Project Details</h3>
-                <p class="pane-desc">Tell us what you'd like us to build.</p>
-
                 <form id="checkoutForm" onsubmit="handleSpecsSubmit(event)">
                     <div class="form-field">
                         <label for="co-business">Company / Business Name</label>
                         <input type="text" id="co-business" placeholder="e.g. Acme Coffee Roasters" required />
                     </div>
 
-                    <div class="form-field">
+                    <div class="form-field form-field-grow">
                         <label for="co-description">Website Description &amp; Goals</label>
-                        <textarea id="co-description" rows="3"
-                            placeholder="Describe your website (pages, style, menu/booking integrations, goals)..." required></textarea>
+                        <textarea id="co-description" rows="6"
+                            placeholder="Tell us what you'd like us to build (pages, style, menu/booking links, goals)..." required></textarea>
                     </div>
 
                     <label class="terms-check">
