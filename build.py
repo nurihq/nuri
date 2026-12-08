@@ -92,7 +92,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     <link rel="stylesheet" href="/hub.css" />
 </head>
 <body class="{body_class}">
-    <script>(function(){{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');var m={{purple:'',orange:'palette-orange',emerald:'palette-emerald',sapphire:'palette-sapphire',mustard:'palette-mustard'}},q=new URLSearchParams(location.search).get('color'),p=(q&&q in m)?m[q]:['','palette-orange','palette-emerald','palette-sapphire','palette-mustard'][Math.floor(Date.now()/86400000)%5];if(p)document.body.classList.add(p);}})();</script>
+    <script>(function(){{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');var m={{purple:'',orange:'palette-orange',emerald:'palette-emerald',sapphire:'palette-sapphire',mustard:'palette-mustard'}},q=new URLSearchParams(location.search).get('color');if(q&&q in m){{document.body.classList.remove('palette-orange','palette-emerald','palette-sapphire','palette-mustard');if(m[q])document.body.classList.add(m[q]);}}}})();</script>
     <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="/" class="nav-logo" aria-label="Nuri home"><span class="logo-en">Nuri</span><span class="logo-jp">ぬり</span></a>
@@ -155,7 +155,7 @@ def set_portfolio_og(doc):
 
 def create_portfolio_page(doc):
     doc = set_portfolio_og(doc)
-    doc = doc.replace('<body class="studio-page">', '<body class="studio-page portfolio-page">')
+    doc = doc.replace('<body class="studio-page palette-emerald">', '<body class="studio-page portfolio-page palette-orange">')
     doc = doc.replace(
         '<ul class="nav-links" id="navLinks">',
         '<ul class="nav-links" id="navLinks">\n                <li><a href="/studio/">← Back to Studio</a></li>',
@@ -240,7 +240,7 @@ def build():
           json_ld=home_ld))
     write('enterprise/index.html', hub_page('/enterprise/', 'Nuri Enterprise — Software Engineering as a Service (SEaaS)',
           'Fixed-price technical deliverables: Working Prototype ($3,500, 1 week), Internal MCP Server ($6,000, 2 weeks), Security & Growth Audit with Google Tag Manager ($10,000, 1 month), and custom software.',
-          read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page',
+          read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page palette-sapphire',
           keywords='Software Engineering as a Service, SEaaS, custom MCP server, working prototype, security audit, Google Tag Manager, fixed-price software engineering',
           json_ld=ent_ld))
     write('enterprise/packages/index.html', redirect('/enterprise/'))
@@ -256,7 +256,7 @@ def build():
     write('studio/portfolio/index.html', create_portfolio_page(html))
     write('studio/terms/index.html', hub_page('/studio/terms/', 'Terms & Conditions | Nuri Studio',
           'Full terms and conditions for the Nuri Studio $1/month website plan.',
-          read('src/studio-terms.body.html'), body_class='terms-page'))
+          read('src/studio-terms.body.html'), body_class='terms-page palette-emerald'))
     write('studio/failures/index.html', set_lang(create_failures_page(html), 'en'))
 
     # Legacy routes -> redirects

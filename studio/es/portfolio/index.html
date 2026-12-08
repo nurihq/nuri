@@ -84,8 +84,8 @@
     <script>window.siteLang = "es";</script>
 </head>
 
-<body class="studio-page portfolio-page">
-    <script>(function(){var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');var m={purple:'',orange:'palette-orange',emerald:'palette-emerald',sapphire:'palette-sapphire',mustard:'palette-mustard'},q=new URLSearchParams(location.search).get('color'),p=(q&&q in m)?m[q]:['','palette-orange','palette-emerald','palette-sapphire','palette-mustard'][Math.floor(Date.now()/86400000)%5];if(p)document.body.classList.add(p);})();</script>
+<body class="studio-page portfolio-page palette-orange">
+    <script>(function(){var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');var m={purple:'',orange:'palette-orange',emerald:'palette-emerald',sapphire:'palette-sapphire',mustard:'palette-mustard'},q=new URLSearchParams(location.search).get('color');if(q&&q in m){document.body.classList.remove('palette-orange','palette-emerald','palette-sapphire','palette-mustard');if(m[q])document.body.classList.add(m[q]);}})();</script>
 
     <!-- Navigation -->
     <nav class="nav" id="nav">
