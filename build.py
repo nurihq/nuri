@@ -32,7 +32,7 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
        ('/enterprise/packages/', 'Packages', 'packages')]
 
 
-def hub_page(path, title, desc, body, active=None, with_modal=False, body_class='', keywords='', json_ld=''):
+def hub_page(path, title, desc, body, active=None, with_modal=False, body_class='', keywords='', json_ld='', og_image='/img/og-image.png', og_alt='Nuri software and web engineering'):
     classes = body_class.split()
     if 'home-page' in classes:
         links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, _ in NAV[:2])
@@ -47,7 +47,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     else:
         links = ''.join(
             f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
-        contact_cta = '<li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>'
+        contact_cta = '<li><a href="/enterprise/#contact" class="nav-cta">Contact</a></li>'
     kw_tag = f'\n    <meta name="keywords" content="{keywords}" />' if keywords else ''
     ld_tag = f'\n    <script type="application/ld+json">\n{json_ld}\n    </script>' if json_ld else ''
     modal = '''
@@ -61,6 +61,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
         </div>
     </div>''' if with_modal else ''
     url = SITE + path
+    og_img_url = SITE + og_image
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,21 +77,26 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     <title>{title}</title>
     <meta name="description" content="{desc}" />{kw_tag}
     <link rel="canonical" href="{url}" />
+    <meta property="og:site_name" content="Nuri" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{url}" />
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{desc}" />
-    <meta property="og:image" content="{SITE}/img/og-image.png" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="{url}" />
-    <meta property="twitter:title" content="{title}" />
-    <meta property="twitter:description" content="{desc}" />
-    <meta property="twitter:image" content="{SITE}/img/og-image.png" />{ld_tag}
+    <meta property="og:image" content="{og_img_url}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{og_alt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="{url}" />
+    <meta name="twitter:title" content="{title}" />
+    <meta name="twitter:description" content="{desc}" />
+    <meta name="twitter:image" content="{og_img_url}" />{ld_tag}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/hub.css" />
 </head>
@@ -126,9 +132,9 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
                     <a href="/studio/">Studio</a>
+                    <a href="/studio/portfolio/">Portfolio</a>
+                    <a href="/studio/terms/">Terms</a>
                     <a href="/enterprise/">Enterprise</a>
-                    <a href="/enterprise/packages/">Packages</a>
-                    <a href="/enterprise/contact/">Contact</a>
                 </div>
                 <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>
             </div>
@@ -142,7 +148,44 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
 
 
 # ───────────────────────── Websites page variants ─────────────────────────
-TITLE = '<title>Nuri Studio — Websites for $1/month</title>'
+STUDIO_TITLE = 'Nuri Studio | Custom Business Websites for $1/Month (Built in 1 Week)'
+TITLE = f'<title>{STUDIO_TITLE}</title>'
+PORTFOLIO_TITLE = 'Portfolio | Nuri Studio Live Client Websites & Web Apps'
+PORTFOLIO_DESC = 'Explore 8 live websites and interactive web apps built by Nuri Studio, including Honey Boba, Monogenesis, Hiragana, Promises to Creation, Mao Bubble Tea, But First Cacao, Margaliti Collection, and Katakana.'
+PORTFOLIO_LD = '''    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "Nuri Studio Portfolio",
+          "url": "https://nuri.software/studio/portfolio/",
+          "description": "Explore 8 live websites and interactive web apps built by Nuri Studio.",
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Honey Boba", "url": "https://nurihq.github.io/honey-boba/" },
+              { "@type": "ListItem", "position": 2, "name": "Monogenesis", "url": "https://monogenesis.org/" },
+              { "@type": "ListItem", "position": 3, "name": "Hiragana", "url": "https://hiragana.site/" },
+              { "@type": "ListItem", "position": 4, "name": "Promises to Creation", "url": "https://promisestocreation.org/" },
+              { "@type": "ListItem", "position": 5, "name": "Mao Bubble Tea", "url": "https://nurihq.github.io/mao-bubble-tea/" },
+              { "@type": "ListItem", "position": 6, "name": "But First Cacao", "url": "https://nurihq.github.io/but-first-cacao/" },
+              { "@type": "ListItem", "position": 7, "name": "Margaliti Collection", "url": "https://nurihq.github.io/margaliti-collection/" },
+              { "@type": "ListItem", "position": 8, "name": "Katakana", "url": "https://katakana.site/" }
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuri.software/" },
+            { "@type": "ListItem", "position": 2, "name": "Studio", "item": "https://nuri.software/studio/" },
+            { "@type": "ListItem", "position": 3, "name": "Portfolio", "item": "https://nuri.software/studio/portfolio/" }
+          ]
+        }
+      ]
+    }
+    </script>'''
 
 
 def set_lang(doc, lang):
@@ -150,9 +193,18 @@ def set_lang(doc, lang):
 
 
 def set_portfolio_og(doc):
-    doc = doc.replace(f'content="{SITE}/img/og-image.png"', f'content="{SITE}/img/portfolio/mao.png"')
-    doc = doc.replace(TITLE, '<title>Portfolio | Nuri ぬり</title>')
-    doc = doc.replace('Nuri Studio — Websites for $1/month"', 'Portfolio | Nuri ぬり"')
+    doc = doc.replace(f'href="{SITE}/studio/"', f'href="{SITE}/studio/portfolio/"', 1)
+    doc = doc.replace(f'content="{SITE}/studio/"', f'content="{SITE}/studio/portfolio/"')
+    doc = doc.replace(f'content="{SITE}/img/og-studio.png"', f'content="{SITE}/img/og-portfolio.png"')
+    doc = doc.replace('content="Nuri Studio $1/month custom websites"', 'content="Nuri Studio live client websites portfolio"')
+    doc = doc.replace(TITLE, f'<title>{PORTFOLIO_TITLE}</title>')
+    doc = doc.replace(f'content="{STUDIO_TITLE}"', f'content="{PORTFOLIO_TITLE}"')
+    doc = re.sub(
+        r'(<meta\s+(?:name="description"|property="og:description"|name="twitter:description")\s+content=")[^"]*(")',
+        rf'\g<1>{PORTFOLIO_DESC}\g<2>',
+        doc
+    )
+    doc = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '\n' + PORTFOLIO_LD, doc, count=1, flags=re.DOTALL)
     return doc
 
 
@@ -197,7 +249,7 @@ def create_failures_page(doc):
         sub = parts[1].split('<button class="carousel-btn carousel-next"')
         suffix = '<button class="carousel-btn carousel-next"' + sub[1]
         doc = prefix + '\n' + '\n'.join(failed) + '\n                    </div>\n                    ' + suffix
-    doc = doc.replace(TITLE, '<title>Ghost Route</title>')
+    doc = doc.replace(TITLE, '<title>Ghost Route</title>\n    <meta name="robots" content="noindex, nofollow" />')
     doc = doc.replace("Sites we've brought to life.", 'Failed Ghost Route')
     return doc.replace('</body>', '    <script>\n'
                        '      document.addEventListener("DOMContentLoaded", function() {\n'
@@ -214,39 +266,80 @@ def redirect(to):
 
 
 def build():
-    # Home + enterprise
+    # Home + enterprise + terms
     home_ld = '''    {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Nuri ぬり",
-      "url": "https://nuri.software/",
-      "logo": "https://nuri.software/img/og-image.png",
-      "description": "Nuri Studio builds custom websites for $1/month (secure hosting, visitor insights, SEO) and Nuri Enterprise delivers fixed price Software Engineering as a Service (prototypes, MCP servers, auth proxies, security audits, and data driven marketing campaign with Google Tag Manager)."
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Nuri",
+          "alternateName": "Nuri ぬり",
+          "url": "https://nuri.software/",
+          "logo": "https://nuri.software/favicon.png",
+          "image": "https://nuri.software/img/og-image.png",
+          "description": "Nuri Studio builds custom business websites in 1 week for $1/month. Nuri Enterprise delivers fixed price Software Engineering as a Service (prototypes, MCP servers, auth proxies, security audits, and Google Tag Manager marketing campaigns)."
+        },
+        {
+          "@type": "WebSite",
+          "name": "Nuri",
+          "url": "https://nuri.software/"
+        }
+      ]
     }'''
     ent_ld = '''    {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Nuri Enterprise — Software Engineering as a Service",
-      "url": "https://nuri.software/enterprise/",
-      "image": "https://nuri.software/img/og-image.png",
-      "description": "Fixed price technical deliverables: working prototypes, MCP servers, auth proxies, security audits, and data driven marketing campaign with Google Tag Manager.",
-      "makesOffer": [
-        { "@type": "Offer", "name": "1-Week Sprint: Working Prototype / Workflow Automation / Architecture Review (1 week)", "price": "3500", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "2-Week Build: MCP Server / Auth Proxy (2 weeks)", "price": "6000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "1-Month Engagement: Security Audit (1 month)", "price": "10000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "1-Month Engagement: Data Driven Marketing Campaign with Google Tag Manager (1 month)", "price": "10000", "priceCurrency": "USD" }
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "name": "Nuri Enterprise | Software Engineering as a Service",
+          "url": "https://nuri.software/enterprise/",
+          "image": "https://nuri.software/img/og-enterprise.png",
+          "priceRange": "$$$",
+          "description": "Fixed price technical deliverables, available immediately: working prototypes, workflow automation, MCP servers, auth proxies, security audits, full stack MVPs, and data driven marketing campaigns with Google Tag Manager.",
+          "makesOffer": [
+            { "@type": "Offer", "name": "1-Week Sprint: Working Prototype, Workflow Automation, or Architecture Review (1 week)", "price": "3500", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "2-Week Build: MCP Server, Auth Proxy, Internal Tool, or AI Integration (2 weeks)", "price": "6000", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "1-Month Engagement: Security Audit, Marketing Campaign (GTM), or Full Stack MVP Launch (1 month)", "price": "10000", "priceCurrency": "USD" }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuri.software/" },
+            { "@type": "ListItem", "position": 2, "name": "Enterprise", "item": "https://nuri.software/enterprise/" }
+          ]
+        }
       ]
     }'''
-    write('index.html', hub_page('/', 'Nuri ぬり — Custom Websites ($1/mo) & Software Engineering as a Service',
-          'Nuri Studio builds and hosts custom business websites for $1/month with visitor insights. Nuri Enterprise delivers fixed price software engineering, MCP servers, auth proxies, security audits, and Google Tag Manager marketing campaign.',
+    terms_ld = '''    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "Terms & Conditions | Nuri Studio",
+          "url": "https://nuri.software/studio/terms/",
+          "description": "Full terms and conditions for the Nuri Studio $1/month website plan: 12-month rate lock, cost-plus-$1 infrastructure guarantee, scope of services, exclusions, and cancellation policy."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuri.software/" },
+            { "@type": "ListItem", "position": 2, "name": "Studio", "item": "https://nuri.software/studio/" },
+            { "@type": "ListItem", "position": 3, "name": "Terms & Conditions", "item": "https://nuri.software/studio/terms/" }
+          ]
+        }
+      ]
+    }'''
+    write('index.html', hub_page('/', 'Nuri | Custom Websites ($1/mo) & Fixed Price Software Engineering',
+          'Nuri Studio builds and hosts custom business websites in 1 week for $1/month. Nuri Enterprise delivers fixed price software engineering sprints ($3.5k-$10k): prototypes, MCP servers, auth proxies, and security audits. Available immediately.',
           read('src/home.body.html'), body_class='home-page',
-          keywords='Nuri, custom websites, $1 website, Software Engineering as a Service, SEaaS, MCP server, auth proxy, security audit, Google Tag Manager campaigns, data driven marketing, marketing campaign',
-          json_ld=home_ld))
-    write('enterprise/index.html', hub_page('/enterprise/', 'Nuri Enterprise — Software Engineering as a Service (SEaaS)',
-          'Fixed price technical deliverables by time period: 1-Week Sprint ($3,500), 2-Week Build — MCP Server & Auth Proxy ($6,000), 1-Month Engagement — Security Audit or Google Tag Manager Marketing Campaign ($10,000), and negotiable retainers.',
+          keywords='Nuri, custom business websites, $1 website, Software Engineering as a Service, SEaaS, fixed price software engineering, MCP server, auth proxy, security audit, Google Tag Manager marketing campaign',
+          json_ld=home_ld, og_image='/img/og-image.png', og_alt='Nuri Studio $1/month custom websites and Nuri Enterprise Software Engineering as a Service'))
+    write('enterprise/index.html', hub_page('/enterprise/', 'Nuri Enterprise | Fixed Price Software Engineering Sprints ($3.5k-$10k)',
+          'Fixed price technical deliverables, available immediately: 1-Week Sprint ($3,500) prototypes & automation, 2-Week Build ($6,000) MCP servers & auth proxies, 1-Month Engagement ($10,000) security audits, GTM marketing campaigns & full stack MVPs.',
           read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page palette-sapphire',
-          keywords='Software Engineering as a Service, SEaaS, MCP server, auth proxy, working prototype, security audit, Google Tag Manager campaigns, data driven marketing, marketing campaign, fixed price software engineering',
-          json_ld=ent_ld))
+          keywords='Software Engineering as a Service, SEaaS, fixed price software engineering, MCP server development, auth proxy, working prototype, security audit, Google Tag Manager marketing campaign, full stack MVP',
+          json_ld=ent_ld, og_image='/img/og-enterprise.png', og_alt='Nuri Enterprise fixed price software engineering sprints from $3,500 to $10,000'))
     write('enterprise/packages/index.html', redirect('/enterprise/'))
     write('enterprise/contact/index.html', redirect('/enterprise/#contact'))
 
@@ -258,9 +351,10 @@ def build():
         write(f'studio/{lang}/index.html', doc)
         write(f'studio/{lang}/portfolio/index.html', create_portfolio_page(doc))
     write('studio/portfolio/index.html', create_portfolio_page(html))
-    write('studio/terms/index.html', hub_page('/studio/terms/', 'Terms & Conditions | Nuri Studio',
-          'Full terms and conditions for the Nuri Studio $1/month website plan.',
-          read('src/studio-terms.body.html'), body_class='terms-page palette-emerald'))
+    write('studio/terms/index.html', hub_page('/studio/terms/', 'Terms & Conditions | Nuri Studio ($1/Month Website Plan)',
+          'Full terms and conditions for the Nuri Studio $1/month website plan: 12-month rate lock, cost-plus-$1 infrastructure guarantee, scope of services, exclusions, and cancellation policy.',
+          read('src/studio-terms.body.html'), body_class='terms-page palette-emerald',
+          json_ld=terms_ld, og_image='/img/og-studio.png', og_alt='Nuri Studio terms and conditions for the $1/month website plan'))
     write('studio/failures/index.html', set_lang(create_failures_page(html), 'en'))
 
     # Legacy routes -> redirects

@@ -14,35 +14,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ghost Route</title>
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="description"
-        content="A custom-built website, hosting, and customer insights for $1/month. Domain is not included in the price." />
+        content="Get a custom, mobile ready business website built in 1 week with secure static hosting, Google Analytics, and SEO fundamentals for $1/month. Domain registration billed separately at cost." />
     <meta name="keywords"
-        content="web development, studio, custom websites, professional web design, performance websites, Nuri" />
+        content="Nuri Studio, $1/month website, affordable business website, custom small business website, 1 week website build, static website hosting, Google Analytics setup" />
     <link rel="canonical" href="https://nuri.software/studio/" />
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="Nuri" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nuri.software/studio/" />
-    <meta property="og:title" content="Nuri Studio — Websites for $1/month" />
+    <meta property="og:title" content="Nuri Studio | Custom Business Websites for $1/Month (Built in 1 Week)" />
     <meta property="og:description"
-        content="A custom-built website, hosting, and customer insights for $1/month. Domain is not included in the price." />
-    <meta property="og:image" content="https://nuri.software/img/og-image.png" />
+        content="Get a custom, mobile ready business website built in 1 week with secure static hosting, Google Analytics, and SEO fundamentals for $1/month. Domain registration billed separately at cost." />
+    <meta property="og:image" content="https://nuri.software/img/og-studio.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nuri Studio $1/month custom websites" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://nuri.software/studio/" />
-    <meta property="twitter:title" content="Nuri Studio — Websites for $1/month" />
-    <meta property="twitter:description"
-        content="A custom-built website, hosting, and customer insights for $1/month. Domain is not included in the price." />
-    <meta property="twitter:image" content="https://nuri.software/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://nuri.software/studio/" />
+    <meta name="twitter:title" content="Nuri Studio | Custom Business Websites for $1/Month (Built in 1 Week)" />
+    <meta name="twitter:description"
+        content="Get a custom, mobile ready business website built in 1 week with secure static hosting, Google Analytics, and SEO fundamentals for $1/month. Domain registration billed separately at cost." />
+    <meta name="twitter:image" content="https://nuri.software/img/og-studio.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;700&display=swap"
         rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/hub.css" />
 
@@ -50,34 +56,35 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Nuri Web Development",
-      "url": "https://nuri.software/studio/",
-      "logo": "https://nuri.software/img/og-image.png",
-      "image": "https://nuri.software/img/og-image.png",
-      "description": "Nuri ぬり is a premium web development studio capable of engineering powerful, custom digital experiences of any scale—from landing pages to complex web applications and PWAs.",
-      "priceRange": "$",
-      "telephone": "",
-      "email": "",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "Global"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "reviewCount": "10"
-      },
-      "makesOffer": [
+      "@graph": [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Custom Website, Secure Hosting, Analytics & SEO ($1/month)",
-            "description": "Custom-designed business website built within 1 week, secure managed hosting, conversion and funnel analytics, and SEO fundamentals for $1/month. Cost of domain registration not included."
-          },
-          "price": "1",
-          "priceCurrency": "USD"
+          "@type": "ProfessionalService",
+          "name": "Nuri Studio",
+          "url": "https://nuri.software/studio/",
+          "logo": "https://nuri.software/favicon.png",
+          "image": "https://nuri.software/img/og-studio.png",
+          "description": "Custom, mobile ready business websites built in 1 week with secure static hosting, Google Analytics conversion tracking, and SEO fundamentals for $1/month.",
+          "priceRange": "$",
+          "areaServed": "Worldwide",
+          "makesOffer": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Custom Business Website, Secure Hosting, Analytics & SEO ($1/month)",
+                "description": "One custom designed business website built within 1 week, secure managed static hosting, Google Analytics setup, and SEO fundamentals for $1/month. Domain registration billed separately at cost; post-launch content updates are not included."
+              },
+              "price": "1",
+              "priceCurrency": "USD"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nuri.software/" },
+            { "@type": "ListItem", "position": 2, "name": "Studio", "item": "https://nuri.software/studio/" }
+          ]
         }
       ]
     }
@@ -165,7 +172,7 @@
 
                     <a href="#portfolio" class="ent-card"
                         onclick="event.preventDefault(); openPortfolioModal(); gtag('event','click',{'event_category':'Studio','event_label':'Portfolio Card'});">
-                        <span class="ent-time">6 sites</span>
+                        <span class="ent-time">8 sites</span>
                         <h2 class="ent-price">Browse portfolio</h2>
                         <p>Explore client sites to see what's possible.</p>
                         <span class="hub-go"><span>See for yourself</span><span class="hub-arrow">→</span></span>
@@ -188,7 +195,7 @@
                     <ul class="offer-list offer-yes">
                         <li><strong>Custom website in 1 week:</strong> Built for your business and ready to launch.</li>
                         <li><strong>Mobile ready:</strong> Responsive design that looks great on phones, tablets, and desktops.</li>
-                        <li><strong>Secure hosting &amp; updates:</strong> Always online, with reasonable ongoing content edits.</li>
+                        <li><strong>Secure hosting:</strong> Fast, managed static hosting to keep your site online and secure.</li>
                         <li><strong>Conversion &amp; funnel analytics:</strong> Google Analytics set up from day one to grow with data.</li>
                         <li><strong>SEO fundamentals:</strong> Clean metadata, sitemaps, and fast load times.</li>
                         <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost, or use a free subdomain.</li>
@@ -201,7 +208,12 @@
                     </ul>
                     <div class="enterprise-callout">
                         <span class="enterprise-callout-label">Nuri Enterprise</span>
-                        <p><strong>Custom software &amp; marketing campaign:</strong> Web apps, databases, MCP servers, e-commerce, and Google Tag Manager marketing campaign.</p>
+                        <ul class="offer-list offer-yes">
+                            <li><strong>Ad campaigns:</strong> Google and social media ads tracked to real customer leads.</li>
+                            <li><strong>Online stores &amp; bookings:</strong> Built in checkout, payments, and appointment scheduling.</li>
+                            <li><strong>More complex websites:</strong> Multi page sites, customer portals, and custom business tools.</li>
+                            <li><strong>Ongoing edits &amp; support:</strong> Regular content updates, new pages, and priority changes.</li>
+                        </ul>
                         <a href="/enterprise/" class="btn btn-ghost btn-sm">See enterprise options →</a>
                     </div>
                 </div>
@@ -499,7 +511,9 @@
                 </div>
                 <p class="footer-tagline">We paint the web with purpose.</p>
                 <div class="footer-links">
-                    <a href="#portfolio" onclick="event.preventDefault(); openPortfolioModal();">Portfolio</a>
+                    <a href="/studio/portfolio/">Portfolio</a>
+                    <a href="/studio/terms/">Terms</a>
+                    <a href="/enterprise/">Enterprise</a>
                     <a href="#contact" onclick="event.preventDefault(); openContactModal();">Contact</a>
                 </div>
                 <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>

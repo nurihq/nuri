@@ -15,7 +15,7 @@ Terms: https://nuri.software/studio/terms/
 A custom-built business website, hosted and measured, for $1/month.
 - **Included:** Custom design & build delivered within 1 week, secure managed hosting, conversion & funnel analytics (Google Analytics configured from day one), SEO fundamentals (metadata, Open Graph, sitemaps, structured data), domain setup & registration handling, and cancel-anytime flexibility.
 - **Pricing & Guarantee:** $1/month locked for 12 months. Cost-plus-$1 infrastructure guarantee (standard static hosting currently has $0 infrastructure cost).
-- **Not included:** Cost of domain registration/renewal (passed through at cost price, or connect your own domain / free subdomain), paid third-party subscriptions, original photography/content shoots, and custom web apps or marketing campaign (handled via Nuri Enterprise).
+- **Not included:** Cost of domain registration/renewal (passed through at cost price, or connect your own domain / free subdomain), ongoing post-launch content updates or edits, paid third-party subscriptions, original photography/content shoots, and custom web apps or marketing campaigns (handled via Nuri Enterprise).
 
 ### Selected Studio Portfolio
 - **Honey Boba** — https://nurihq.github.io/honey-boba/ (Bilingual bubble tea website in Tbilisi)
@@ -30,7 +30,7 @@ A custom-built business website, hosted and measured, for $1/month.
 ## Nuri Enterprise — SEaaS (Software Engineering as a Service)
 URL: https://nuri.software/enterprise/
 
-Contract an engineer to streamline your business processes. Custom software. Secure, scalable, solved. All engagements are fixed price technical deliverables with no hourly billing:
+Fixed price technical deliverables. Available immediately. All engagements are fixed price with no hourly billing:
 
 - **1-Week Sprint — $3,500 (1 week each):** Secure, scalable, extendable working prototype; workflow automation; or architecture review.
 - **2-Week Build — $6,000 (2 weeks each):** MCP server (Model Context Protocol); auth proxy; custom internal tool or dashboard; or AI workflow & API integration.
