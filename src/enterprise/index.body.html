@@ -85,6 +85,26 @@
     </div>
 </div>
 
+<!-- Our Team Modal -->
+<div id="entTeamModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="entTeamTitle">
+    <div class="modal-content checkout-modal ent-detail-modal">
+        <button type="button" class="close-btn" aria-label="Close team modal" onclick="closeEntTeam()">&times;</button>
+        <div class="ent-detail-meta">
+            <span class="hub-kicker">Nuri Enterprise</span>
+        </div>
+        <h3 id="entTeamTitle" class="pane-title">Our team</h3>
+        <a href="https://andrew.napier.global" target="_blank" rel="noopener" class="ent-card team-card"
+            onclick="gtag('event','click',{'event_category':'Enterprise','event_label':'Andrew Resume'});">
+            <div class="ent-card-top">
+                <span class="ent-price">Andrew Napier</span>
+                <span class="ent-time">Founding Engineer</span>
+            </div>
+            <p>Software engineering, cloud architecture, security audits, and AI systems. View full resume and experience.</p>
+            <span class="hub-go"><span>andrew.napier.global</span><span class="hub-arrow">↗</span></span>
+        </a>
+    </div>
+</div>
+
 <!-- Enterprise Contact Modal -->
 <div id="entContactModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="entContactTitle">
     <div class="modal-content checkout-modal">
@@ -188,6 +208,14 @@ function closeEntDetail() {
     var m = document.getElementById('entDetailModal');
     if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
 }
+function openEntTeam() {
+    var m = document.getElementById('entTeamModal');
+    if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+}
+function closeEntTeam() {
+    var m = document.getElementById('entTeamModal');
+    if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
+}
 function openEntContact(preset) {
     var m = document.getElementById('entContactModal');
     var s = document.getElementById('ent-subject');
@@ -203,7 +231,10 @@ function closeEntContact() {
     if (dm) dm.addEventListener('click', function (e) { if (e.target === this) closeEntDetail(); });
     var cm = document.getElementById('entContactModal');
     if (cm) cm.addEventListener('click', function (e) { if (e.target === this) closeEntContact(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeEntDetail(); closeEntContact(); } });
+    var tm = document.getElementById('entTeamModal');
+    if (tm) tm.addEventListener('click', function (e) { if (e.target === this) closeEntTeam(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeEntDetail(); closeEntTeam(); closeEntContact(); } });
     if (location.hash === '#contact') openEntContact('custom');
+    if (location.hash === '#team') openEntTeam();
 })();
 </script>

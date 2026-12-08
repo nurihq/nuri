@@ -925,3 +925,10 @@ body.light-mode .nav.scrolled {
     transform: translateX(50%);
   }
 }
+
+/* --- Enterprise Our Team modal card --- */
+.team-card {
+  margin-top: 14px;
+  min-height: 0 !important;
+  padding: 22px 22px 18px !important;
+}
