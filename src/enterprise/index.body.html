@@ -2,52 +2,65 @@
     <div class="hero-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
     <span class="hub-kicker">Nuri Enterprise</span>
     <h1 class="ent-title"><span class="title-en">Software Engineering as a Service</span></h1>
-    <p class="ent-sub">Fixed-price technical deliverables. No hourly billing.</p>
+    <p class="ent-sub">Fixed-price technical deliverables by time period. No hourly billing.</p>
 </section>
 
 <section class="ent-cards">
     <div class="container">
         <div class="ent-grid">
-            <a href="#prototype" class="ent-card" onclick="event.preventDefault(); openEntDetail('prototype'); gtag('event','click',{'event_category':'Enterprise','event_label':'Prototype Card'});">
+            <a href="#week-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-1'); gtag('event','click',{'event_category':'Enterprise','event_label':'1 Week Tier'});">
                 <div class="ent-card-top">
                     <span class="ent-price">$3,500</span>
                     <span class="ent-time">1 week</span>
                 </div>
-                <h2>Working Prototype</h2>
-                <p>Secure, scalable, and extendable prototype built to ship and grow.</p>
-                <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
-            </a>
-
-            <a href="#mcp-server" class="ent-card" onclick="event.preventDefault(); openEntDetail('mcp-server'); gtag('event','click',{'event_category':'Enterprise','event_label':'MCP Server Card'});">
-                <div class="ent-card-top">
-                    <span class="ent-price">$6,000</span>
-                    <span class="ent-time">2 weeks</span>
-                </div>
-                <h2>Internal MCP Server</h2>
-                <p>Give AI tools secure access to your internal systems and data.</p>
-                <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
-            </a>
-
-            <a href="#security-audit" class="ent-card" onclick="event.preventDefault(); openEntDetail('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'10k Tier Card'});">
-                <div class="ent-card-top">
-                    <span class="ent-price">$10,000</span>
-                    <span class="ent-time">1 month</span>
-                </div>
-                <h2>1-Month Deliverables</h2>
+                <h2>1-Week Sprint</h2>
                 <ul class="offer-list offer-yes studio-card-list">
-                    <li>Security audit</li>
-                    <li>Marketing campaigns (GTM)</li>
+                    <li>Secure, scalable, extendable prototype</li>
+                    <li>Workflow automation sprint</li>
+                    <li>Architecture &amp; code review</li>
                 </ul>
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#contact" class="ent-card ent-card-custom" onclick="event.preventDefault(); openEntContact('custom'); gtag('event','click',{'event_category':'Enterprise','event_label':'Custom Card'});">
+            <a href="#week-2" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-2'); gtag('event','click',{'event_category':'Enterprise','event_label':'2 Week Tier'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">$6,000</span>
+                    <span class="ent-time">2 weeks</span>
+                </div>
+                <h2>2-Week Build</h2>
+                <ul class="offer-list offer-yes studio-card-list">
+                    <li>Internal MCP server</li>
+                    <li>Custom internal tool or dashboard</li>
+                    <li>AI workflow &amp; API integration</li>
+                </ul>
+                <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
+            </a>
+
+            <a href="#month-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('month-1'); gtag('event','click',{'event_category':'Enterprise','event_label':'1 Month Tier'});">
+                <div class="ent-card-top">
+                    <span class="ent-price">$10,000</span>
+                    <span class="ent-time">1 month</span>
+                </div>
+                <h2>1-Month Engagement</h2>
+                <ul class="offer-list offer-yes studio-card-list">
+                    <li>Security audit</li>
+                    <li>Marketing campaigns (GTM)</li>
+                    <li>Full-stack MVP launch</li>
+                </ul>
+                <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
+            </a>
+
+            <a href="#contact" class="ent-card ent-card-custom" onclick="event.preventDefault(); openEntContact('custom'); gtag('event','click',{'event_category':'Enterprise','event_label':'Custom & Retainer Card'});">
                 <div class="ent-card-top">
                     <span class="ent-price">Custom</span>
-                    <span class="ent-time">Fixed quote</span>
+                    <span class="ent-time">Flexible</span>
                 </div>
-                <h2>Something Custom</h2>
-                <p>Need something else built? Tell us the problem for a fixed quote.</p>
+                <h2>Custom &amp; Retainers</h2>
+                <ul class="offer-list offer-yes studio-card-list">
+                    <li>Bespoke fixed-price builds</li>
+                    <li>Retainer negotiable</li>
+                    <li>Ongoing technical advisory</li>
+                </ul>
                 <span class="hub-go"><span>Contact us</span><span class="hub-arrow">→</span></span>
             </a>
         </div>
@@ -66,7 +79,7 @@
         <p id="entDetailDesc" class="pane-desc"></p>
         <ul id="entDetailList" class="offer-list offer-yes ent-detail-list"></ul>
         <div class="ent-detail-actions">
-            <button type="button" class="btn btn-primary btn-full" id="entDetailCta">Request this deliverable →</button>
+            <button type="button" class="btn btn-primary btn-full" id="entDetailCta">Request this tier →</button>
         </div>
     </div>
 </div>
@@ -87,18 +100,17 @@
                 <input type="email" id="ent-email" name="email" placeholder="jane@company.com" required />
             </div>
             <div class="form-field">
-                <label for="ent-subject">Deliverable</label>
+                <label for="ent-subject">Tier / Service</label>
                 <select id="ent-subject" name="subject">
-                    <option value="prototype">Working Prototype ($3,500 · 1 week)</option>
-                    <option value="mcp-server">Internal MCP Server ($6,000 · 2 weeks)</option>
-                    <option value="security-audit">Security Audit ($10,000 · 1 month)</option>
-                    <option value="marketing-gtm">Marketing Campaigns with Google Tag Manager ($10,000 · 1 month)</option>
-                    <option value="custom" selected>Something custom</option>
+                    <option value="week-1">1-Week Sprint ($3,500 · 1 week)</option>
+                    <option value="week-2">2-Week Build ($6,000 · 2 weeks)</option>
+                    <option value="month-1">1-Month Engagement ($10,000 · 1 month)</option>
+                    <option value="custom" selected>Custom / Retainer (negotiable)</option>
                 </select>
             </div>
             <div class="form-field">
                 <label for="ent-message">Details</label>
-                <textarea id="ent-message" name="message" rows="4" placeholder="Briefly describe what you need built or audited..." required></textarea>
+                <textarea id="ent-message" name="message" rows="4" placeholder="Briefly describe the service or project you need..." required></textarea>
             </div>
             <div style="display:none;" aria-hidden="true">
                 <label for="website_url">Leave this field blank</label>
@@ -118,39 +130,37 @@
 
 <script>
 var ENT_TIERS = {
-    'prototype': {
+    'week-1': {
         price: '$3,500',
-        time: '1 week',
-        title: 'Working Prototype',
-        desc: 'A secure, scalable, and extendable prototype built on clean foundations so your team can validate fast and keep building without a rewrite.',
+        time: '1 week each',
+        title: '1-Week Sprint',
+        desc: 'Individual deliverables available for a 1-week, $3,500 fixed-price engagement:',
         items: [
-            'Scoping call and architecture plan on day one',
-            'Production-minded code: secure auth, clean data model, and extendable structure',
-            'Deployed live to your cloud or staging environment',
-            'Full source code ownership, setup docs, and walkthrough'
+            'Working Prototype: secure, scalable, and extendable foundation deployed live with full source code ownership',
+            'Workflow Automation Sprint: automate a high-friction manual process end to end with alerting and runbook',
+            'Architecture & Code Review: deep review of your stack, bottlenecks, and concrete action plan'
         ]
     },
-    'mcp-server': {
+    'week-2': {
         price: '$6,000',
-        time: '2 weeks',
-        title: 'Internal MCP Server',
-        desc: 'A custom Model Context Protocol server that connects AI assistants safely to your internal tools, databases, and workflows.',
+        time: '2 weeks each',
+        title: '2-Week Build',
+        desc: 'Individual deliverables available for a 2-week, $6,000 fixed-price engagement:',
         items: [
-            'Discovery and scoping of internal tools and data sources',
-            'MCP server built and deployed on your infrastructure',
-            'Authentication, permissions, and audit-friendly access controls',
-            'Up to 5 internal tool or API integrations',
-            'Documentation, team walkthrough, and 14 days of post-launch fixes'
+            'Internal MCP Server: custom Model Context Protocol server deployed on your infrastructure with auth, up to 5 internal integrations, docs, and handover',
+            'Custom Internal Tool or Dashboard: tailored operational app wired to your existing databases and APIs',
+            'AI Workflow & API Integration: production LLM pipelines, agents, or multi-system integrations'
         ]
     },
-    'security-audit': {
+    'month-1': {
         price: '$10,000',
         time: '1 month each',
-        title: '1-Month Deliverables',
-        desc: 'Services priced at $10,000 per 1-month engagement:',
+        title: '1-Month Engagement',
+        desc: 'Individual deliverables available for a 1-month, $10,000 fixed-price engagement:',
         items: [
             'Security Audit: codebase, dependencies, cloud IAM, secrets, and access-control review with prioritized remediation plan and fix verification',
-            'Marketing Campaigns (Google Tag Manager): GTM architecture, conversion & funnel tracking, ad pixels, and campaign setup'
+            'Marketing Campaigns (Google Tag Manager): GTM architecture, conversion & funnel event tracking, ad pixels, and campaign setup',
+            'Full-Stack MVP Launch: end-to-end production web application with auth, data layer, deployment, and handover'
         ]
     }
 };
@@ -164,7 +174,7 @@ function openEntDetail(key) {
     document.getElementById('entDetailTitle').textContent = tr(t.title);
     document.getElementById('entDetailDesc').textContent = tr(t.desc);
     document.getElementById('entDetailList').innerHTML = t.items.map(function (i) { return '<li>' + tr(i) + '</li>'; }).join('');
-    document.getElementById('entDetailCta').textContent = tr('Request this deliverable →');
+    document.getElementById('entDetailCta').textContent = tr('Request this tier →');
     document.getElementById('entDetailCta').onclick = function () {
         closeEntDetail();
         openEntContact(key);
