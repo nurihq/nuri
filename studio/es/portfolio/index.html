@@ -94,7 +94,7 @@
     <script>window.siteLang = "es";</script>
 </head>
 
-<body class="studio-page">
+<body class="studio-page portfolio-page">
     <script>(function(){var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.body.classList.add('light-mode');var m={purple:'',orange:'palette-orange',emerald:'palette-emerald',sapphire:'palette-sapphire',mustard:'palette-mustard'},q=new URLSearchParams(location.search).get('color'),p=(q&&q in m)?m[q]:['','palette-orange','palette-emerald','palette-sapphire','palette-mustard'][Math.floor(Date.now()/86400000)%5];if(p)document.body.classList.add(p);})();</script>
 
     <!-- Navigation -->
@@ -146,113 +146,22 @@
     </nav>
 
     <main>
-        <!-- Hero -->
-        <section class="studio-offer" id="hero">
-            <div class="hero-bg">
-                <div class="hero-orb orb-1"></div>
-                <div class="hero-orb orb-2"></div>
-            </div>
-            <div class="ent-hero">
-                <span class="hub-kicker">Nuri Studio</span>
-                <h1 class="ent-title"><span class="title-en">Get your custom website today</span></h1>
-                <p class="ent-sub">Built, hosted, and measured for your business.</p>
-            </div>
+        <section class="full-portfolio section">
+            <div class="hero-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
             <div class="container">
-                <div class="ent-grid studio-grid-3">
-                    <a href="#checkout" class="ent-card studio-card-golden"
-                        onclick="event.preventDefault(); openCheckout(); gtag('event','click',{'event_category':'Studio','event_label':'Golden Path Card'});">
-                        <div class="ent-card-top">
-                            <span class="ent-price">Claim deal</span>
-                            <span class="ent-time" id="spotsInline">28 spots left</span>
-                        </div>
-                        <h2>Sign me up</h2>
-                        <div class="card-price-inline"><strong>$1</strong><span>/month</span></div>
-                        <p>Claim your custom website in 3 quick steps. Built and live within 1 week.</p>
-                        <span class="hub-go"><span>Claim your spot</span><span class="hub-arrow">→</span></span>
-                    </a>
-
-                    <a href="#expect" class="ent-card"
-                        onclick="event.preventDefault(); openExpectModal(); gtag('event','click',{'event_category':'Studio','event_label':'What Do I Get Card'});">
-                        <div class="ent-card-top">
-                            <span class="ent-price">Scope</span>
-                            <span class="ent-time">Clear terms</span>
-                        </div>
-                        <h2>What do I get?</h2>
-                        <p>Custom build, hosting, built-in customer analytics, and what is outside the plan.</p>
-                        <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
-                    </a>
-
-                    <a href="#portfolio" class="ent-card"
-                        onclick="event.preventDefault(); openPortfolioModal(); gtag('event','click',{'event_category':'Studio','event_label':'Portfolio Card'});">
-                        <div class="ent-card-top">
-                            <span class="ent-price">Portfolio</span>
-                            <span class="ent-time">6 sites</span>
-                        </div>
-                        <h2>Show me what it could look like</h2>
-                        <p>Browse custom websites and web apps we have brought to life from scratch.</p>
-                        <span class="hub-go"><span>See for yourself</span><span class="hub-arrow">→</span></span>
-                    </a>
+                <div class="full-portfolio-head">
+                    <span class="hub-kicker">Nuri Studio · Portfolio</span>
+                    <h1 class="ent-title"><span class="title-en">Sites we've brought to life</span></h1>
+                    <div class="full-portfolio-actions">
+                        <a href="/studio/" class="btn btn-ghost btn-sm">← Back to Studio</a>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout()">Sign me up</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openContactModal()">Contact us</button>
+                    </div>
                 </div>
-            </div>
-        </section>
-    </main>
-    <!-- What to Expect Modal -->
-    <div id="expectModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="expectModalTitle">
-        <div class="modal-content expect-modal">
-            <button type="button" class="close-btn" aria-label="Close details" onclick="closeExpectModal()">&times;</button>
-            <div class="portfolio-modal-head">
-                <span class="hub-kicker">Nuri Studio · $1/month</span>
-                <h3 id="expectModalTitle" class="pane-title">What do I get?</h3>
-            </div>
-            <div class="offer-columns">
-                <div class="offer-col">
-                    <h3>Included</h3>
-                    <ul class="offer-list offer-yes">
-                        <li><strong>Custom design &amp; build:</strong> A fast, mobile-ready site built for your business (pages, menus, hours, location, links, and contact form).</li>
-                        <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
-                        <li><strong>Customer insights &amp; analytics:</strong> Google Analytics configured from day one with zero setup. Track daily traffic, acquisition channels (Google, Instagram, Maps), mobile vs. desktop, and key clicks/conversions.</li>
-                        <li><strong>SEO fundamentals:</strong> Clean metadata, Open Graph tags, sitemaps, structured data, and fast load times so your business shows up on Google and AI search.</li>
-                        <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes as your business updates.</li>
-                        <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost price, or use a free subdomain.</li>
-                        <li><strong>Fast turnaround:</strong> Your custom site is built and live within 1 week of sign-up.</li>
-                    </ul>
-                </div>
-                <div class="offer-col">
-                    <h3>Not included</h3>
-                    <ul class="offer-list offer-no">
-                        <li><strong>Domain registration fees:</strong> Domain purchase and renewal are not included in the $1/month price (billed at cost if we set it up).</li>
-                        <li><strong>Custom web apps or software:</strong> User accounts, complex databases, dashboards, or full e-commerce checkouts are outside this plan.</li>
-                        <li><strong>Paid third-party tools:</strong> Paid booking, POS, email, or SaaS subscriptions you integrate are billed by those providers.</li>
-                        <li><strong>Content creation:</strong> Original photography, video, or brand shoots aren't included. You share your info and photos, we build the site.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="offer-actions">
-                <button type="button" class="btn btn-primary btn-sm" onclick="closeExpectModal(); openCheckout();">Claim your $1/month site →</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpectModal(); openContactModal();">Contact us</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Portfolio Modal -->
-    <div id="portfolioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
-        <div class="modal-content portfolio-modal">
-            <button type="button" class="close-btn" id="closePortfolio" aria-label="Close portfolio" onclick="closePortfolioModal()">&times;</button>
-            <div class="portfolio-modal-head">
-                <span class="hub-kicker">Portfolio</span>
-                <h3 id="portfolioModalTitle" class="pane-title">Sites we've brought to life.</h3>
-            </div>
-            <div class="portfolio-carousel-wrapper">
-                    <button class="carousel-btn carousel-prev" aria-label="Previous portfolio items" id="portfolioPrev">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M15 18l-6-6 6-6" />
-                        </svg>
-                    </button>
-                    <div class="portfolio-grid" id="portfolioGrid">
+                <div class="portfolio-grid" id="portfolioGrid">
                         <!-- Placeholder card -->
                         <a href="#checkout" class="portfolio-card portfolio-card-cta reveal"
-                            onclick="event.preventDefault(); closePortfolioModal(); openCheckout(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
+                            onclick="event.preventDefault(); openCheckout(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
                             <div class="card-cta-inner">
                                 <div class="card-cta-icon">+</div>
                                 <h3>Your Project Here</h3>
@@ -652,16 +561,46 @@
 
 
                     </div>
-                    <button class="carousel-btn carousel-next" aria-label="Next portfolio items" id="portfolioNext">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M9 18l6-6-6-6" />
-                        </svg>
-                    </button>
+            </div>
+        </section>
+    </main>
+    <!-- What to Expect Modal -->
+    <div id="expectModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="expectModalTitle">
+        <div class="modal-content expect-modal">
+            <button type="button" class="close-btn" aria-label="Close details" onclick="closeExpectModal()">&times;</button>
+            <div class="portfolio-modal-head">
+                <span class="hub-kicker">Nuri Studio · $1/month</span>
+                <h3 id="expectModalTitle" class="pane-title">What do I get?</h3>
+            </div>
+            <div class="offer-columns">
+                <div class="offer-col">
+                    <h3>Included</h3>
+                    <ul class="offer-list offer-yes">
+                        <li><strong>Custom design &amp; build:</strong> A fast, mobile-ready site built for your business (pages, menus, hours, location, links, and contact form).</li>
+                        <li><strong>Hosting &amp; maintenance:</strong> Reliable hosting and deployment so your site stays online and up to date.</li>
+                        <li><strong>Customer insights &amp; analytics:</strong> Google Analytics configured from day one with zero setup. Track daily traffic, acquisition channels (Google, Instagram, Maps), mobile vs. desktop, and key clicks/conversions.</li>
+                        <li><strong>SEO fundamentals:</strong> Clean metadata, Open Graph tags, sitemaps, structured data, and fast load times so your business shows up on Google and AI search.</li>
+                        <li><strong>Reasonable updates:</strong> Ongoing text, photo, price, and link changes as your business updates.</li>
+                        <li><strong>Domain setup:</strong> Connect your domain, have us set one up at cost price, or use a free subdomain.</li>
+                        <li><strong>Fast turnaround:</strong> Your custom site is built and live within 1 week of sign-up.</li>
+                    </ul>
                 </div>
+                <div class="offer-col">
+                    <h3>Not included</h3>
+                    <ul class="offer-list offer-no">
+                        <li><strong>Domain registration fees:</strong> Domain purchase and renewal are not included in the $1/month price (billed at cost if we set it up).</li>
+                        <li><strong>Custom web apps or software:</strong> User accounts, complex databases, dashboards, or full e-commerce checkouts are outside this plan.</li>
+                        <li><strong>Paid third-party tools:</strong> Paid booking, POS, email, or SaaS subscriptions you integrate are billed by those providers.</li>
+                        <li><strong>Content creation:</strong> Original photography, video, or brand shoots aren't included. You share your info and photos, we build the site.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="offer-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeExpectModal(); openCheckout();">Claim your $1/month site →</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpectModal(); openContactModal();">Contact us</button>
+            </div>
         </div>
     </div>
-
 
     <!-- Contact Modal -->
     <div id="contactModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
@@ -1249,11 +1188,6 @@
     }
     </script>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function() {
-        if (typeof openPortfolioModal === "function") openPortfolioModal();
-      });
-    </script>
 </body>
 
 </html>

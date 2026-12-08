@@ -134,12 +134,36 @@ def set_portfolio_og(doc):
     return doc
 
 
-def set_portfolio_scroll(doc):
-    return doc.replace('</body>', '    <script>\n'
-                       '      document.addEventListener("DOMContentLoaded", function() {\n'
-                       '        if (typeof openPortfolioModal === "function") openPortfolioModal();\n'
-                       '      });\n'
-                       '    </script>\n</body>')
+def create_portfolio_page(doc):
+    doc = set_portfolio_og(doc)
+    doc = doc.replace('<body class="studio-page">', '<body class="studio-page portfolio-page">')
+    grid_match = re.search(
+        r'(<div class="portfolio-grid" id="portfolioGrid">.*?</div>)\s*<button class="carousel-btn carousel-next"',
+        doc, re.DOTALL
+    )
+    grid_html = grid_match.group(1) if grid_match else ''
+    # Update CTA inside full portfolio page to openCheckout() directly
+    grid_html = grid_html.replace('closePortfolioModal(); openCheckout();', 'openCheckout();')
+    full_main = f'''<main>
+        <section class="full-portfolio section">
+            <div class="hero-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
+            <div class="container">
+                <div class="full-portfolio-head">
+                    <span class="hub-kicker">Nuri Studio · Portfolio</span>
+                    <h1 class="ent-title"><span class="title-en">Sites we've brought to life</span></h1>
+                    <div class="full-portfolio-actions">
+                        <a href="/studio/" class="btn btn-ghost btn-sm">← Back to Studio</a>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout()">Sign me up</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="openContactModal()">Contact us</button>
+                    </div>
+                </div>
+                {grid_html}
+            </div>
+        </section>
+    </main>'''
+    doc = re.sub(r'<main>.*?</main>', full_main, doc, count=1, flags=re.DOTALL)
+    doc = re.sub(r'<!-- Portfolio Modal -->.*?<!-- Contact Modal -->', '<!-- Contact Modal -->', doc, count=1, flags=re.DOTALL)
+    return doc
 
 
 def create_failures_page(doc):
@@ -153,7 +177,11 @@ def create_failures_page(doc):
         doc = prefix + '\n' + '\n'.join(failed) + '\n                    </div>\n                    ' + suffix
     doc = doc.replace(TITLE, '<title>Ghost Route</title>')
     doc = doc.replace("Sites we've brought to life.", 'Failed Ghost Route')
-    return set_portfolio_scroll(doc)
+    return doc.replace('</body>', '    <script>\n'
+                       '      document.addEventListener("DOMContentLoaded", function() {\n'
+                       '        if (typeof openPortfolioModal === "function") openPortfolioModal();\n'
+                       '      });\n'
+                       '    </script>\n</body>')
 
 
 def redirect(to):
@@ -180,8 +208,8 @@ def build():
     for lang in ('en', 'ge', 'es'):
         doc = set_lang(html, lang)
         write(f'studio/{lang}/index.html', doc)
-        write(f'studio/{lang}/portfolio/index.html', set_portfolio_scroll(set_portfolio_og(doc)))
-    write('studio/portfolio/index.html', set_portfolio_scroll(set_portfolio_og(html)))
+        write(f'studio/{lang}/portfolio/index.html', create_portfolio_page(doc))
+    write('studio/portfolio/index.html', create_portfolio_page(html))
     write('studio/failures/index.html', set_lang(create_failures_page(html), 'en'))
 
     # Legacy routes -> redirects

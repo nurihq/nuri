@@ -532,3 +532,26 @@ body.palette-mustard {
 .card-price-inline { display: flex; align-items: baseline; gap: 2px; margin: -2px 0 2px; }
 .card-price-inline strong { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--text); }
 .card-price-inline span { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); }
+
+/* --- Portfolio modal footer + dedicated /studio/portfolio/ page --- */
+.portfolio-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+body.studio-page .portfolio-modal .card-image { height: 96px; }
+
+body.portfolio-page { display: block; }
+body.portfolio-page main { display: block; }
+.full-portfolio { position: relative; padding: 112px 0 60px !important; }
+.full-portfolio .hero-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.full-portfolio .container { position: relative; z-index: 1; }
+.full-portfolio-head { text-align: center; margin-bottom: 36px; }
+.full-portfolio-head .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.full-portfolio-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+body.portfolio-page .portfolio-grid { gap: 18px; }
+body.portfolio-page .portfolio-card .card-image { height: 150px; }
+body.portfolio-page .portfolio-card .reveal,
+body.portfolio-page .portfolio-card { opacity: 1 !important; transform: none !important; }
