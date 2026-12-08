@@ -835,3 +835,32 @@ body.light-mode .checkout-modal .step-line.active {
   min-height: 150px;
 }
 .checkout-modal .step-text { white-space: nowrap; }
+
+/* --- Enterprise callout inside What do I get modal --- */
+.enterprise-callout {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+}
+body.light-mode .enterprise-callout {
+  background: var(--accent-tint);
+  border-color: rgba(var(--accent-rgb), 0.22);
+}
+.enterprise-callout-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.enterprise-callout p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.enterprise-callout p strong { color: var(--text); font-weight: 600; }
