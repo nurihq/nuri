@@ -357,7 +357,7 @@ body.enterprise-page main { flex: 1; display: flex; flex-direction: column; just
 .ent-title .title-en {
   font-family: 'Big Shoulders Display', var(--font);
   font-weight: 800;
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-size: clamp(2rem, 4.4vw, 3rem);
   letter-spacing: 0.01em;
 }
 .ent-sub { color: var(--text-muted); font-size: 0.94rem; font-weight: 300; }
