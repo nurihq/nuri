@@ -28,13 +28,16 @@
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#security-audit" class="ent-card" onclick="event.preventDefault(); openEntDetail('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'Security or Marketing Card'});">
+            <a href="#security-audit" class="ent-card" onclick="event.preventDefault(); openEntDetail('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'10k Tier Card'});">
                 <div class="ent-card-top">
                     <span class="ent-price">$10,000</span>
                     <span class="ent-time">1 month</span>
                 </div>
-                <h2>Security Audit or Marketing</h2>
-                <p>Either a full security audit of your stack, or marketing campaigns with Google Tag Manager.</p>
+                <h2>1-Month Deliverables</h2>
+                <ul class="offer-list offer-yes studio-card-list">
+                    <li>Security audit</li>
+                    <li>Marketing campaigns (GTM)</li>
+                </ul>
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
@@ -142,12 +145,12 @@ var ENT_TIERS = {
     },
     'security-audit': {
         price: '$10,000',
-        time: '1 month',
-        title: 'Security Audit or Marketing Campaigns',
-        desc: 'Choose one 1-month fixed-price engagement: either a full security audit of your stack, or marketing campaigns with Google Tag Manager.',
+        time: '1 month each',
+        title: '1-Month Deliverables',
+        desc: 'Services priced at $10,000 per 1-month engagement:',
         items: [
-            'Option A — Security Audit: codebase, dependencies, cloud IAM, secrets, and access-control review with prioritized remediation plan and fix verification',
-            'Option B — Marketing Campaigns (GTM): Google Tag Manager architecture, conversion & funnel event tracking, ad pixels, and campaign setup'
+            'Security Audit: codebase, dependencies, cloud IAM, secrets, and access-control review with prioritized remediation plan and fix verification',
+            'Marketing Campaigns (Google Tag Manager): GTM architecture, conversion & funnel tracking, ad pixels, and campaign setup'
         ]
     }
 };
