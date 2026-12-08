@@ -15,7 +15,7 @@ Terms: https://nuri.software/studio/terms/
 A custom-built business website, hosted and measured, for $1/month.
 - **Included:** Custom design & build delivered within 1 week, secure managed hosting, conversion & funnel analytics (Google Analytics configured from day one), SEO fundamentals (metadata, Open Graph, sitemaps, structured data), reasonable ongoing content updates, domain setup & registration handling, and cancel-anytime flexibility.
 - **Pricing & Guarantee:** $1/month locked for 12 months. Cost-plus-$1 infrastructure guarantee (standard static hosting currently has $0 infrastructure cost).
-- **Not included:** Cost of domain registration/renewal (passed through at cost price, or connect your own domain / free subdomain), paid third-party subscriptions, original photography/content shoots, and custom web apps or marketing campaigns (handled via Nuri Enterprise).
+- **Not included:** Cost of domain registration/renewal (passed through at cost price, or connect your own domain / free subdomain), paid third-party subscriptions, original photography/content shoots, and custom web apps or marketing campaign (handled via Nuri Enterprise).
 
 ### Selected Studio Portfolio
 - **Honey Boba** — https://nurihq.github.io/honey-boba/ (Bilingual bubble tea website in Tbilisi)
@@ -34,7 +34,7 @@ Contract an engineer to streamline your business processes. Custom software. Sec
 
 - **1-Week Sprint — $3,500 (1 week each):** Secure, scalable, extendable working prototype; workflow automation; or architecture review.
 - **2-Week Build — $6,000 (2 weeks each):** MCP server (Model Context Protocol); auth proxy; custom internal tool or dashboard; or AI workflow & API integration.
-- **1-Month Engagement — $10,000 (1 month each):** Security audit (codebase, cloud, IAM); data-driven marketing campaigns with Google Tag Manager (GTM architecture, conversion & funnel event tracking, ad pixels, and campaign setup); or full stack MVP launch.
+- **1-Month Engagement — $10,000 (1 month each):** Security audit (codebase, cloud, IAM); data-driven marketing campaign with Google Tag Manager (GTM architecture, conversion & funnel event tracking, ad pixels, and campaign setup); or full stack MVP launch.
 - **Custom & Retainers — Flexible:** Bespoke fixed price builds, ongoing engineering retainers (negotiable), and technical advisory.
 
 ## Contact
