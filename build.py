@@ -230,7 +230,7 @@ def build():
       "description": "Fixed-price technical deliverables: working prototypes, internal MCP servers, security audits, and Google Tag Manager marketing campaigns.",
       "makesOffer": [
         { "@type": "Offer", "name": "Working Prototype (1 week)", "price": "3500", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Internal MCP Server (2 weeks)", "price": "6000", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "2-Week Build: MCP Server / Auth Proxy (2 weeks)", "price": "6000", "priceCurrency": "USD" },
         { "@type": "Offer", "name": "Security Audit or GTM Marketing Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
       ]
     }'''
