@@ -900,6 +900,8 @@ body.light-mode .enterprise-callout {
   margin-bottom: 12px;
 }
 .enterprise-callout p strong { color: var(--text); font-weight: 600; }
+.enterprise-callout .offer-list { margin: 8px 0 14px; gap: 7px; }
+.enterprise-callout .offer-list li { font-size: 0.82rem; line-height: 1.48; }
 
 /* --- Light mode: scrolled navbar stays light with zero dark transition or overscroll flash --- */
 html:has(body.light-mode) {
