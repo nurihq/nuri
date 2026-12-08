@@ -355,10 +355,13 @@ body.enterprise-page main { flex: 1; display: flex; flex-direction: column; just
 .ent-hero .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
 .ent-title { margin-bottom: 6px; }
 .ent-title .title-en {
+  display: inline-block;
   font-family: 'Big Shoulders Display', var(--font);
   font-weight: 800;
   font-size: clamp(2rem, 4.4vw, 3rem);
   letter-spacing: 0.01em;
+  transform: scaleX(0.72);
+  transform-origin: center;
 }
 .ent-sub { color: var(--text-muted); font-size: 0.94rem; font-weight: 300; }
 
