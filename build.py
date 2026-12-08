@@ -32,7 +32,7 @@ NAV = [('/studio/', 'Studio', 'studio'), ('/enterprise/', 'Enterprise', 'enterpr
        ('/enterprise/packages/', 'Packages', 'packages')]
 
 
-def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=''):
+def hub_page(path, title, desc, body, active=None, with_modal=False, body_class='', keywords='', json_ld=''):
     if body_class == 'home-page':
         links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, _ in NAV[:2])
         contact_cta = ''
@@ -46,6 +46,8 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
         links = ''.join(
             f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
         contact_cta = '<li><a href="/enterprise/contact/" class="nav-cta">Contact</a></li>'
+    kw_tag = f'\n    <meta name="keywords" content="{keywords}" />' if keywords else ''
+    ld_tag = f'\n    <script type="application/ld+json">\n{json_ld}\n    </script>' if json_ld else ''
     modal = '''
     <div id="successModal" class="modal-overlay hidden">
         <div class="modal-content">
@@ -70,7 +72,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta name="description" content="{desc}" />
+    <meta name="description" content="{desc}" />{kw_tag}
     <link rel="canonical" href="{url}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{url}" />
@@ -78,6 +80,10 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     <meta property="og:description" content="{desc}" />
     <meta property="og:image" content="{SITE}/img/og-image.png" />
     <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="{url}" />
+    <meta property="twitter:title" content="{title}" />
+    <meta property="twitter:description" content="{desc}" />
+    <meta property="twitter:image" content="{SITE}/img/og-image.png" />{ld_tag}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet" />
@@ -206,12 +212,37 @@ def redirect(to):
 
 def build():
     # Home + enterprise
-    write('index.html', hub_page('/', 'Nuri ぬり — Studio & Enterprise',
-          'Nuri builds custom websites for $1/month (domain not included) and delivers fixed-price technical consulting.',
-          read('src/home.body.html'), body_class='home-page'))
-    write('enterprise/index.html', hub_page('/enterprise/', 'Enterprise | Nuri ぬり',
-          'Software Engineering as a Service. Fixed-price technical deliverables: MCP servers, prototypes, security audits, and custom work.',
-          read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page'))
+    home_ld = '''    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Nuri ぬり",
+      "url": "https://nuri.software/",
+      "logo": "https://nuri.software/img/og-image.png",
+      "description": "Nuri Studio builds custom websites for $1/month (secure hosting, analytics, SEO) and Nuri Enterprise delivers fixed-price Software Engineering as a Service (prototypes, internal MCP servers, security audits, and GTM marketing campaigns)."
+    }'''
+    ent_ld = '''    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Nuri Enterprise — Software Engineering as a Service",
+      "url": "https://nuri.software/enterprise/",
+      "image": "https://nuri.software/img/og-image.png",
+      "description": "Fixed-price technical deliverables: working prototypes, internal MCP servers, security audits, and Google Tag Manager marketing campaigns.",
+      "makesOffer": [
+        { "@type": "Offer", "name": "Working Prototype (1 week)", "price": "3500", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Internal MCP Server (2 weeks)", "price": "6000", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Security & Growth Audit + GTM Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
+      ]
+    }'''
+    write('index.html', hub_page('/', 'Nuri ぬり — Custom Websites ($1/mo) & Software Engineering as a Service',
+          'Nuri Studio builds and hosts custom business websites for $1/month with built-in analytics. Nuri Enterprise delivers fixed-price software engineering, MCP servers, security audits, and GTM marketing campaigns.',
+          read('src/home.body.html'), body_class='home-page',
+          keywords='Nuri, custom websites, $1 website, Software Engineering as a Service, SEaaS, MCP server, security audit, web development',
+          json_ld=home_ld))
+    write('enterprise/index.html', hub_page('/enterprise/', 'Nuri Enterprise — Software Engineering as a Service (SEaaS)',
+          'Fixed-price technical deliverables: Working Prototype ($3,500, 1 week), Internal MCP Server ($6,000, 2 weeks), Security & Growth Audit with Google Tag Manager ($10,000, 1 month), and custom software.',
+          read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page',
+          keywords='Software Engineering as a Service, SEaaS, custom MCP server, working prototype, security audit, Google Tag Manager, fixed-price software engineering',
+          json_ld=ent_ld))
     write('enterprise/packages/index.html', redirect('/enterprise/'))
     write('enterprise/contact/index.html', redirect('/enterprise/#contact'))
 
