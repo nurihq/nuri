@@ -38,7 +38,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
         contact_cta = ''
     elif body_class == 'enterprise-page':
         links = ''
-        contact_cta = '<li><a href="#contact" class="nav-cta" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact</a></li>'
+        contact_cta = '<li><a href="#contact" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact us</a></li>'
     else:
         links = ''.join(
             f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
