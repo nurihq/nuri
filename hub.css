@@ -720,10 +720,12 @@ body.terms-page .footer-tagline,
 body.terms-page .footer-links { display: none; }
 @media (max-width: 640px) { .terms-card { padding: 26px 20px; } }
 
-/* --- Consistent height between $1 modal & Contact modal + zero GIS jank --- */
+/* --- Consistent fixed height between $1 modal (all steps) & Contact modal + zero GIS jank --- */
 #checkoutModal .modal-content.checkout-modal,
 #contactModal .modal-content.checkout-modal {
-  min-height: 540px;
+  height: 620px;
+  max-height: 92vh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
 }
