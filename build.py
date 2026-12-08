@@ -219,7 +219,7 @@ def build():
       "name": "Nuri ぬり",
       "url": "https://nuri.software/",
       "logo": "https://nuri.software/img/og-image.png",
-      "description": "Nuri Studio builds custom websites for $1/month (secure hosting, analytics, SEO) and Nuri Enterprise delivers fixed-price Software Engineering as a Service (prototypes, internal MCP servers, security audits, and GTM marketing campaigns)."
+      "description": "Nuri Studio builds custom websites for $1/month (secure hosting, visitor insights, SEO) and Nuri Enterprise delivers fixed-price Software Engineering as a Service (prototypes, MCP servers, auth proxies, security audits, and data-driven marketing campaigns with Google Tag Manager)."
     }'''
     ent_ld = '''    {
       "@context": "https://schema.org",
@@ -227,22 +227,23 @@ def build():
       "name": "Nuri Enterprise — Software Engineering as a Service",
       "url": "https://nuri.software/enterprise/",
       "image": "https://nuri.software/img/og-image.png",
-      "description": "Fixed-price technical deliverables: working prototypes, internal MCP servers, security audits, and Google Tag Manager marketing campaigns.",
+      "description": "Fixed-price technical deliverables: working prototypes, MCP servers, auth proxies, security audits, and data-driven marketing campaigns with Google Tag Manager.",
       "makesOffer": [
-        { "@type": "Offer", "name": "Working Prototype (1 week)", "price": "3500", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "1-Week Sprint: Working Prototype / Workflow Automation / Architecture Review (1 week)", "price": "3500", "priceCurrency": "USD" },
         { "@type": "Offer", "name": "2-Week Build: MCP Server / Auth Proxy (2 weeks)", "price": "6000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Security Audit or GTM Marketing Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
+        { "@type": "Offer", "name": "1-Month Engagement: Security Audit (1 month)", "price": "10000", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "1-Month Engagement: Data-Driven Marketing Campaigns with Google Tag Manager (1 month)", "price": "10000", "priceCurrency": "USD" }
       ]
     }'''
     write('index.html', hub_page('/', 'Nuri ぬり — Custom Websites ($1/mo) & Software Engineering as a Service',
-          'Nuri Studio builds and hosts custom business websites for $1/month with built-in analytics. Nuri Enterprise delivers fixed-price software engineering, MCP servers, security audits, and GTM marketing campaigns.',
+          'Nuri Studio builds and hosts custom business websites for $1/month with visitor insights. Nuri Enterprise delivers fixed-price software engineering, MCP servers, auth proxies, security audits, and Google Tag Manager marketing campaigns.',
           read('src/home.body.html'), body_class='home-page',
-          keywords='Nuri, custom websites, $1 website, Software Engineering as a Service, SEaaS, MCP server, security audit, web development',
+          keywords='Nuri, custom websites, $1 website, Software Engineering as a Service, SEaaS, MCP server, auth proxy, security audit, Google Tag Manager campaigns, data-driven marketing, marketing campaigns',
           json_ld=home_ld))
     write('enterprise/index.html', hub_page('/enterprise/', 'Nuri Enterprise — Software Engineering as a Service (SEaaS)',
-          'Fixed-price technical deliverables: Working Prototype ($3,500, 1 week), Internal MCP Server ($6,000, 2 weeks), Security & Growth Audit with Google Tag Manager ($10,000, 1 month), and custom software.',
+          'Fixed-price technical deliverables by time period: 1-Week Sprint ($3,500), 2-Week Build — MCP Server & Auth Proxy ($6,000), 1-Month Engagement — Security Audit or Google Tag Manager Marketing Campaigns ($10,000), and negotiable retainers.',
           read('src/enterprise/index.body.html'), active='enterprise', with_modal=True, body_class='enterprise-page palette-sapphire',
-          keywords='Software Engineering as a Service, SEaaS, custom MCP server, working prototype, security audit, Google Tag Manager, fixed-price software engineering',
+          keywords='Software Engineering as a Service, SEaaS, MCP server, auth proxy, working prototype, security audit, Google Tag Manager campaigns, data-driven marketing, marketing campaigns, fixed-price software engineering',
           json_ld=ent_ld))
     write('enterprise/packages/index.html', redirect('/enterprise/'))
     write('enterprise/contact/index.html', redirect('/enterprise/#contact'))
