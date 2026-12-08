@@ -334,8 +334,8 @@ body.studio-page .portfolio-modal .card-image { height: 112px; }
 body.studio-page .portfolio-modal .card-body { padding: 8px 11px 10px; }
 body.studio-page .portfolio-modal .card-tags { gap: 4px; margin-bottom: 4px; }
 body.studio-page .portfolio-modal .tag { font-size: 0.56rem; padding: 1px 6px; }
-body.studio-page .portfolio-modal .card-title { font-size: 0.88rem; margin-bottom: 2px; }
-body.studio-page .portfolio-modal .card-desc { font-size: 0.72rem; line-height: 1.32; margin-bottom: 0; -webkit-line-clamp: 1; }
+body.studio-page .portfolio-modal .card-title { font-size: 0.96rem; margin-bottom: 0; }
+body.studio-page .portfolio-modal .card-desc { display: none; }
 body.studio-page .portfolio-modal .card-link { display: none; }
 body.studio-page .portfolio-modal .card-cta-inner { padding: 12px 10px; }
 body.studio-page .portfolio-modal .card-cta-icon { font-size: 1.25rem; margin-bottom: 4px; }
@@ -551,7 +551,8 @@ body.palette-mustard {
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }
-body.studio-page .portfolio-modal .card-image { height: 96px; }
+body.studio-page .portfolio-modal .card-image { height: 158px; }
+body.studio-page .portfolio-modal .card-body { padding: 10px 12px 12px; }
 
 body.portfolio-page { display: block; }
 body.portfolio-page main { display: block; }
