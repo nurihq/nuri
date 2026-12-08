@@ -39,6 +39,9 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
     elif body_class == 'enterprise-page':
         links = ''
         contact_cta = '<li><a href="#contact" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact us</a></li>'
+    elif body_class == 'terms-page':
+        links = '<li><a href="/studio/">Studio</a></li>'
+        contact_cta = ''
     else:
         links = ''.join(
             f'<li><a href="{h}"{" class=\"active\"" if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
@@ -220,6 +223,9 @@ def build():
         write(f'studio/{lang}/index.html', doc)
         write(f'studio/{lang}/portfolio/index.html', create_portfolio_page(doc))
     write('studio/portfolio/index.html', create_portfolio_page(html))
+    write('studio/terms/index.html', hub_page('/studio/terms/', 'Terms & Conditions | Nuri Studio',
+          'Full terms and conditions for the Nuri Studio $1/month website plan.',
+          read('src/studio-terms.body.html'), body_class='terms-page'))
     write('studio/failures/index.html', set_lang(create_failures_page(html), 'en'))
 
     # Legacy routes -> redirects

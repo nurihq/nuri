@@ -656,3 +656,60 @@ body.light-mode .lang-menu {
 .lang-option-flag { font-size: 1.05rem; line-height: 1; flex-shrink: 0; }
 .lang-option-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lang-option-en { font-size: 0.72rem; color: var(--text-dim); flex-shrink: 0; }
+
+/* --- Terms checkbox in checkout modal + /studio/terms/ page --- */
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 4px 0 14px;
+  cursor: pointer;
+  line-height: 1.45;
+  text-align: left;
+}
+.terms-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.terms-check a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  font-weight: 500;
+}
+body.light-mode .terms-check a { color: var(--accent); }
+
+.terms-section { position: relative; padding: 112px 0 72px; }
+.terms-section .hero-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.terms-section .container { position: relative; z-index: 1; }
+.terms-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 44px;
+}
+.terms-head { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+.terms-head .hub-kicker { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.terms-title { font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; color: var(--text); }
+.terms-meta { font-size: 0.84rem; color: var(--text-dim); }
+.terms-body h2 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 24px 0 8px; letter-spacing: -0.01em; }
+.terms-body h2:first-child { margin-top: 0; }
+.terms-body p { font-size: 0.9rem; line-height: 1.65; color: var(--text-muted); margin-bottom: 10px; }
+.terms-body ul { list-style: none; display: grid; gap: 8px; margin-bottom: 12px; }
+.terms-body li { position: relative; padding-left: 16px; font-size: 0.88rem; line-height: 1.6; color: var(--text-muted); }
+.terms-body li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.terms-body strong { color: var(--text); font-weight: 600; }
+.terms-body a { color: var(--accent-2); text-decoration: underline; }
+body.light-mode .terms-body a { color: var(--accent); }
+body.terms-page .footer { background: transparent; border-top: none; padding: 14px 0 24px; }
+body.terms-page .footer-brand,
+body.terms-page .footer-tagline,
+body.terms-page .footer-links { display: none; }
+@media (max-width: 640px) { .terms-card { padding: 26px 20px; } }
