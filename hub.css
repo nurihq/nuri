@@ -893,7 +893,13 @@ body.light-mode .enterprise-callout {
 }
 .enterprise-callout p strong { color: var(--text); font-weight: 600; }
 
-/* --- Light mode: scrolled navbar stays light instead of turning black --- */
+/* --- Light mode: scrolled navbar stays light with zero dark transition or overscroll flash --- */
+html:has(body.light-mode) {
+  background: #f8fafc;
+}
+body.light-mode .nav {
+  background: rgba(248, 250, 252, 0);
+}
 body.light-mode .nav.scrolled {
   background: rgba(248, 250, 252, 0.94);
   backdrop-filter: blur(12px);
