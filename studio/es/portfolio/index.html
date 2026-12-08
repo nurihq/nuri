@@ -1002,7 +1002,7 @@
 
     function renderGoogleButton() {
         if (!window.google || !window.google.accounts) return;
-        var theme = document.body.classList.contains('light-mode') ? 'outline' : 'filled_black';
+        var theme = document.body.classList.contains('light-mode') ? 'filled_black' : 'outline';
         var container = document.getElementById('googleSignInBtn');
         if (!container) return;
         if (lastGoogleBtnTheme === theme && container.childElementCount > 0) return;
@@ -1020,9 +1020,9 @@
                     theme: theme,
                     size: 'large',
                     shape: 'pill',
-                    width: 320,
+                    width: 400,
                     logo_alignment: 'center',
-                    text: 'continue_with',
+                    text: 'signup_with',
                 }
             );
         } catch (e) {
