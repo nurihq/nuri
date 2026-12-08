@@ -13,7 +13,7 @@ Portfolio: https://nuri.software/studio/portfolio/
 Terms: https://nuri.software/studio/terms/
 
 A custom-built business website, hosted and measured, for $1/month.
-- **Included:** Custom design & build delivered within 1 week, secure managed hosting, conversion & funnel analytics (Google Analytics configured from day one), SEO fundamentals (metadata, Open Graph, sitemaps, structured data), reasonable ongoing content updates, domain setup & registration handling, and cancel-anytime flexibility.
+- **Included:** Custom design & build delivered within 1 week, secure managed hosting, conversion & funnel analytics (Google Analytics configured from day one), SEO fundamentals (metadata, Open Graph, sitemaps, structured data), domain setup & registration handling, and cancel-anytime flexibility.
 - **Pricing & Guarantee:** $1/month locked for 12 months. Cost-plus-$1 infrastructure guarantee (standard static hosting currently has $0 infrastructure cost).
 - **Not included:** Cost of domain registration/renewal (passed through at cost price, or connect your own domain / free subdomain), paid third-party subscriptions, original photography/content shoots, and custom web apps or marketing campaign (handled via Nuri Enterprise).
 
