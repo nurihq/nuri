@@ -891,7 +891,7 @@
         renderGoogleButton();
         gtag('event', 'checkout_open', { event_category: 'Campaign' });
 
-        if (checkoutData.idToken) {
+        if (checkoutData.email) {
             document.getElementById('auth-unauthenticated').classList.add('hidden');
             document.getElementById('auth-authenticated').classList.remove('hidden');
             goToStep(0);
@@ -1029,27 +1029,67 @@
         }
     }
 
-    function onGoogleSignIn(response) {
-        try {
-            var payload = JSON.parse(atob(response.credential.split('.')[1]));
-            checkoutData.idToken  = response.credential;
-            checkoutData.name     = payload.name  || '';
-            checkoutData.email    = payload.email || '';
-            checkoutData.picture  = payload.picture || '';
+    function applySignedInUI(user) {
+        checkoutData.idToken = user.idToken || '';
+        checkoutData.name    = user.name || '';
+        checkoutData.email   = user.email || '';
+        checkoutData.picture = user.picture || '';
 
-            // Update user row
-            var avatar = document.getElementById('co-user-avatar');
+        var avatar = document.getElementById('co-user-avatar');
+        if (avatar) {
             if (checkoutData.picture) {
                 avatar.src = checkoutData.picture;
                 avatar.style.display = 'block';
             } else {
                 avatar.style.display = 'none';
             }
-            document.getElementById('co-user-name').textContent  = checkoutData.name;
-            document.getElementById('co-user-email').textContent = checkoutData.email;
+        }
+        var nameEl = document.getElementById('co-user-name');
+        if (nameEl) nameEl.textContent = checkoutData.name;
+        var emailEl = document.getElementById('co-user-email');
+        if (emailEl) emailEl.textContent = checkoutData.email;
 
-            document.getElementById('auth-unauthenticated').classList.add('hidden');
-            document.getElementById('auth-authenticated').classList.remove('hidden');
+        var unauth = document.getElementById('auth-unauthenticated');
+        var auth = document.getElementById('auth-authenticated');
+        if (unauth) unauth.classList.add('hidden');
+        if (auth) auth.classList.remove('hidden');
+    }
+
+    // Restore persisted user (remembered for 30 days) + form draft on load
+    (function restoreSession() {
+        try {
+            var raw = localStorage.getItem('nuri_user');
+            if (raw) {
+                var u = JSON.parse(raw);
+                if (u && u.email && (!u.savedAt || Date.now() - u.savedAt < 30 * 86400000)) {
+                    applySignedInUI(u);
+                } else {
+                    localStorage.removeItem('nuri_user');
+                }
+            }
+            var draft = localStorage.getItem('nuri_draft');
+            if (draft) {
+                var d = JSON.parse(draft);
+                var b = document.getElementById('co-business');
+                var desc = document.getElementById('co-description');
+                if (b && d.business) b.value = d.business;
+                if (desc && d.description) desc.value = d.description;
+            }
+        } catch (e) {}
+    })();
+
+    function onGoogleSignIn(response) {
+        try {
+            var payload = JSON.parse(atob(response.credential.split('.')[1]));
+            var user = {
+                idToken: response.credential,
+                name:    payload.name  || '',
+                email:   payload.email || '',
+                picture: payload.picture || '',
+                savedAt: Date.now()
+            };
+            try { localStorage.setItem('nuri_user', JSON.stringify(user)); } catch (e) {}
+            applySignedInUI(user);
 
             gtag('event', 'checkout_google_signin', { event_category: 'Campaign', event_label: checkoutData.email });
 
@@ -1121,6 +1161,7 @@
         e.preventDefault();
         checkoutData.business = document.getElementById('co-business').value.trim();
         checkoutData.description = document.getElementById('co-description').value.trim();
+        try { localStorage.setItem('nuri_draft', JSON.stringify({ business: checkoutData.business, description: checkoutData.description })); } catch (err) {}
         document.getElementById('co-business-display').textContent = checkoutData.business;
 
         goToStep(2);
