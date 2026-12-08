@@ -911,3 +911,14 @@ body.light-mode .nav.scrolled {
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: rgba(15, 23, 42, 0.08);
 }
+
+/* --- Light mode: mobile burger menu stays light & language dropdown stays centered --- */
+@media (max-width: 768px) {
+  body.light-mode .nav-links {
+    background: rgba(248, 250, 252, 0.98);
+  }
+  .nav-links.open .lang-menu {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
