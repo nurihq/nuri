@@ -750,3 +750,68 @@ body.terms-page .footer-links { display: none; }
 #contactModal #submitBtn {
   margin-top: auto;
 }
+
+/* --- Stacked stepper with labels below circles & half-colored connector --- */
+.checkout-modal .modal-stepper {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0;
+  padding: 4px 6px 18px;
+  margin-bottom: 22px;
+}
+.checkout-modal .step-item {
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 68px;
+  text-align: center;
+}
+.checkout-modal .step-circle {
+  width: 28px;
+  height: 28px;
+  font-size: 0.78rem;
+  border-width: 2px;
+  position: relative;
+  z-index: 1;
+}
+.checkout-modal .step-text {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+.checkout-modal .step-item.active .step-circle,
+.checkout-modal .step-item.completed .step-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.22);
+}
+.checkout-modal .step-item.active .step-text,
+.checkout-modal .step-item.completed .step-text {
+  color: var(--accent-2);
+}
+body.light-mode .checkout-modal .step-item.active .step-text,
+body.light-mode .checkout-modal .step-item.completed .step-text {
+  color: var(--accent-dark);
+}
+.checkout-modal .step-line {
+  flex: 1;
+  max-width: none;
+  height: 2px;
+  margin: 13px -12px 0;
+  background: #2d2d42;
+}
+.checkout-modal .step-line.half {
+  background: linear-gradient(90deg, var(--accent) 50%, #2d2d42 50%);
+}
+.checkout-modal .step-line.active {
+  background: var(--accent);
+}
+body.light-mode .checkout-modal .step-line {
+  background: #cbd5e1;
+}
+body.light-mode .checkout-modal .step-line.half {
+  background: linear-gradient(90deg, var(--accent) 50%, #cbd5e1 50%);
+}
+body.light-mode .checkout-modal .step-line.active {
+  background: var(--accent);
+}

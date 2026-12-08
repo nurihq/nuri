@@ -760,7 +760,7 @@
                     <span class="step-circle">1</span>
                     <span class="step-text">Sign In</span>
                 </div>
-                <div class="step-line" id="step-line-0"></div>
+                <div class="step-line half" id="step-line-0"></div>
                 <div class="step-item" id="step-dot-1">
                     <span class="step-circle">2</span>
                     <span class="step-text">Project</span>
@@ -934,10 +934,13 @@
             if (dot) {
                 dot.classList.toggle('active', i === step);
                 dot.classList.toggle('completed', i < step);
+                var circle = dot.querySelector('.step-circle');
+                if (circle) circle.textContent = i < step ? '✓' : String(i + 1);
             }
             var line = document.getElementById('step-line-' + i);
             if (line) {
                 line.classList.toggle('active', i < step);
+                line.classList.toggle('half', i === step);
             }
         });
     }
