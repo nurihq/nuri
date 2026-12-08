@@ -156,6 +156,11 @@ def set_portfolio_og(doc):
 def create_portfolio_page(doc):
     doc = set_portfolio_og(doc)
     doc = doc.replace('<body class="studio-page">', '<body class="studio-page portfolio-page">')
+    doc = doc.replace(
+        '<ul class="nav-links" id="navLinks">',
+        '<ul class="nav-links" id="navLinks">\n                <li><a href="/studio/">← Back to Studio</a></li>',
+        1
+    )
     grid_match = re.search(
         r'(<div class="portfolio-grid" id="portfolioGrid">.*?</div>)\s*<button class="carousel-btn carousel-next"',
         doc, re.DOTALL
@@ -170,11 +175,6 @@ def create_portfolio_page(doc):
                 <div class="full-portfolio-head">
                     <span class="hub-kicker">Nuri Studio · Portfolio</span>
                     <h1 class="ent-title"><span class="title-en">Sites we've brought to life</span></h1>
-                    <div class="full-portfolio-actions">
-                        <a href="/studio/" class="btn btn-ghost btn-sm">← Back to Studio</a>
-                        <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout()">Sign me up</button>
-                        <button type="button" class="btn btn-ghost btn-sm" onclick="openContactModal()">Contact us</button>
-                    </div>
                 </div>
                 {grid_html}
             </div>
