@@ -38,7 +38,8 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
         links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, _ in NAV[:2])
         contact_cta = ''
     elif 'enterprise-page' in classes:
-        links = '<li><a href="#team" onclick="event.preventDefault(); openEntTeam();">Our team</a></li>'
+        # Hidden for now: '<li><a href="#team" onclick="event.preventDefault(); openEntTeam();">Our team</a></li>'
+        links = ''
         contact_cta = '<li><a href="#contact" onclick="event.preventDefault(); openEntContact(\'custom\');">Contact us</a></li>'
     elif 'terms-page' in classes:
         links = '<li><a href="/studio/">Studio</a></li>'
