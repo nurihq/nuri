@@ -156,11 +156,13 @@ var ENT_TIERS = {
 function openEntDetail(key) {
     var t = ENT_TIERS[key];
     if (!t) return openEntContact('custom');
-    document.getElementById('entDetailPrice').textContent = t.price;
-    document.getElementById('entDetailTime').textContent = t.time;
-    document.getElementById('entDetailTitle').textContent = t.title;
-    document.getElementById('entDetailDesc').textContent = t.desc;
-    document.getElementById('entDetailList').innerHTML = t.items.map(function (i) { return '<li>' + i + '</li>'; }).join('');
+    var tr = window.nuriT || function (s) { return s; };
+    document.getElementById('entDetailPrice').textContent = tr(t.price);
+    document.getElementById('entDetailTime').textContent = tr(t.time);
+    document.getElementById('entDetailTitle').textContent = tr(t.title);
+    document.getElementById('entDetailDesc').textContent = tr(t.desc);
+    document.getElementById('entDetailList').innerHTML = t.items.map(function (i) { return '<li>' + tr(i) + '</li>'; }).join('');
+    document.getElementById('entDetailCta').textContent = tr('Request this deliverable →');
     document.getElementById('entDetailCta').onclick = function () {
         closeEntDetail();
         openEntContact(key);

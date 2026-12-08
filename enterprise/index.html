@@ -35,7 +35,16 @@
             <ul class="nav-links" id="navLinks">
                 
                 <li><a href="#contact" class="nav-cta" onclick="event.preventDefault(); openEntContact('custom');">Contact</a></li>
-                <li><button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span></button></li>
+                <li class="nav-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span></button>
+                    <div class="lang-dropdown" id="langDropdownContainer">
+                        <button id="langToggle" class="lang-btn" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false"><span id="currentLangFlag">🇬🇧</span></button>
+                        <div id="langMenu" class="lang-menu" role="listbox">
+                            <div class="lang-search-wrap"><input type="text" id="langSearch" class="lang-search" placeholder="Search language..." autocomplete="off" /></div>
+                            <div id="langList" class="lang-list"></div>
+                        </div>
+                    </div>
+                </li>
             </ul>
         </div>
     </nav>
@@ -198,11 +207,13 @@ var ENT_TIERS = {
 function openEntDetail(key) {
     var t = ENT_TIERS[key];
     if (!t) return openEntContact('custom');
-    document.getElementById('entDetailPrice').textContent = t.price;
-    document.getElementById('entDetailTime').textContent = t.time;
-    document.getElementById('entDetailTitle').textContent = t.title;
-    document.getElementById('entDetailDesc').textContent = t.desc;
-    document.getElementById('entDetailList').innerHTML = t.items.map(function (i) { return '<li>' + i + '</li>'; }).join('');
+    var tr = window.nuriT || function (s) { return s; };
+    document.getElementById('entDetailPrice').textContent = tr(t.price);
+    document.getElementById('entDetailTime').textContent = tr(t.time);
+    document.getElementById('entDetailTitle').textContent = tr(t.title);
+    document.getElementById('entDetailDesc').textContent = tr(t.desc);
+    document.getElementById('entDetailList').innerHTML = t.items.map(function (i) { return '<li>' + tr(i) + '</li>'; }).join('');
+    document.getElementById('entDetailCta').textContent = tr('Request this deliverable →');
     document.getElementById('entDetailCta').onclick = function () {
         closeEntDetail();
         openEntContact(key);
@@ -259,6 +270,7 @@ function closeEntContact() {
             </div>
         </div>
     </footer>
-    <script src="/nuri-core.js?v=2.3"></script>
+    <script src="/i18n/languages.js"></script>
+    <script src="/nuri-core.js?v=3.0"></script>
 </body>
 </html>

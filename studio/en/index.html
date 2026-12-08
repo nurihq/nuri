@@ -111,35 +111,23 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#contact" class="nav-cta"
                         onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact</a></li>
-                <li style="position: relative;" id="langDropdownContainer">
-                    <button id="langToggle" class="lang-btn" aria-label="Select Language"
-                        style="background:none; border:none; cursor:pointer; font-size:1.2rem; padding: 0.5rem; display: flex; align-items: center; gap: 4px;"
-                        onclick="const m = document.getElementById('langMenu'); m.style.display = m.style.display === 'none' ? 'flex' : 'none';">
-                        <span id="currentLangFlag">🇺🇸</span>
-                        <span style="font-size: 0.7rem; color: var(--text-muted)">▼</span>
-                    </button>
-                    <ul id="langMenu"
-                        style="display: none; position: absolute; top: 100%; right: 0; background: #ffffff; border: 1px solid #e2e2e2; border-radius: 8px; padding: 0.5rem; list-style: none; margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.15); flex-direction: column; gap: 0.5rem; z-index: 99999; min-width: 120px;">
-                        <li><a href="/studio/en/"
-                                style="text-decoration: none; display: block; padding: 0.4rem; color: #1a1a2e; border-radius: 4px;"
-                                onmouseover="this.style.background='#f3f0ff'"
-                                onmouseout="this.style.background='transparent'">🇺🇸 English</a></li>
-                        <li><a href="/studio/ge/"
-                                style="text-decoration: none; display: block; padding: 0.4rem; color: #1a1a2e; border-radius: 4px;"
-                                onmouseover="this.style.background='#f3f0ff'"
-                                onmouseout="this.style.background='transparent'">🇬🇪 ქართული</a></li>
-                        <li><a href="/studio/es/"
-                                style="text-decoration: none; display: block; padding: 0.4rem; color: #1a1a2e; border-radius: 4px;"
-                                onmouseover="this.style.background='#f3f0ff'"
-                                onmouseout="this.style.background='transparent'">🇪🇸 Español</a></li>
-                    </ul>
-                </li>
-                <li>
+                <li class="nav-controls">
                     <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"
                         onclick="gtag('event', 'click', { 'event_category': 'Theme', 'event_label': 'Dark Mode Toggle' });">
                         <span class="theme-icon-light">☀</span>
                         <span class="theme-icon-dark">☾</span>
                     </button>
+                    <div class="lang-dropdown" id="langDropdownContainer">
+                        <button id="langToggle" class="lang-btn" aria-label="Select Language" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="currentLangFlag">🇬🇧</span>
+                        </button>
+                        <div id="langMenu" class="lang-menu" role="listbox">
+                            <div class="lang-search-wrap">
+                                <input type="text" id="langSearch" class="lang-search" placeholder="Search language..." autocomplete="off" />
+                            </div>
+                            <div id="langList" class="lang-list"></div>
+                        </div>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -894,7 +882,8 @@
     <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleGIS()"></script>
 
-    <script src="/nuri-core.js?v=2.3"></script>
+    <script src="/i18n/languages.js"></script>
+    <script src="/nuri-core.js?v=3.0"></script>
 
     <!-- ── Checkout Stepper & Logic ───────────── -->
     <script>
