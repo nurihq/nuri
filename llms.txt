@@ -19,7 +19,7 @@ A custom-built business website, hosted and measured, for $1/month.
 
 ### Selected Studio Portfolio
 - **Honey Boba** — https://nurihq.github.io/honey-boba/ (Bilingual bubble tea website in Tbilisi)
-- **Monogenesis** — https://monogenesis.org/ (Minimalist vocabulary & 3D flash card platform for 100+ languages)
+- **Monogenesis** — https://monogenesis.org/ (Vocabulary tracker, audio flashcards & interactive writing scripts for 100+ languages)
 - **Hiragana** — https://hiragana.site/ (Interactive Japanese hiragana practice PWA)
 - **Promises to Creation** — https://promisestocreation.org/ (Scripture study & Bible typing suite across 22 translations)
 - **Mao Bubble Tea** — https://nurihq.github.io/mao-bubble-tea/ (Playful animated bubble tea shop website)

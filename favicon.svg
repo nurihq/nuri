@@ -8,29 +8,28 @@
   <defs>
     <mask id="bristle-gaps">
       <rect width="64" height="64" fill="#fff"/>
-      <!-- Bold cartoonish notches cutting cleanly through the swept bristle tips -->
-      <path d="M2 46 C12 44 20 38 27 30" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M9 57 C19 53 27 45 34 36" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M21 63 C29 58 36 51 41 42" fill="none" stroke="#000" stroke-width="4.0" stroke-linecap="round"/>
+      <!-- 3 bold cartoonish splits cutting straight through the flat square bristle edge -->
+      <path d="M8 45 C14 39 19 33 23 26" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M16 53 C22 47 28 40 32 33" fill="none" stroke="#000" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M24 61 C30 55 36 48 40 41" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round"/>
     </mask>
   </defs>
 
-  <!-- Short cropped handle stub (~20% of handle) at top-right -->
-  <path class="brush" d="M51 2 L62 13 L57.5 17.5 C54.5 20.5 54 23.8 55.5 28.5 L35.5 8.5 C40.2 10 43.5 9.5 46.5 6.5 Z"/>
+  <!-- Short ~20% handle stub flaring sharply into wide square varnish brush -->
+  <path class="brush" d="M51 1 L63 13 L58.5 17.5 C56.2 19.8 56.5 22.8 59.5 27.5 L36.5 4.5 C41.2 7.5 44.2 7.8 46.5 5.5 Z"/>
 
-  <!-- Wide ferrule band 1 -->
-  <path class="brush" d="M33.0 11.0 L53.0 31.0 L49.4 34.6 L29.4 14.6 Z"/>
+  <!-- Wide square ferrule band 1 -->
+  <path class="brush" d="M33.5 6.8 L57.2 30.5 L53.6 34.1 L29.9 10.4 Z"/>
 
-  <!-- Wide ferrule band 2 -->
-  <path class="brush" d="M26.8 17.2 L46.8 37.2 L43.4 40.6 L23.4 20.6 Z"/>
+  <!-- Wide square ferrule band 2 -->
+  <path class="brush" d="M27.2 13.1 L50.9 36.8 L47.4 40.3 L23.7 16.6 Z"/>
 
-  <!-- Wide cartoonish bristles squashed & bent flat mid-stroke toward bottom-left -->
+  <!-- Wide square door-varnishing bristles: flat square edge sweeping/squashed toward bottom-left -->
   <path class="brush" mask="url(#bristle-gaps)" d="
-    M21.0 23.0
-    L41.0 43.0
-    C37.8 50.8 33.0 57.2 26.8 60.8
-    L2.8 59.8
-    C1.8 54.5 2.4 47.6 4.8 40.4
-    C8.4 33.4 14.4 27.4 21.0 23.0 Z
+    M21.0 19.3
+    L44.7 43.0
+    C41.5 50.5 36.5 56.8 29.8 61.5
+    L2.5 34.2
+    C7.2 27.5 13.5 22.5 21.0 19.3 Z
   "/>
 </svg>
