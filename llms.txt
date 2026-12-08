@@ -5,7 +5,7 @@
 Website: https://nuri.software/
 Sitemap: https://nuri.software/sitemap.xml
 
-Nuri is a software and web engineering studio with two focused offerings: **Nuri Studio** ($1/month custom websites for small businesses) and **Nuri Enterprise** (Software Engineering as a Service with fixed-price technical deliverables). The site supports 103 world languages via its built-in language selector.
+Nuri is a software and web engineering studio with two focused offerings: **Nuri Studio** ($1/month custom websites for small businesses) and **Nuri Enterprise** (Software Engineering as a Service with fixed price technical deliverables). The site supports 103 world languages via its built-in language selector.
 
 ## Nuri Studio — Custom Websites ($1/month)
 URL: https://nuri.software/studio/
@@ -30,12 +30,12 @@ A custom-built business website, hosted and measured, for $1/month.
 ## Nuri Enterprise — SEaaS (Software Engineering as a Service)
 URL: https://nuri.software/enterprise/
 
-Contract an engineer to streamline your business processes. Custom software. Secure, scalable, solved. All engagements are fixed-price technical deliverables with no hourly billing:
+Contract an engineer to streamline your business processes. Custom software. Secure, scalable, solved. All engagements are fixed price technical deliverables with no hourly billing:
 
 - **1-Week Sprint — $3,500 (1 week each):** Secure, scalable, extendable working prototype; workflow automation; or architecture review.
 - **2-Week Build — $6,000 (2 weeks each):** MCP server (Model Context Protocol); auth proxy; custom internal tool or dashboard; or AI workflow & API integration.
-- **1-Month Engagement — $10,000 (1 month each):** Security audit (codebase, cloud, IAM); data-driven marketing campaigns with Google Tag Manager (GTM architecture, conversion & funnel event tracking, ad pixels, and campaign setup); or full-stack MVP launch.
-- **Custom & Retainers — Flexible:** Bespoke fixed-price builds, ongoing engineering retainers (negotiable), and technical advisory.
+- **1-Month Engagement — $10,000 (1 month each):** Security audit (codebase, cloud, IAM); data-driven marketing campaigns with Google Tag Manager (GTM architecture, conversion & funnel event tracking, ad pixels, and campaign setup); or full stack MVP launch.
+- **Custom & Retainers — Flexible:** Bespoke fixed price builds, ongoing engineering retainers (negotiable), and technical advisory.
 
 ## Contact
 Enquiries for Studio or Enterprise can be submitted directly via the contact modals on https://nuri.software/studio/ and https://nuri.software/enterprise/.
