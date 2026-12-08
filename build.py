@@ -230,7 +230,7 @@ def build():
       "makesOffer": [
         { "@type": "Offer", "name": "Working Prototype (1 week)", "price": "3500", "priceCurrency": "USD" },
         { "@type": "Offer", "name": "Internal MCP Server (2 weeks)", "price": "6000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Security & Growth Audit + GTM Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
+        { "@type": "Offer", "name": "Security Audit or GTM Marketing Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
       ]
     }'''
     write('index.html', hub_page('/', 'Nuri ぬり — Custom Websites ($1/mo) & Software Engineering as a Service',

@@ -35,7 +35,7 @@
       "makesOffer": [
         { "@type": "Offer", "name": "Working Prototype (1 week)", "price": "3500", "priceCurrency": "USD" },
         { "@type": "Offer", "name": "Internal MCP Server (2 weeks)", "price": "6000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Security & Growth Audit + GTM Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
+        { "@type": "Offer", "name": "Security Audit or GTM Marketing Campaigns (1 month)", "price": "10000", "priceCurrency": "USD" }
       ]
     }
     </script>
@@ -99,13 +99,13 @@
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#security-audit" class="ent-card" onclick="event.preventDefault(); openEntDetail('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'Security Audit Card'});">
+            <a href="#security-audit" class="ent-card" onclick="event.preventDefault(); openEntDetail('security-audit'); gtag('event','click',{'event_category':'Enterprise','event_label':'Security or Marketing Card'});">
                 <div class="ent-card-top">
                     <span class="ent-price">$10,000</span>
                     <span class="ent-time">1 month</span>
                 </div>
-                <h2>Security &amp; Growth</h2>
-                <p>Security audit of your stack plus marketing campaigns with Google Tag Manager.</p>
+                <h2>Security Audit or Marketing</h2>
+                <p>Either a full security audit of your stack, or marketing campaigns with Google Tag Manager.</p>
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
@@ -159,7 +159,8 @@
                 <select id="ent-subject" name="subject">
                     <option value="prototype">Working Prototype ($3,500 · 1 week)</option>
                     <option value="mcp-server">Internal MCP Server ($6,000 · 2 weeks)</option>
-                    <option value="security-audit">Security &amp; Growth ($10,000 · 1 month)</option>
+                    <option value="security-audit">Security Audit ($10,000 · 1 month)</option>
+                    <option value="marketing-gtm">Marketing Campaigns with Google Tag Manager ($10,000 · 1 month)</option>
                     <option value="custom" selected>Something custom</option>
                 </select>
             </div>
@@ -213,14 +214,11 @@ var ENT_TIERS = {
     'security-audit': {
         price: '$10,000',
         time: '1 month',
-        title: 'Security & Growth',
-        desc: 'A thorough security audit of your codebase, cloud infrastructure, and permissions, paired with marketing campaign setup and conversion tracking in Google Tag Manager.',
+        title: 'Security Audit or Marketing Campaigns',
+        desc: 'Choose one 1-month fixed-price engagement: either a full security audit of your stack, or marketing campaigns with Google Tag Manager.',
         items: [
-            'Codebase, dependency, and auth/authorization security review',
-            'Cloud infrastructure, IAM, secrets, and network configuration audit',
-            'Marketing campaigns and conversion tracking with Google Tag Manager',
-            'Prioritized findings report with severity and concrete remediation steps',
-            'Executive and engineering readout call plus fix verification'
+            'Option A — Security Audit: codebase, dependencies, cloud IAM, secrets, and access-control review with prioritized remediation plan and fix verification',
+            'Option B — Marketing Campaigns (GTM): Google Tag Manager architecture, conversion & funnel event tracking, ad pixels, and campaign setup'
         ]
     }
 };

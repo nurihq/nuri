@@ -34,7 +34,7 @@ Contract an engineer to streamline your business processes. Custom software. Sec
 
 - **Working Prototype — $3,500 (1 week):** Secure, scalable, and extendable prototype built end to end and deployed to staging/cloud with full source code ownership.
 - **Internal MCP Server — $6,000 (2 weeks):** Custom Model Context Protocol (MCP) server deployed on your infrastructure giving AI assistants secure, permissioned access to internal tools and data (up to 5 integrations, docs, walkthrough, and 14 days post-launch fixes).
-- **Security & Growth — $10,000 (1 month):** End-to-end codebase, cloud, IAM, and access-control security audit paired with marketing campaigns and conversion tracking in Google Tag Manager.
+- **Security Audit or Marketing Campaigns — $10,000 (1 month):** Choose one 1-month engagement: either an end-to-end codebase, cloud, IAM, and access-control security audit, or marketing campaigns and conversion tracking with Google Tag Manager.
 - **Something Custom — Fixed Quote:** Bespoke software, automation, AI workflows, e-commerce, or infrastructure scoped to a fixed price and timeline.
 
 ## Contact
