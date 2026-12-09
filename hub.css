@@ -1,5 +1,13 @@
 /* Nuri hub: home, websites additions, consulting pages. Extends styles.css */
 
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: block;
+  src: url('/fonts/big-shoulders-display-800.woff2') format('woff2');
+}
+
 .fine-print { font-size: 0.8rem; color: var(--text-dim); max-width: 520px; margin: 20px auto 0; line-height: 1.5; text-align: center; }
 .hero-compact { min-height: auto; padding: 150px 24px 90px; }
 .hero-compact .hero-title .title-en { font-size: clamp(3rem, 9vw, 6rem); }
