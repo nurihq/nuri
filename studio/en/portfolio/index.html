@@ -107,9 +107,9 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="/studio/">← Back to Studio</a></li>
                 <li><a href="#checkout"
-                        onclick="event.preventDefault(); openCheckout(); gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Sign Me Up' });">Sign me up</a></li>
+                        onclick="event.preventDefault(); openCheckout('nav');">Sign me up</a></li>
                 <li><a href="#contact"
-                        onclick="event.preventDefault(); openContactModal(); gtag('event', 'click', { 'event_category': 'Navigation', 'event_label': 'Get in Touch' });">Contact us</a></li>
+                        onclick="event.preventDefault(); openContactModal('nav');">Contact us</a></li>
                 <li class="nav-controls">
                     <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"
                         onclick="gtag('event', 'click', { 'event_category': 'Theme', 'event_label': 'Dark Mode Toggle' });">
@@ -143,7 +143,7 @@
                 <div class="portfolio-grid" id="portfolioGrid">
                         <!-- Placeholder card -->
                         <a href="#checkout" class="portfolio-card portfolio-card-cta reveal"
-                            onclick="event.preventDefault(); openCheckout(); gtag('event', 'click', { 'event_category': 'Portfolio', 'event_label': 'Get Started CTA Card' });">
+                            onclick="event.preventDefault(); openCheckout('portfolio_page_cta'); nuriTrack('portfolio_cta_click', { surface: 'full_page' });">
                             <div class="card-cta-inner">
                                 <div class="card-cta-icon">+</div>
                                 <h3>Your Project Here</h3>
@@ -579,14 +579,14 @@
                             <li><strong>More complex websites:</strong> Multi page sites, customer portals, and custom business tools.</li>
                             <li><strong>Ongoing edits &amp; support:</strong> Regular content updates, new pages, and priority changes.</li>
                         </ul>
-                        <a href="/enterprise/" class="btn btn-ghost btn-sm">See enterprise options →</a>
+                        <a href="/enterprise/" class="btn btn-ghost btn-sm" onclick="nuriTrack('studio_expect_cta', { action: 'see_enterprise' }); nuriTrack('select_product', { product: 'enterprise', location: 'studio_expect_modal' });">See enterprise options →</a>
                     </div>
                 </div>
             </div>
             <div class="offer-actions">
-                <button type="button" class="btn btn-primary btn-sm" onclick="closeExpectModal(); openCheckout();">Claim your $1/month site →</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="closeExpectModal(); openContactModal();">Contact us</button>
-                <a href="/studio/terms/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">See full terms ↗</a>
+                <button type="button" class="btn btn-primary btn-sm" onclick="nuriTrack('studio_expect_cta', { action: 'claim_spot' }); closeExpectModal(); openCheckout('expect_modal');">Claim your $1/month site →</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="nuriTrack('studio_expect_cta', { action: 'contact' }); closeExpectModal(); openContactModal('expect_modal');">Contact us</button>
+                <a href="/studio/terms/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" onclick="nuriTrack('studio_expect_cta', { action: 'see_terms' });">See full terms ↗</a>
             </div>
         </div>
     </div>
@@ -669,7 +669,7 @@
                     <a href="/studio/portfolio/">Portfolio</a>
                     <a href="/studio/terms/">Terms</a>
                     <a href="/enterprise/">Enterprise</a>
-                    <a href="#contact" onclick="event.preventDefault(); openContactModal();">Contact</a>
+                    <a href="#contact" onclick="event.preventDefault(); openContactModal('footer');">Contact</a>
                 </div>
                 <p class="footer-copy">© 2026 Nuri. All rights reserved.</p>
             </div>
@@ -762,7 +762,7 @@
 
                     <label class="terms-check">
                         <input type="checkbox" id="co-terms" required />
-                        <span>I agree to the <a href="/studio/terms/" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
+                        <span>I agree to the <a href="/studio/terms/" target="_blank" rel="noopener" onclick="nuriTrack('checkout_terms_view', { funnel: 'studio_1_month' });">Terms &amp; Conditions</a>.</span>
                     </label>
 
                     <div class="pane-actions">
@@ -826,7 +826,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleGIS()"></script>
 
     <script src="/i18n/languages.js"></script>
-    <script src="/nuri-core.js?v=3.0"></script>
+    <script src="/nuri-core.js?v=3.1"></script>
 
     <!-- ── Checkout Stepper & Logic ───────────── -->
     <script>
@@ -858,6 +858,7 @@
     })();
 
     // ── Stepper Navigation ────────────────────────────────────────
+    var STEP_NAMES = ['account', 'specs', 'payment', 'confirmed'];
     function goToStep(step) {
         currentStep = step;
         [0, 1, 2, 3].forEach(function(i) {
@@ -880,16 +881,31 @@
                 line.classList.toggle('half', i === step);
             }
         });
+
+        nuriTrack('checkout_step', {
+            step_number: step + 1,
+            step_name: STEP_NAMES[step] || ('step_' + (step + 1)),
+            funnel: 'studio_1_month'
+        });
     }
 
     // ── Open / Close modal ────────────────────────────────────────
-    function openCheckout() {
+    var STUDIO_ITEM = { item_id: 'studio_1_month', item_name: 'Nuri Studio $1/month Website', price: 1, quantity: 1 };
+    function openCheckout(source) {
         document.getElementById('checkoutModal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         document.getElementById('spotsModalCount').textContent =
             spotsLeft + ' of ' + TOTAL_SPOTS + ' spots left';
         renderGoogleButton();
-        gtag('event', 'checkout_open', { event_category: 'Campaign' });
+
+        nuriTrack('begin_checkout', {
+            currency: 'USD',
+            value: 1,
+            items: [STUDIO_ITEM],
+            entry_source: source || 'page',
+            already_signed_in: Boolean(checkoutData.email),
+            spots_left: spotsLeft
+        });
 
         if (checkoutData.email) {
             document.getElementById('auth-unauthenticated').classList.add('hidden');
@@ -904,7 +920,15 @@
     }
 
     function closeCheckoutModal() {
-        document.getElementById('checkoutModal').classList.add('hidden');
+        var modal = document.getElementById('checkoutModal');
+        if (modal && !modal.classList.contains('hidden') && currentStep < 3) {
+            nuriTrack('checkout_abandon', {
+                abandoned_step: currentStep + 1,
+                step_name: STEP_NAMES[currentStep] || 'unknown',
+                funnel: 'studio_1_month'
+            });
+        }
+        if (modal) modal.classList.add('hidden');
         document.body.style.overflow = '';
     }
 
@@ -913,11 +937,12 @@
         if (e.target === this) closeCheckoutModal();
     });
 
-    function openContactModal() {
+    function openContactModal(source) {
         var m = document.getElementById('contactModal');
         if (m) {
             m.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            nuriTrack('studio_modal_open', { modal: 'contact', source: source || 'page' });
         }
     }
 
@@ -946,7 +971,12 @@
     });
     function openExpectModal() {
         var m = document.getElementById('expectModal');
-        if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        if (m) {
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            nuriTrack('studio_modal_open', { modal: 'expect' });
+            nuriTrack('view_item', { currency: 'USD', value: 1, items: [STUDIO_ITEM], source: 'expect_modal' });
+        }
     }
     function closeExpectModal() {
         var m = document.getElementById('expectModal');
@@ -971,6 +1001,7 @@
         if (m) {
             m.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            nuriTrack('studio_modal_open', { modal: 'portfolio' });
         }
     }
 
@@ -1091,7 +1122,7 @@
             try { localStorage.setItem('nuri_user', JSON.stringify(user)); } catch (e) {}
             applySignedInUI(user);
 
-            gtag('event', 'checkout_google_signin', { event_category: 'Campaign', event_label: checkoutData.email });
+            nuriTrack('sign_up', { method: 'google', funnel: 'studio_1_month' });
 
             // Automatically advance to specs step
             goToStep(1);
@@ -1103,6 +1134,7 @@
     function googleSignOut() {
         var email = checkoutData.email;
         checkoutData = {};
+        nuriTrack('checkout_sign_out', { funnel: 'studio_1_month' });
 
         // 1. Revoke Google grant and disable auto-select
         if (window.google && window.google.accounts && window.google.accounts.id) {
@@ -1165,7 +1197,13 @@
         document.getElementById('co-business-display').textContent = checkoutData.business;
 
         goToStep(2);
-        gtag('event', 'checkout_step2', { event_category: 'Campaign', event_label: checkoutData.email });
+        nuriTrack('add_payment_info', {
+            currency: 'USD',
+            value: 1,
+            payment_type: 'PayPal',
+            items: [STUDIO_ITEM],
+            funnel: 'studio_1_month'
+        });
 
         if (!paypalLoaded) {
             paypalLoaded = true;
@@ -1187,6 +1225,7 @@
         paypal.Buttons({
             style: { shape:'pill', color:'gold', layout:'vertical', label:'subscribe', height: 40 },
             createSubscription: function(data, actions) {
+                nuriTrack('paypal_button_click', { currency: 'USD', value: 1, funnel: 'studio_1_month' });
                 return actions.subscription.create({ plan_id: 'P-09F04539218525449NKLHRSA' });
             },
             onApprove: async function(data) {
@@ -1209,11 +1248,12 @@
                 var si = document.getElementById('spotsInline');
                 if (si) si.textContent = spotsLeft + ' spots left';
 
-                gtag('event', 'purchase', {
-                    event_category: 'Campaign',
-                    event_label: data.subscriptionID,
+                nuriTrack('purchase', {
+                    transaction_id: data.subscriptionID,
                     value: 1,
                     currency: 'USD',
+                    items: [STUDIO_ITEM],
+                    funnel: 'studio_1_month'
                 });
 
                 try {
@@ -1226,9 +1266,26 @@
                     console.warn('Order recording error:', err);
                 }
             },
-            onError: function(err) { console.error('PayPal error:', err); },
-            onCancel: function() { gtag('event', 'checkout_cancel', { event_category: 'Campaign' }); },
+            onError: function(err) {
+                console.error('PayPal error:', err);
+                nuriTrack('checkout_error', { funnel: 'studio_1_month', error_type: 'paypal_sdk' });
+            },
+            onCancel: function() { nuriTrack('checkout_cancel', { funnel: 'studio_1_month' }); },
         }).render('#paypal-button-container-P-09F04539218525449NKLHRSA');
+    }
+
+    // Track Studio contact form submit (generate_lead)
+    var studioContactForm = document.getElementById('contactForm');
+    if (studioContactForm) {
+        studioContactForm.addEventListener('submit', function() {
+            var subj = document.getElementById('subject');
+            nuriTrack('generate_lead', {
+                lead_source: 'studio',
+                subject: subj ? subj.value : 'general',
+                currency: 'USD',
+                value: 1
+            });
+        });
     }
     </script>
 

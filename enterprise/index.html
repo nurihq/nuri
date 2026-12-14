@@ -98,7 +98,7 @@
 <section class="ent-cards">
     <div class="container">
         <div class="ent-grid">
-            <a href="#week-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-1'); gtag('event','click',{'event_category':'Enterprise','event_label':'1 Week Tier'});">
+            <a href="#week-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-1');">
                 <div class="ent-card-top">
                     <span class="ent-price">$3,500</span>
                     <span class="ent-time">1 week</span>
@@ -112,7 +112,7 @@
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#week-2" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-2'); gtag('event','click',{'event_category':'Enterprise','event_label':'2 Week Tier'});">
+            <a href="#week-2" class="ent-card" onclick="event.preventDefault(); openEntDetail('week-2');">
                 <div class="ent-card-top">
                     <span class="ent-price">$6,000</span>
                     <span class="ent-time">2 weeks</span>
@@ -127,7 +127,7 @@
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#month-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('month-1'); gtag('event','click',{'event_category':'Enterprise','event_label':'1 Month Tier'});">
+            <a href="#month-1" class="ent-card" onclick="event.preventDefault(); openEntDetail('month-1');">
                 <div class="ent-card-top">
                     <span class="ent-price">$10,000</span>
                     <span class="ent-time">1 month</span>
@@ -141,7 +141,7 @@
                 <span class="hub-go"><span>View details</span><span class="hub-arrow">→</span></span>
             </a>
 
-            <a href="#contact" class="ent-card ent-card-custom" onclick="event.preventDefault(); openEntContact('custom'); gtag('event','click',{'event_category':'Enterprise','event_label':'Custom & Retainer Card'});">
+            <a href="#contact" class="ent-card ent-card-custom" onclick="event.preventDefault(); openEntContact('custom', 'custom_card');">
                 <div class="ent-card-top">
                     <span class="ent-price">Custom</span>
                     <span class="ent-time">Flexible</span>
@@ -277,9 +277,11 @@ var ENT_TIERS = {
     }
 };
 
+var ENT_TIER_VALUES = { 'week-1': 3500, 'week-2': 6000, 'month-1': 10000, 'custom': 0 };
+
 function openEntDetail(key) {
     var t = ENT_TIERS[key];
-    if (!t) return openEntContact('custom');
+    if (!t) return openEntContact('custom', 'tier_fallback');
     var tr = window.nuriT || function (s) { return s; };
     document.getElementById('entDetailPrice').textContent = tr(t.price);
     document.getElementById('entDetailTime').textContent = tr(t.time);
@@ -289,10 +291,18 @@ function openEntDetail(key) {
     document.getElementById('entDetailCta').textContent = tr('Request this tier →');
     document.getElementById('entDetailCta').onclick = function () {
         closeEntDetail();
-        openEntContact(key);
+        openEntContact(key, 'detail_modal');
     };
     var m = document.getElementById('entDetailModal');
     if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    if (typeof window.nuriTrack === 'function') {
+        window.nuriTrack('view_item', {
+            currency: 'USD',
+            value: ENT_TIER_VALUES[key] || 0,
+            items: [{ item_id: 'ent_' + key, item_name: t.title, price: ENT_TIER_VALUES[key] || 0, quantity: 1 }],
+            funnel: 'enterprise_seaas'
+        });
+    }
 }
 function closeEntDetail() {
     var m = document.getElementById('entDetailModal');
@@ -301,16 +311,27 @@ function closeEntDetail() {
 function openEntTeam() {
     var m = document.getElementById('entTeamModal');
     if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    if (typeof window.nuriTrack === 'function') window.nuriTrack('enterprise_team_open', {});
 }
 function closeEntTeam() {
     var m = document.getElementById('entTeamModal');
     if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
 }
-function openEntContact(preset) {
+function openEntContact(preset, source) {
     var m = document.getElementById('entContactModal');
     var s = document.getElementById('ent-subject');
     if (preset && s && s.querySelector('option[value="' + preset + '"]')) s.value = preset;
     if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    if (typeof window.nuriTrack === 'function') {
+        var tier = preset || (s ? s.value : 'custom');
+        window.nuriTrack('enterprise_contact_open', {
+            tier: tier,
+            value: ENT_TIER_VALUES[tier] || 0,
+            currency: 'USD',
+            source: source || 'nav',
+            funnel: 'enterprise_seaas'
+        });
+    }
 }
 function closeEntContact() {
     var m = document.getElementById('entContactModal');
@@ -323,8 +344,22 @@ function closeEntContact() {
     if (cm) cm.addEventListener('click', function (e) { if (e.target === this) closeEntContact(); });
     var tm = document.getElementById('entTeamModal');
     if (tm) tm.addEventListener('click', function (e) { if (e.target === this) closeEntTeam(); });
+    var cf = document.getElementById('contactForm');
+    if (cf) cf.addEventListener('submit', function () {
+        var s = document.getElementById('ent-subject');
+        var tier = s ? s.value : 'custom';
+        if (typeof window.nuriTrack === 'function') {
+            window.nuriTrack('generate_lead', {
+                lead_source: 'enterprise',
+                tier: tier,
+                value: ENT_TIER_VALUES[tier] || 0,
+                currency: 'USD',
+                funnel: 'enterprise_seaas'
+            });
+        }
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeEntDetail(); closeEntTeam(); closeEntContact(); } });
-    if (location.hash === '#contact') openEntContact('custom');
+    if (location.hash === '#contact') openEntContact('custom', 'hash');
     if (location.hash === '#team') openEntTeam();
 })();
 </script>
@@ -355,6 +390,6 @@ function closeEntContact() {
         </div>
     </footer>
     <script src="/i18n/languages.js"></script>
-    <script src="/nuri-core.js?v=3.0"></script>
+    <script src="/nuri-core.js?v=3.1"></script>
 </body>
 </html>

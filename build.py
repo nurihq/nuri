@@ -142,7 +142,7 @@ def hub_page(path, title, desc, body, active=None, with_modal=False, body_class=
         </div>
     </footer>
     <script src="/i18n/languages.js"></script>
-    <script src="/nuri-core.js?v=3.0"></script>
+    <script src="/nuri-core.js?v=3.1"></script>
 </body>
 </html>
 '''
@@ -223,7 +223,10 @@ def create_portfolio_page(doc):
     )
     grid_html = grid_match.group(1) if grid_match else ''
     # Update CTA inside full portfolio page to openCheckout() directly
-    grid_html = grid_html.replace('closePortfolioModal(); openCheckout();', 'openCheckout();')
+    grid_html = grid_html.replace(
+        "closePortfolioModal(); openCheckout('portfolio_cta'); nuriTrack('portfolio_cta_click', { surface: 'modal' });",
+        "openCheckout('portfolio_page_cta'); nuriTrack('portfolio_cta_click', { surface: 'full_page' });"
+    )
     full_main = f'''<main>
         <section class="full-portfolio section">
             <div class="hero-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>

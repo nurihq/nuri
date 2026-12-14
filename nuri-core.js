@@ -2,6 +2,14 @@
    NURI ぬり — Script
    =========================== */
 
+// ===== GA4 Analytics Helper =====
+window.nuriTrack = function (eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+        window.gtag('event', eventName, params || {});
+    } catch (e) {}
+};
+
 // ===== Theme Toggle =====
 const themeToggle = document.getElementById('themeToggle');
 const body = document.body;
@@ -14,11 +22,23 @@ if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
     body.classList.add('light-mode');
 }
 
+if (typeof window.gtag === 'function') {
+    try {
+        window.gtag('set', 'user_properties', {
+            preferred_theme: body.classList.contains('light-mode') ? 'light' : 'dark'
+        });
+    } catch (e) {}
+}
+
 if (themeToggle) {
     themeToggle.addEventListener('click', () => {
         body.classList.toggle('light-mode');
         const newTheme = body.classList.contains('light-mode') ? 'light' : 'dark';
         localStorage.setItem('theme', newTheme);
+        window.nuriTrack('theme_change', { theme: newTheme, page_path: location.pathname });
+        if (typeof window.gtag === 'function') {
+            try { window.gtag('set', 'user_properties', { preferred_theme: newTheme }); } catch (e) {}
+        }
     });
 }
 
@@ -102,6 +122,8 @@ if (window.location.hash === '#success') {
     const modal = document.getElementById('successModal');
     if (modal) {
         modal.classList.remove('hidden');
+        const leadSource = location.pathname.indexOf('/enterprise') === 0 ? 'enterprise' : 'studio';
+        window.nuriTrack('contact_form_confirmed', { lead_source: leadSource, page_path: location.pathname });
         // Remove hash from URL to prevent popping up again on refresh
         history.replaceState(null, null, window.location.pathname + window.location.search);
     }
@@ -175,10 +197,12 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
 
     portfolioPrev.addEventListener('click', () => {
         portfolioGrid.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        window.nuriTrack('portfolio_carousel_scroll', { direction: 'prev', page_path: location.pathname });
     });
 
     portfolioNext.addEventListener('click', () => {
         portfolioGrid.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        window.nuriTrack('portfolio_carousel_scroll', { direction: 'next', page_path: location.pathname });
     });
 
     // Listen to scroll events to update arrows dynamically
@@ -320,7 +344,17 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
                 btn.setAttribute('role', 'option');
                 btn.innerHTML = `<span class="lang-option-flag">${l.f}</span><span class="lang-option-name">${l.nt}</span>${l.nt !== l.n ? `<span class="lang-option-en">${l.n}</span>` : ''}`;
                 btn.addEventListener('click', () => {
+                    const prevLang = currentLang;
                     setLanguage(l.c, true);
+                    window.nuriTrack('language_change', {
+                        language_code: l.c,
+                        language_name: l.n,
+                        previous_language: prevLang,
+                        page_path: location.pathname
+                    });
+                    if (typeof window.gtag === 'function') {
+                        try { window.gtag('set', 'user_properties', { preferred_language: l.c }); } catch (e) {}
+                    }
                     if (menu) menu.classList.remove('open');
                     if (toggle) toggle.setAttribute('aria-expanded', 'false');
                 });
@@ -336,6 +370,7 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
                 menu.classList.toggle('open', willOpen);
                 toggle.setAttribute('aria-expanded', String(willOpen));
                 if (willOpen) {
+                    window.nuriTrack('language_menu_open', { current_language: currentLang, page_path: location.pathname });
                     if (search) { search.value = ''; renderList(''); setTimeout(() => search.focus(), 20); }
                     else renderList('');
                 }
@@ -371,5 +406,34 @@ if (portfolioGrid && portfolioPrev && portfolioNext) {
 
         renderList('');
         setLanguage(initial, false);
+        if (typeof window.gtag === 'function') {
+            try { window.gtag('set', 'user_properties', { preferred_language: initial }); } catch (e) {}
+        }
+
+        // Track portfolio item clicks (both modal and full portfolio page)
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            if (card.classList.contains('portfolio-card-cta')) return;
+            card.addEventListener('click', () => {
+                const nameEl = card.querySelector('h3');
+                const surface = card.closest('#portfolioModal') ? 'modal' : 'full_page';
+                window.nuriTrack('portfolio_item_click', {
+                    project_name: nameEl ? nameEl.textContent.trim() : 'unknown',
+                    project_url: card.getAttribute('href') || '',
+                    surface: surface
+                });
+            });
+        });
+
+        // Track Terms page scroll-to-bottom engagement
+        if (document.body.classList.contains('terms-page')) {
+            let termsTracked = false;
+            window.addEventListener('scroll', () => {
+                if (termsTracked) return;
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120) {
+                    termsTracked = true;
+                    window.nuriTrack('terms_scroll_complete', { page_path: location.pathname });
+                }
+            }, { passive: true });
+        }
     });
 })();
